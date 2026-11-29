@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -46,6 +45,7 @@ type CreateShipment201ResponseParcelsInnerOrderLinesInner struct {
 	HsCode NullableString `json:"hsCode,omitempty"`
 	// Deprecated misspelling of `hsCode`, kept for backwards compatibility.
 	TarrifNumber NullableString `json:"tarrifNumber,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CreateShipment201ResponseParcelsInnerOrderLinesInner CreateShipment201ResponseParcelsInnerOrderLinesInner
@@ -578,6 +578,11 @@ func (o CreateShipment201ResponseParcelsInnerOrderLinesInner) ToMap() (map[strin
 	if o.TarrifNumber.IsSet() {
 		toSerialize["tarrifNumber"] = o.TarrifNumber.Get()
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -605,15 +610,31 @@ func (o *CreateShipment201ResponseParcelsInnerOrderLinesInner) UnmarshalJSON(dat
 
 	varCreateShipment201ResponseParcelsInnerOrderLinesInner := _CreateShipment201ResponseParcelsInnerOrderLinesInner{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCreateShipment201ResponseParcelsInnerOrderLinesInner)
+	err = json.Unmarshal(data, &varCreateShipment201ResponseParcelsInnerOrderLinesInner)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CreateShipment201ResponseParcelsInnerOrderLinesInner(varCreateShipment201ResponseParcelsInnerOrderLinesInner)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "orderLineId")
+		delete(additionalProperties, "sku")
+		delete(additionalProperties, "quantity")
+		delete(additionalProperties, "description")
+		delete(additionalProperties, "unitPrice")
+		delete(additionalProperties, "currency")
+		delete(additionalProperties, "vatPercent")
+		delete(additionalProperties, "location")
+		delete(additionalProperties, "countryOfOrigin")
+		delete(additionalProperties, "hsCode")
+		delete(additionalProperties, "tarrifNumber")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

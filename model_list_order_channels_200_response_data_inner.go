@@ -14,7 +14,6 @@ package zippendo
 import (
 	"encoding/json"
 	"time"
-	"bytes"
 	"fmt"
 )
 
@@ -52,6 +51,7 @@ type ListOrderChannels200ResponseDataInner struct {
 	CreatedAt string `json:"createdAt"`
 	// Last update timestamp (ISO 8601).
 	UpdatedAt string `json:"updatedAt"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ListOrderChannels200ResponseDataInner ListOrderChannels200ResponseDataInner
@@ -531,6 +531,11 @@ func (o ListOrderChannels200ResponseDataInner) ToMap() (map[string]interface{}, 
 	toSerialize["orgId"] = o.OrgId
 	toSerialize["createdAt"] = o.CreatedAt
 	toSerialize["updatedAt"] = o.UpdatedAt
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -568,15 +573,34 @@ func (o *ListOrderChannels200ResponseDataInner) UnmarshalJSON(data []byte) (err 
 
 	varListOrderChannels200ResponseDataInner := _ListOrderChannels200ResponseDataInner{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varListOrderChannels200ResponseDataInner)
+	err = json.Unmarshal(data, &varListOrderChannels200ResponseDataInner)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ListOrderChannels200ResponseDataInner(varListOrderChannels200ResponseDataInner)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "enabled")
+		delete(additionalProperties, "role")
+		delete(additionalProperties, "brandId")
+		delete(additionalProperties, "hasCredentials")
+		delete(additionalProperties, "settings")
+		delete(additionalProperties, "webhooksEnabled")
+		delete(additionalProperties, "lastSyncAt")
+		delete(additionalProperties, "lastSyncError")
+		delete(additionalProperties, "shippingRuleIds")
+		delete(additionalProperties, "orgId")
+		delete(additionalProperties, "createdAt")
+		delete(additionalProperties, "updatedAt")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

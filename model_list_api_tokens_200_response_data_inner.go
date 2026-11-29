@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -39,6 +38,7 @@ type ListApiTokens200ResponseDataInner struct {
 	// Creation timestamp (ISO 8601)
 	CreatedAt string `json:"createdAt"`
 	CreatedBy ListApiTokens200ResponseDataInnerCreatedBy `json:"createdBy"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ListApiTokens200ResponseDataInner ListApiTokens200ResponseDataInner
@@ -310,6 +310,11 @@ func (o ListApiTokens200ResponseDataInner) ToMap() (map[string]interface{}, erro
 	toSerialize["expiresAt"] = o.ExpiresAt.Get()
 	toSerialize["createdAt"] = o.CreatedAt
 	toSerialize["createdBy"] = o.CreatedBy
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -345,15 +350,28 @@ func (o *ListApiTokens200ResponseDataInner) UnmarshalJSON(data []byte) (err erro
 
 	varListApiTokens200ResponseDataInner := _ListApiTokens200ResponseDataInner{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varListApiTokens200ResponseDataInner)
+	err = json.Unmarshal(data, &varListApiTokens200ResponseDataInner)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ListApiTokens200ResponseDataInner(varListApiTokens200ResponseDataInner)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "tokenPrefix")
+		delete(additionalProperties, "scopes")
+		delete(additionalProperties, "brandId")
+		delete(additionalProperties, "lastUsedAt")
+		delete(additionalProperties, "expiresAt")
+		delete(additionalProperties, "createdAt")
+		delete(additionalProperties, "createdBy")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

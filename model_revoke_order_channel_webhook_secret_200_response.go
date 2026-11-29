@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -24,6 +23,7 @@ var _ MappedNullable = &RevokeOrderChannelWebhookSecret200Response{}
 type RevokeOrderChannelWebhookSecret200Response struct {
 	// Whether the signing secret was revoked.
 	Revoked bool `json:"revoked"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _RevokeOrderChannelWebhookSecret200Response RevokeOrderChannelWebhookSecret200Response
@@ -81,6 +81,11 @@ func (o RevokeOrderChannelWebhookSecret200Response) MarshalJSON() ([]byte, error
 func (o RevokeOrderChannelWebhookSecret200Response) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["revoked"] = o.Revoked
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -108,15 +113,20 @@ func (o *RevokeOrderChannelWebhookSecret200Response) UnmarshalJSON(data []byte) 
 
 	varRevokeOrderChannelWebhookSecret200Response := _RevokeOrderChannelWebhookSecret200Response{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varRevokeOrderChannelWebhookSecret200Response)
+	err = json.Unmarshal(data, &varRevokeOrderChannelWebhookSecret200Response)
 
 	if err != nil {
 		return err
 	}
 
 	*o = RevokeOrderChannelWebhookSecret200Response(varRevokeOrderChannelWebhookSecret200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "revoked")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

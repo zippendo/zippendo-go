@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -29,6 +28,7 @@ type GetBillingUsage200ResponseLimits struct {
 	Addresses GetBillingUsage200ResponseLimitsTeamMembers `json:"addresses"`
 	ApiTokens GetBillingUsage200ResponseLimitsTeamMembers `json:"apiTokens"`
 	Automations GetBillingUsage200ResponseLimitsTeamMembers `json:"automations"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetBillingUsage200ResponseLimits GetBillingUsage200ResponseLimits
@@ -242,6 +242,11 @@ func (o GetBillingUsage200ResponseLimits) ToMap() (map[string]interface{}, error
 	toSerialize["addresses"] = o.Addresses
 	toSerialize["apiTokens"] = o.ApiTokens
 	toSerialize["automations"] = o.Automations
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -275,15 +280,26 @@ func (o *GetBillingUsage200ResponseLimits) UnmarshalJSON(data []byte) (err error
 
 	varGetBillingUsage200ResponseLimits := _GetBillingUsage200ResponseLimits{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetBillingUsage200ResponseLimits)
+	err = json.Unmarshal(data, &varGetBillingUsage200ResponseLimits)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetBillingUsage200ResponseLimits(varGetBillingUsage200ResponseLimits)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "teamMembers")
+		delete(additionalProperties, "carriers")
+		delete(additionalProperties, "orderChannels")
+		delete(additionalProperties, "shippingRules")
+		delete(additionalProperties, "addresses")
+		delete(additionalProperties, "apiTokens")
+		delete(additionalProperties, "automations")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

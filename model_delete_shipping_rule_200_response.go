@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -24,6 +23,7 @@ var _ MappedNullable = &DeleteShippingRule200Response{}
 type DeleteShippingRule200Response struct {
 	// Whether the rule was deleted
 	Success bool `json:"success"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _DeleteShippingRule200Response DeleteShippingRule200Response
@@ -81,6 +81,11 @@ func (o DeleteShippingRule200Response) MarshalJSON() ([]byte, error) {
 func (o DeleteShippingRule200Response) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["success"] = o.Success
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -108,15 +113,20 @@ func (o *DeleteShippingRule200Response) UnmarshalJSON(data []byte) (err error) {
 
 	varDeleteShippingRule200Response := _DeleteShippingRule200Response{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varDeleteShippingRule200Response)
+	err = json.Unmarshal(data, &varDeleteShippingRule200Response)
 
 	if err != nil {
 		return err
 	}
 
 	*o = DeleteShippingRule200Response(varDeleteShippingRule200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "success")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

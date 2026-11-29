@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -60,6 +59,7 @@ type ListOrgBrands200ResponseDataInner struct {
 	CreatedAt string `json:"createdAt"`
 	// Last update timestamp (ISO 8601)
 	UpdatedAt string `json:"updatedAt"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ListOrgBrands200ResponseDataInner ListOrgBrands200ResponseDataInner
@@ -770,6 +770,11 @@ func (o ListOrgBrands200ResponseDataInner) ToMap() (map[string]interface{}, erro
 	toSerialize["archivedAt"] = o.ArchivedAt.Get()
 	toSerialize["createdAt"] = o.CreatedAt
 	toSerialize["updatedAt"] = o.UpdatedAt
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -805,15 +810,38 @@ func (o *ListOrgBrands200ResponseDataInner) UnmarshalJSON(data []byte) (err erro
 
 	varListOrgBrands200ResponseDataInner := _ListOrgBrands200ResponseDataInner{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varListOrgBrands200ResponseDataInner)
+	err = json.Unmarshal(data, &varListOrgBrands200ResponseDataInner)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ListOrgBrands200ResponseDataInner(varListOrgBrands200ResponseDataInner)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "companyName")
+		delete(additionalProperties, "vatNumber")
+		delete(additionalProperties, "customs")
+		delete(additionalProperties, "addressLine1")
+		delete(additionalProperties, "addressLine2")
+		delete(additionalProperties, "city")
+		delete(additionalProperties, "postalCode")
+		delete(additionalProperties, "country")
+		delete(additionalProperties, "primaryColor")
+		delete(additionalProperties, "secondaryColor")
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "orgId")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "slug")
+		delete(additionalProperties, "useOrgCustoms")
+		delete(additionalProperties, "logoUrl")
+		delete(additionalProperties, "archivedAt")
+		delete(additionalProperties, "createdAt")
+		delete(additionalProperties, "updatedAt")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

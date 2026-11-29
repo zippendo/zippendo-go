@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -32,6 +31,7 @@ type TrackShipment200Response struct {
 	EstimatedDelivery NullableString `json:"estimatedDelivery,omitempty"`
 	// Tracking events ordered from newest to oldest.
 	Events []TrackShipment200ResponseEventsInner `json:"events"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _TrackShipment200Response TrackShipment200Response
@@ -218,6 +218,11 @@ func (o TrackShipment200Response) ToMap() (map[string]interface{}, error) {
 		toSerialize["estimatedDelivery"] = o.EstimatedDelivery.Get()
 	}
 	toSerialize["events"] = o.Events
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -248,15 +253,24 @@ func (o *TrackShipment200Response) UnmarshalJSON(data []byte) (err error) {
 
 	varTrackShipment200Response := _TrackShipment200Response{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varTrackShipment200Response)
+	err = json.Unmarshal(data, &varTrackShipment200Response)
 
 	if err != nil {
 		return err
 	}
 
 	*o = TrackShipment200Response(varTrackShipment200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "trackingNumber")
+		delete(additionalProperties, "trackingUrl")
+		delete(additionalProperties, "currentStatus")
+		delete(additionalProperties, "estimatedDelivery")
+		delete(additionalProperties, "events")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

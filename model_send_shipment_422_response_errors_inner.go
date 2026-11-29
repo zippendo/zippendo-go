@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -26,6 +25,7 @@ type SendShipment422ResponseErrorsInner struct {
 	Code *string `json:"code,omitempty"`
 	// Carrier-specific error message.
 	Message string `json:"message"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _SendShipment422ResponseErrorsInner SendShipment422ResponseErrorsInner
@@ -118,6 +118,11 @@ func (o SendShipment422ResponseErrorsInner) ToMap() (map[string]interface{}, err
 		toSerialize["code"] = o.Code
 	}
 	toSerialize["message"] = o.Message
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -145,15 +150,21 @@ func (o *SendShipment422ResponseErrorsInner) UnmarshalJSON(data []byte) (err err
 
 	varSendShipment422ResponseErrorsInner := _SendShipment422ResponseErrorsInner{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varSendShipment422ResponseErrorsInner)
+	err = json.Unmarshal(data, &varSendShipment422ResponseErrorsInner)
 
 	if err != nil {
 		return err
 	}
 
 	*o = SendShipment422ResponseErrorsInner(varSendShipment422ResponseErrorsInner)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "code")
+		delete(additionalProperties, "message")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

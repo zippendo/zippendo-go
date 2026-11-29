@@ -468,7 +468,7 @@ func (r ApiListShippingRulesRequest) CarrierId(carrierId string) ApiListShipping
 	return r
 }
 
-// Search by rule name.
+// Search by rule name or internal name.
 func (r ApiListShippingRulesRequest) Search(search string) ApiListShippingRulesRequest {
 	r.search = &search
 	return r

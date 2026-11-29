@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -32,6 +31,7 @@ type BatchSendShipments200ResponseResultsInner struct {
 	Message *string `json:"message,omitempty"`
 	// Carrier-specific errors, present when the carrier rejected the shipment.
 	Errors []SendShipment422ResponseErrorsInner `json:"errors,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _BatchSendShipments200ResponseResultsInner BatchSendShipments200ResponseResultsInner
@@ -220,6 +220,11 @@ func (o BatchSendShipments200ResponseResultsInner) ToMap() (map[string]interface
 	if !IsNil(o.Errors) {
 		toSerialize["errors"] = o.Errors
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -248,15 +253,24 @@ func (o *BatchSendShipments200ResponseResultsInner) UnmarshalJSON(data []byte) (
 
 	varBatchSendShipments200ResponseResultsInner := _BatchSendShipments200ResponseResultsInner{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varBatchSendShipments200ResponseResultsInner)
+	err = json.Unmarshal(data, &varBatchSendShipments200ResponseResultsInner)
 
 	if err != nil {
 		return err
 	}
 
 	*o = BatchSendShipments200ResponseResultsInner(varBatchSendShipments200ResponseResultsInner)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "shipmentId")
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "code")
+		delete(additionalProperties, "message")
+		delete(additionalProperties, "errors")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

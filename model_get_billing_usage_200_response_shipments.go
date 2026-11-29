@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -30,6 +29,7 @@ type GetBillingUsage200ResponseShipments struct {
 	Overage float32 `json:"overage"`
 	// Overage charges so far, in minor units of the billing currency
 	OverageCharges float32 `json:"overageCharges"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetBillingUsage200ResponseShipments GetBillingUsage200ResponseShipments
@@ -165,6 +165,11 @@ func (o GetBillingUsage200ResponseShipments) ToMap() (map[string]interface{}, er
 	toSerialize["included"] = o.Included
 	toSerialize["overage"] = o.Overage
 	toSerialize["overageCharges"] = o.OverageCharges
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -195,15 +200,23 @@ func (o *GetBillingUsage200ResponseShipments) UnmarshalJSON(data []byte) (err er
 
 	varGetBillingUsage200ResponseShipments := _GetBillingUsage200ResponseShipments{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetBillingUsage200ResponseShipments)
+	err = json.Unmarshal(data, &varGetBillingUsage200ResponseShipments)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetBillingUsage200ResponseShipments(varGetBillingUsage200ResponseShipments)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "used")
+		delete(additionalProperties, "included")
+		delete(additionalProperties, "overage")
+		delete(additionalProperties, "overageCharges")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,7 +22,7 @@ var _ MappedNullable = &ListShippingRules200ResponseDataInnerConditionsInnerOneO
 // ListShippingRules200ResponseDataInnerConditionsInnerOneOf2 struct for ListShippingRules200ResponseDataInnerConditionsInnerOneOf2
 type ListShippingRules200ResponseDataInnerConditionsInnerOneOf2 struct {
 	// Condition type discriminator
-	Type string `json:"type"`
+	Type string `json:"type" validate:"regexp=^priceRange$"`
 	// Whether to compare against subtotal (before discounts) or total (after discounts)
 	PriceType string `json:"priceType"`
 	// Minimum cart value (inclusive)
@@ -34,6 +33,7 @@ type ListShippingRules200ResponseDataInnerConditionsInnerOneOf2 struct {
 	ShippingPrice float32 `json:"shippingPrice"`
 	// ISO 4217 currency code
 	Currency string `json:"currency"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ListShippingRules200ResponseDataInnerConditionsInnerOneOf2 ListShippingRules200ResponseDataInnerConditionsInnerOneOf2
@@ -223,6 +223,11 @@ func (o ListShippingRules200ResponseDataInnerConditionsInnerOneOf2) ToMap() (map
 	toSerialize["max"] = o.Max
 	toSerialize["shippingPrice"] = o.ShippingPrice
 	toSerialize["currency"] = o.Currency
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -255,15 +260,25 @@ func (o *ListShippingRules200ResponseDataInnerConditionsInnerOneOf2) UnmarshalJS
 
 	varListShippingRules200ResponseDataInnerConditionsInnerOneOf2 := _ListShippingRules200ResponseDataInnerConditionsInnerOneOf2{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varListShippingRules200ResponseDataInnerConditionsInnerOneOf2)
+	err = json.Unmarshal(data, &varListShippingRules200ResponseDataInnerConditionsInnerOneOf2)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ListShippingRules200ResponseDataInnerConditionsInnerOneOf2(varListShippingRules200ResponseDataInnerConditionsInnerOneOf2)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "priceType")
+		delete(additionalProperties, "min")
+		delete(additionalProperties, "max")
+		delete(additionalProperties, "shippingPrice")
+		delete(additionalProperties, "currency")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

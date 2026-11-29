@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | **string** | Unique shipping rule identifier. | 
 **Name** | **string** | Display name of the shipping rule. | 
+**InternalName** | Pointer to **NullableString** | The rule&#39;s internal name, shown to your team instead of its checkout name. | [optional] 
 **CarrierId** | **string** | Carrier applied by the rule. | 
 **ProductId** | **string** | Carrier product applied by the rule. | 
 **Services** | **[]string** | Additional service codes applied by the rule. | 
@@ -76,6 +77,41 @@ and a boolean to check if the value has been set.
 SetName sets Name field to given value.
 
 
+### GetInternalName
+
+`func (o *GetOrder200ResponseShippingRule) GetInternalName() string`
+
+GetInternalName returns the InternalName field if non-nil, zero value otherwise.
+
+### GetInternalNameOk
+
+`func (o *GetOrder200ResponseShippingRule) GetInternalNameOk() (*string, bool)`
+
+GetInternalNameOk returns a tuple with the InternalName field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetInternalName
+
+`func (o *GetOrder200ResponseShippingRule) SetInternalName(v string)`
+
+SetInternalName sets InternalName field to given value.
+
+### HasInternalName
+
+`func (o *GetOrder200ResponseShippingRule) HasInternalName() bool`
+
+HasInternalName returns a boolean if a field has been set.
+
+### SetInternalNameNil
+
+`func (o *GetOrder200ResponseShippingRule) SetInternalNameNil(b bool)`
+
+ SetInternalNameNil sets the value for InternalName to be an explicit nil
+
+### UnsetInternalName
+`func (o *GetOrder200ResponseShippingRule) UnsetInternalName()`
+
+UnsetInternalName ensures that no value is present for InternalName, not even an explicit nil
 ### GetCarrierId
 
 `func (o *GetOrder200ResponseShippingRule) GetCarrierId() string`

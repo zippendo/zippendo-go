@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -31,13 +30,19 @@ type ListShipments200ResponseDataInner struct {
 	CarrierSettings ListShipments200ResponseDataInnerCarrierSettings `json:"carrierSettings"`
 	// Lifecycle status of the shipment.
 	Status string `json:"status"`
+	// The latest tracking status the carrier reported. Left out until the carrier reports one.
+	TrackingStatus *string `json:"trackingStatus,omitempty"`
 	// Brand this record belongs to, or null when it is organization-wide
 	BrandId NullableString `json:"brandId"`
 	Address NullableListShipments200ResponseDataInnerAddress `json:"address,omitempty"`
+	Origin NullableListShipments200ResponseDataInnerOrigin `json:"origin"`
+	Destination NullableListShipments200ResponseDataInnerDestination `json:"destination"`
+	ShippingRule NullableListShipments200ResponseDataInnerShippingRule `json:"shippingRule"`
 	// Timestamp when the shipment was created.
 	CreatedAt string `json:"createdAt"`
 	// Timestamp when the shipment was last updated.
 	UpdatedAt string `json:"updatedAt"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ListShipments200ResponseDataInner ListShipments200ResponseDataInner
@@ -46,7 +51,7 @@ type _ListShipments200ResponseDataInner ListShipments200ResponseDataInner
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListShipments200ResponseDataInner(id string, reference string, type_ string, carrierSettings ListShipments200ResponseDataInnerCarrierSettings, status string, brandId NullableString, createdAt string, updatedAt string) *ListShipments200ResponseDataInner {
+func NewListShipments200ResponseDataInner(id string, reference string, type_ string, carrierSettings ListShipments200ResponseDataInnerCarrierSettings, status string, brandId NullableString, origin NullableListShipments200ResponseDataInnerOrigin, destination NullableListShipments200ResponseDataInnerDestination, shippingRule NullableListShipments200ResponseDataInnerShippingRule, createdAt string, updatedAt string) *ListShipments200ResponseDataInner {
 	this := ListShipments200ResponseDataInner{}
 	this.Id = id
 	this.Reference = reference
@@ -54,6 +59,9 @@ func NewListShipments200ResponseDataInner(id string, reference string, type_ str
 	this.CarrierSettings = carrierSettings
 	this.Status = status
 	this.BrandId = brandId
+	this.Origin = origin
+	this.Destination = destination
+	this.ShippingRule = shippingRule
 	this.CreatedAt = createdAt
 	this.UpdatedAt = updatedAt
 	return &this
@@ -187,6 +195,38 @@ func (o *ListShipments200ResponseDataInner) SetStatus(v string) {
 	o.Status = v
 }
 
+// GetTrackingStatus returns the TrackingStatus field value if set, zero value otherwise.
+func (o *ListShipments200ResponseDataInner) GetTrackingStatus() string {
+	if o == nil || IsNil(o.TrackingStatus) {
+		var ret string
+		return ret
+	}
+	return *o.TrackingStatus
+}
+
+// GetTrackingStatusOk returns a tuple with the TrackingStatus field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListShipments200ResponseDataInner) GetTrackingStatusOk() (*string, bool) {
+	if o == nil || IsNil(o.TrackingStatus) {
+		return nil, false
+	}
+	return o.TrackingStatus, true
+}
+
+// HasTrackingStatus returns a boolean if a field has been set.
+func (o *ListShipments200ResponseDataInner) HasTrackingStatus() bool {
+	if o != nil && !IsNil(o.TrackingStatus) {
+		return true
+	}
+
+	return false
+}
+
+// SetTrackingStatus gets a reference to the given string and assigns it to the TrackingStatus field.
+func (o *ListShipments200ResponseDataInner) SetTrackingStatus(v string) {
+	o.TrackingStatus = &v
+}
+
 // GetBrandId returns the BrandId field value
 // If the value is explicit nil, the zero value for string will be returned
 func (o *ListShipments200ResponseDataInner) GetBrandId() string {
@@ -255,6 +295,84 @@ func (o *ListShipments200ResponseDataInner) UnsetAddress() {
 	o.Address.Unset()
 }
 
+// GetOrigin returns the Origin field value
+// If the value is explicit nil, the zero value for ListShipments200ResponseDataInnerOrigin will be returned
+func (o *ListShipments200ResponseDataInner) GetOrigin() ListShipments200ResponseDataInnerOrigin {
+	if o == nil || o.Origin.Get() == nil {
+		var ret ListShipments200ResponseDataInnerOrigin
+		return ret
+	}
+
+	return *o.Origin.Get()
+}
+
+// GetOriginOk returns a tuple with the Origin field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListShipments200ResponseDataInner) GetOriginOk() (*ListShipments200ResponseDataInnerOrigin, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Origin.Get(), o.Origin.IsSet()
+}
+
+// SetOrigin sets field value
+func (o *ListShipments200ResponseDataInner) SetOrigin(v ListShipments200ResponseDataInnerOrigin) {
+	o.Origin.Set(&v)
+}
+
+// GetDestination returns the Destination field value
+// If the value is explicit nil, the zero value for ListShipments200ResponseDataInnerDestination will be returned
+func (o *ListShipments200ResponseDataInner) GetDestination() ListShipments200ResponseDataInnerDestination {
+	if o == nil || o.Destination.Get() == nil {
+		var ret ListShipments200ResponseDataInnerDestination
+		return ret
+	}
+
+	return *o.Destination.Get()
+}
+
+// GetDestinationOk returns a tuple with the Destination field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListShipments200ResponseDataInner) GetDestinationOk() (*ListShipments200ResponseDataInnerDestination, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Destination.Get(), o.Destination.IsSet()
+}
+
+// SetDestination sets field value
+func (o *ListShipments200ResponseDataInner) SetDestination(v ListShipments200ResponseDataInnerDestination) {
+	o.Destination.Set(&v)
+}
+
+// GetShippingRule returns the ShippingRule field value
+// If the value is explicit nil, the zero value for ListShipments200ResponseDataInnerShippingRule will be returned
+func (o *ListShipments200ResponseDataInner) GetShippingRule() ListShipments200ResponseDataInnerShippingRule {
+	if o == nil || o.ShippingRule.Get() == nil {
+		var ret ListShipments200ResponseDataInnerShippingRule
+		return ret
+	}
+
+	return *o.ShippingRule.Get()
+}
+
+// GetShippingRuleOk returns a tuple with the ShippingRule field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListShipments200ResponseDataInner) GetShippingRuleOk() (*ListShipments200ResponseDataInnerShippingRule, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ShippingRule.Get(), o.ShippingRule.IsSet()
+}
+
+// SetShippingRule sets field value
+func (o *ListShipments200ResponseDataInner) SetShippingRule(v ListShipments200ResponseDataInnerShippingRule) {
+	o.ShippingRule.Set(&v)
+}
+
 // GetCreatedAt returns the CreatedAt field value
 func (o *ListShipments200ResponseDataInner) GetCreatedAt() string {
 	if o == nil {
@@ -318,12 +436,23 @@ func (o ListShipments200ResponseDataInner) ToMap() (map[string]interface{}, erro
 	toSerialize["type"] = o.Type
 	toSerialize["carrierSettings"] = o.CarrierSettings
 	toSerialize["status"] = o.Status
+	if !IsNil(o.TrackingStatus) {
+		toSerialize["trackingStatus"] = o.TrackingStatus
+	}
 	toSerialize["brandId"] = o.BrandId.Get()
 	if o.Address.IsSet() {
 		toSerialize["address"] = o.Address.Get()
 	}
+	toSerialize["origin"] = o.Origin.Get()
+	toSerialize["destination"] = o.Destination.Get()
+	toSerialize["shippingRule"] = o.ShippingRule.Get()
 	toSerialize["createdAt"] = o.CreatedAt
 	toSerialize["updatedAt"] = o.UpdatedAt
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -338,6 +467,9 @@ func (o *ListShipments200ResponseDataInner) UnmarshalJSON(data []byte) (err erro
 		"carrierSettings",
 		"status",
 		"brandId",
+		"origin",
+		"destination",
+		"shippingRule",
 		"createdAt",
 		"updatedAt",
 	}
@@ -358,15 +490,32 @@ func (o *ListShipments200ResponseDataInner) UnmarshalJSON(data []byte) (err erro
 
 	varListShipments200ResponseDataInner := _ListShipments200ResponseDataInner{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varListShipments200ResponseDataInner)
+	err = json.Unmarshal(data, &varListShipments200ResponseDataInner)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ListShipments200ResponseDataInner(varListShipments200ResponseDataInner)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "reference")
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "carrierSettings")
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "trackingStatus")
+		delete(additionalProperties, "brandId")
+		delete(additionalProperties, "address")
+		delete(additionalProperties, "origin")
+		delete(additionalProperties, "destination")
+		delete(additionalProperties, "shippingRule")
+		delete(additionalProperties, "createdAt")
+		delete(additionalProperties, "updatedAt")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

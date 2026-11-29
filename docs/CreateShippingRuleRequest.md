@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Name** | **string** | Shipping rule name | 
+**InternalName** | Pointer to **NullableString** | Your own label for the rule in lists and pickers; blank clears it. Checkout shows &#x60;name&#x60;, never this. | [optional] 
 **Description** | Pointer to **string** | Optional description | [optional] 
 **Translations** | Pointer to [**map[string]CreateShippingRuleRequestTranslationsValue**](CreateShippingRuleRequestTranslationsValue.md) | Checkout name and description per language; a blank field falls back to the rule&#39;s own text | [optional] 
 **Direction** | Pointer to **string** | Whether this rule is for outbound or inbound (return) shipments | [optional] [default to "outbound"]
@@ -20,7 +21,8 @@ Name | Type | Description | Notes
 **MaxWeight** | Pointer to **NullableFloat32** | Maximum allowed weight in kg | [optional] 
 **MinOrderValue** | Pointer to **NullableFloat32** | Minimum required order value in currency units | [optional] 
 **MaxOrderValue** | Pointer to **NullableFloat32** | Maximum allowed order value in currency units | [optional] 
-**Conditions** | [**[]CreateShippingRuleRequestConditionsInner**](CreateShippingRuleRequestConditionsInner.md) | Rule conditions (weight/price/quantity) | 
+**Conditions** | [**[]CreateShippingRuleRequestConditionsInner**](CreateShippingRuleRequestConditionsInner.md) | Price tiers; the cheapest tier the cart meets prices the rate | 
+**Availability** | Pointer to [**[]CreateShippingRuleRequestAvailabilityInner**](CreateShippingRuleRequestAvailabilityInner.md) | Conditions the cart must all meet for the rate to be offered, in addition to the weight and order value limits. | [optional] 
 **GenerateProformaInvoice** | Pointer to **bool** | Generate proforma invoice for shipments | [optional] [default to false]
 **GenerateCommercialInvoice** | Pointer to **bool** | Generate commercial invoice for international shipments | [optional] [default to false]
 **GeneratePackingList** | Pointer to **bool** | Generate a packing slip with parcel and item details | [optional] [default to false]
@@ -72,6 +74,41 @@ and a boolean to check if the value has been set.
 SetName sets Name field to given value.
 
 
+### GetInternalName
+
+`func (o *CreateShippingRuleRequest) GetInternalName() string`
+
+GetInternalName returns the InternalName field if non-nil, zero value otherwise.
+
+### GetInternalNameOk
+
+`func (o *CreateShippingRuleRequest) GetInternalNameOk() (*string, bool)`
+
+GetInternalNameOk returns a tuple with the InternalName field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetInternalName
+
+`func (o *CreateShippingRuleRequest) SetInternalName(v string)`
+
+SetInternalName sets InternalName field to given value.
+
+### HasInternalName
+
+`func (o *CreateShippingRuleRequest) HasInternalName() bool`
+
+HasInternalName returns a boolean if a field has been set.
+
+### SetInternalNameNil
+
+`func (o *CreateShippingRuleRequest) SetInternalNameNil(b bool)`
+
+ SetInternalNameNil sets the value for InternalName to be an explicit nil
+
+### UnsetInternalName
+`func (o *CreateShippingRuleRequest) UnsetInternalName()`
+
+UnsetInternalName ensures that no value is present for InternalName, not even an explicit nil
 ### GetDescription
 
 `func (o *CreateShippingRuleRequest) GetDescription() string`
@@ -481,6 +518,31 @@ and a boolean to check if the value has been set.
 
 SetConditions sets Conditions field to given value.
 
+
+### GetAvailability
+
+`func (o *CreateShippingRuleRequest) GetAvailability() []CreateShippingRuleRequestAvailabilityInner`
+
+GetAvailability returns the Availability field if non-nil, zero value otherwise.
+
+### GetAvailabilityOk
+
+`func (o *CreateShippingRuleRequest) GetAvailabilityOk() (*[]CreateShippingRuleRequestAvailabilityInner, bool)`
+
+GetAvailabilityOk returns a tuple with the Availability field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAvailability
+
+`func (o *CreateShippingRuleRequest) SetAvailability(v []CreateShippingRuleRequestAvailabilityInner)`
+
+SetAvailability sets Availability field to given value.
+
+### HasAvailability
+
+`func (o *CreateShippingRuleRequest) HasAvailability() bool`
+
+HasAvailability returns a boolean if a field has been set.
 
 ### GetGenerateProformaInvoice
 

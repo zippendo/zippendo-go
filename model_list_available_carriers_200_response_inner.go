@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -56,6 +55,7 @@ type ListAvailableCarriers200ResponseInner struct {
 	UncancellableProductIds []string `json:"uncancellableProductIds,omitempty"`
 	// Whether Zippendo checks the credentials with the carrier when the carrier is connected or updated.
 	VerifiesCredentials *bool `json:"verifiesCredentials,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ListAvailableCarriers200ResponseInner ListAvailableCarriers200ResponseInner
@@ -664,6 +664,11 @@ func (o ListAvailableCarriers200ResponseInner) ToMap() (map[string]interface{}, 
 	if !IsNil(o.VerifiesCredentials) {
 		toSerialize["verifiesCredentials"] = o.VerifiesCredentials
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -692,15 +697,36 @@ func (o *ListAvailableCarriers200ResponseInner) UnmarshalJSON(data []byte) (err 
 
 	varListAvailableCarriers200ResponseInner := _ListAvailableCarriers200ResponseInner{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varListAvailableCarriers200ResponseInner)
+	err = json.Unmarshal(data, &varListAvailableCarriers200ResponseInner)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ListAvailableCarriers200ResponseInner(varListAvailableCarriers200ResponseInner)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "slug")
+		delete(additionalProperties, "group")
+		delete(additionalProperties, "description")
+		delete(additionalProperties, "logo")
+		delete(additionalProperties, "brandColor")
+		delete(additionalProperties, "learnMoreUrl")
+		delete(additionalProperties, "requiredFields")
+		delete(additionalProperties, "optionalFields")
+		delete(additionalProperties, "deprecated")
+		delete(additionalProperties, "deprecationMessage")
+		delete(additionalProperties, "beta")
+		delete(additionalProperties, "generatesCustomsDocuments")
+		delete(additionalProperties, "generatesCommercialInvoice")
+		delete(additionalProperties, "cancelsShipments")
+		delete(additionalProperties, "uncancellableProductIds")
+		delete(additionalProperties, "verifiesCredentials")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -44,6 +43,7 @@ type CreateShippingQuote200ResponseRatesInner struct {
 	ProductId *string `json:"productId,omitempty"`
 	// Shipping rule ID that generated this rate
 	ShippingRuleId string `json:"shippingRuleId"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CreateShippingQuote200ResponseRatesInner CreateShippingQuote200ResponseRatesInner
@@ -415,6 +415,11 @@ func (o CreateShippingQuote200ResponseRatesInner) ToMap() (map[string]interface{
 		toSerialize["productId"] = o.ProductId
 	}
 	toSerialize["shippingRuleId"] = o.ShippingRuleId
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -446,15 +451,30 @@ func (o *CreateShippingQuote200ResponseRatesInner) UnmarshalJSON(data []byte) (e
 
 	varCreateShippingQuote200ResponseRatesInner := _CreateShippingQuote200ResponseRatesInner{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCreateShippingQuote200ResponseRatesInner)
+	err = json.Unmarshal(data, &varCreateShippingQuote200ResponseRatesInner)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CreateShippingQuote200ResponseRatesInner(varCreateShippingQuote200ResponseRatesInner)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "serviceName")
+		delete(additionalProperties, "serviceCode")
+		delete(additionalProperties, "totalPrice")
+		delete(additionalProperties, "currency")
+		delete(additionalProperties, "description")
+		delete(additionalProperties, "minDeliveryDate")
+		delete(additionalProperties, "maxDeliveryDate")
+		delete(additionalProperties, "carrierName")
+		delete(additionalProperties, "carrierSlug")
+		delete(additionalProperties, "productId")
+		delete(additionalProperties, "shippingRuleId")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

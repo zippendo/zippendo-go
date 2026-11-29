@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -56,6 +55,7 @@ type UpdateOrg200Response struct {
 	CreatedAt string `json:"createdAt"`
 	// Last update timestamp (ISO 8601)
 	UpdatedAt string `json:"updatedAt"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _UpdateOrg200Response UpdateOrg200Response
@@ -695,6 +695,11 @@ func (o UpdateOrg200Response) ToMap() (map[string]interface{}, error) {
 	toSerialize["packingSlipScanCode"] = o.PackingSlipScanCode
 	toSerialize["createdAt"] = o.CreatedAt
 	toSerialize["updatedAt"] = o.UpdatedAt
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -729,15 +734,36 @@ func (o *UpdateOrg200Response) UnmarshalJSON(data []byte) (err error) {
 
 	varUpdateOrg200Response := _UpdateOrg200Response{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varUpdateOrg200Response)
+	err = json.Unmarshal(data, &varUpdateOrg200Response)
 
 	if err != nil {
 		return err
 	}
 
 	*o = UpdateOrg200Response(varUpdateOrg200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "slug")
+		delete(additionalProperties, "description")
+		delete(additionalProperties, "currency")
+		delete(additionalProperties, "vatNumber")
+		delete(additionalProperties, "billingEmail")
+		delete(additionalProperties, "companyName")
+		delete(additionalProperties, "addressLine1")
+		delete(additionalProperties, "addressLine2")
+		delete(additionalProperties, "city")
+		delete(additionalProperties, "postalCode")
+		delete(additionalProperties, "country")
+		delete(additionalProperties, "customs")
+		delete(additionalProperties, "packingSlipScanCode")
+		delete(additionalProperties, "createdAt")
+		delete(additionalProperties, "updatedAt")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

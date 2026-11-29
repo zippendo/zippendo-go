@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -44,6 +43,7 @@ type GetOrder200ResponseShipmentsInner struct {
 	Documents []CreateShipment201ResponseDocumentsInner `json:"documents,omitempty"`
 	// Compact parcels for the order's fulfillment view (no QR/label payloads).
 	Parcels []GetOrder200ResponseShipmentsInnerParcelsInner `json:"parcels"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetOrder200ResponseShipmentsInner GetOrder200ResponseShipmentsInner
@@ -453,6 +453,11 @@ func (o GetOrder200ResponseShipmentsInner) ToMap() (map[string]interface{}, erro
 		toSerialize["documents"] = o.Documents
 	}
 	toSerialize["parcels"] = o.Parcels
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -487,15 +492,31 @@ func (o *GetOrder200ResponseShipmentsInner) UnmarshalJSON(data []byte) (err erro
 
 	varGetOrder200ResponseShipmentsInner := _GetOrder200ResponseShipmentsInner{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetOrder200ResponseShipmentsInner)
+	err = json.Unmarshal(data, &varGetOrder200ResponseShipmentsInner)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetOrder200ResponseShipmentsInner(varGetOrder200ResponseShipmentsInner)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "reference")
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "tracking")
+		delete(additionalProperties, "carrierSettings")
+		delete(additionalProperties, "servicePointId")
+		delete(additionalProperties, "createdAt")
+		delete(additionalProperties, "updatedAt")
+		delete(additionalProperties, "shippingRuleId")
+		delete(additionalProperties, "documents")
+		delete(additionalProperties, "parcels")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

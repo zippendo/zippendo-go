@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -31,6 +30,7 @@ type GetOrder200ResponseShipmentsInnerParcelsInner struct {
 	Dimensions CreateShipment201ResponseParcelsInnerDimensions `json:"dimensions"`
 	// Contents of this parcel.
 	OrderLines []GetOrder200ResponseShipmentsInnerParcelsInnerOrderLinesInner `json:"orderLines"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetOrder200ResponseShipmentsInnerParcelsInner GetOrder200ResponseShipmentsInnerParcelsInner
@@ -192,6 +192,11 @@ func (o GetOrder200ResponseShipmentsInnerParcelsInner) ToMap() (map[string]inter
 	toSerialize["weightUnit"] = o.WeightUnit
 	toSerialize["dimensions"] = o.Dimensions
 	toSerialize["orderLines"] = o.OrderLines
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -223,15 +228,24 @@ func (o *GetOrder200ResponseShipmentsInnerParcelsInner) UnmarshalJSON(data []byt
 
 	varGetOrder200ResponseShipmentsInnerParcelsInner := _GetOrder200ResponseShipmentsInnerParcelsInner{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetOrder200ResponseShipmentsInnerParcelsInner)
+	err = json.Unmarshal(data, &varGetOrder200ResponseShipmentsInnerParcelsInner)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetOrder200ResponseShipmentsInnerParcelsInner(varGetOrder200ResponseShipmentsInnerParcelsInner)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "weight")
+		delete(additionalProperties, "weightUnit")
+		delete(additionalProperties, "dimensions")
+		delete(additionalProperties, "orderLines")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

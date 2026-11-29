@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -26,6 +25,7 @@ type CreateShipment201ResponsePartiesInnerAttributesInner struct {
 	Name string `json:"name"`
 	// Value of the party attribute.
 	Value string `json:"value"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CreateShipment201ResponsePartiesInnerAttributesInner CreateShipment201ResponsePartiesInnerAttributesInner
@@ -109,6 +109,11 @@ func (o CreateShipment201ResponsePartiesInnerAttributesInner) ToMap() (map[strin
 	toSerialize := map[string]interface{}{}
 	toSerialize["name"] = o.Name
 	toSerialize["value"] = o.Value
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -137,15 +142,21 @@ func (o *CreateShipment201ResponsePartiesInnerAttributesInner) UnmarshalJSON(dat
 
 	varCreateShipment201ResponsePartiesInnerAttributesInner := _CreateShipment201ResponsePartiesInnerAttributesInner{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCreateShipment201ResponsePartiesInnerAttributesInner)
+	err = json.Unmarshal(data, &varCreateShipment201ResponsePartiesInnerAttributesInner)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CreateShipment201ResponsePartiesInnerAttributesInner(varCreateShipment201ResponsePartiesInnerAttributesInner)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "value")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

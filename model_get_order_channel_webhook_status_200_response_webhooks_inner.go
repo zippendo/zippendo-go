@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -34,6 +33,7 @@ type GetOrderChannelWebhookStatus200ResponseWebhooksInner struct {
 	DeliveryUrl *string `json:"deliveryUrl,omitempty"`
 	// WooCommerce webhook status. A value other than `active` means WooCommerce disabled the webhook (e.g. after repeated delivery failures).
 	Status *string `json:"status,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetOrderChannelWebhookStatus200ResponseWebhooksInner GetOrderChannelWebhookStatus200ResponseWebhooksInner
@@ -239,6 +239,11 @@ func (o GetOrderChannelWebhookStatus200ResponseWebhooksInner) ToMap() (map[strin
 	if !IsNil(o.Status) {
 		toSerialize["status"] = o.Status
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -269,15 +274,25 @@ func (o *GetOrderChannelWebhookStatus200ResponseWebhooksInner) UnmarshalJSON(dat
 
 	varGetOrderChannelWebhookStatus200ResponseWebhooksInner := _GetOrderChannelWebhookStatus200ResponseWebhooksInner{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetOrderChannelWebhookStatus200ResponseWebhooksInner)
+	err = json.Unmarshal(data, &varGetOrderChannelWebhookStatus200ResponseWebhooksInner)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetOrderChannelWebhookStatus200ResponseWebhooksInner(varGetOrderChannelWebhookStatus200ResponseWebhooksInner)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "topic")
+		delete(additionalProperties, "address")
+		delete(additionalProperties, "createdAt")
+		delete(additionalProperties, "deliveryUrl")
+		delete(additionalProperties, "status")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

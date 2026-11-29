@@ -9,8 +9,12 @@ Name | Type | Description | Notes
 **Type** | **string** | Direction of the shipment relative to the organization. | 
 **CarrierSettings** | [**ListShipments200ResponseDataInnerCarrierSettings**](ListShipments200ResponseDataInnerCarrierSettings.md) |  | 
 **Status** | **string** | Lifecycle status of the shipment. | 
+**TrackingStatus** | Pointer to **string** | The latest tracking status the carrier reported. Left out until the carrier reports one. | [optional] 
 **BrandId** | **NullableString** | Brand this record belongs to, or null when it is organization-wide | 
 **Address** | Pointer to [**NullableListShipments200ResponseDataInnerAddress**](ListShipments200ResponseDataInnerAddress.md) |  | [optional] 
+**Origin** | [**NullableListShipments200ResponseDataInnerOrigin**](ListShipments200ResponseDataInnerOrigin.md) |  | 
+**Destination** | [**NullableListShipments200ResponseDataInnerDestination**](ListShipments200ResponseDataInnerDestination.md) |  | 
+**ShippingRule** | [**NullableListShipments200ResponseDataInnerShippingRule**](ListShipments200ResponseDataInnerShippingRule.md) |  | 
 **CreatedAt** | **string** | Timestamp when the shipment was created. | 
 **UpdatedAt** | **string** | Timestamp when the shipment was last updated. | 
 
@@ -18,7 +22,7 @@ Name | Type | Description | Notes
 
 ### NewListShipments200ResponseDataInner
 
-`func NewListShipments200ResponseDataInner(id string, reference string, type_ string, carrierSettings ListShipments200ResponseDataInnerCarrierSettings, status string, brandId NullableString, createdAt string, updatedAt string, ) *ListShipments200ResponseDataInner`
+`func NewListShipments200ResponseDataInner(id string, reference string, type_ string, carrierSettings ListShipments200ResponseDataInnerCarrierSettings, status string, brandId NullableString, origin NullableListShipments200ResponseDataInnerOrigin, destination NullableListShipments200ResponseDataInnerDestination, shippingRule NullableListShipments200ResponseDataInnerShippingRule, createdAt string, updatedAt string, ) *ListShipments200ResponseDataInner`
 
 NewListShipments200ResponseDataInner instantiates a new ListShipments200ResponseDataInner object
 This constructor will assign default values to properties that have it defined,
@@ -133,6 +137,31 @@ and a boolean to check if the value has been set.
 SetStatus sets Status field to given value.
 
 
+### GetTrackingStatus
+
+`func (o *ListShipments200ResponseDataInner) GetTrackingStatus() string`
+
+GetTrackingStatus returns the TrackingStatus field if non-nil, zero value otherwise.
+
+### GetTrackingStatusOk
+
+`func (o *ListShipments200ResponseDataInner) GetTrackingStatusOk() (*string, bool)`
+
+GetTrackingStatusOk returns a tuple with the TrackingStatus field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTrackingStatus
+
+`func (o *ListShipments200ResponseDataInner) SetTrackingStatus(v string)`
+
+SetTrackingStatus sets TrackingStatus field to given value.
+
+### HasTrackingStatus
+
+`func (o *ListShipments200ResponseDataInner) HasTrackingStatus() bool`
+
+HasTrackingStatus returns a boolean if a field has been set.
+
 ### GetBrandId
 
 `func (o *ListShipments200ResponseDataInner) GetBrandId() string`
@@ -198,6 +227,96 @@ HasAddress returns a boolean if a field has been set.
 `func (o *ListShipments200ResponseDataInner) UnsetAddress()`
 
 UnsetAddress ensures that no value is present for Address, not even an explicit nil
+### GetOrigin
+
+`func (o *ListShipments200ResponseDataInner) GetOrigin() ListShipments200ResponseDataInnerOrigin`
+
+GetOrigin returns the Origin field if non-nil, zero value otherwise.
+
+### GetOriginOk
+
+`func (o *ListShipments200ResponseDataInner) GetOriginOk() (*ListShipments200ResponseDataInnerOrigin, bool)`
+
+GetOriginOk returns a tuple with the Origin field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOrigin
+
+`func (o *ListShipments200ResponseDataInner) SetOrigin(v ListShipments200ResponseDataInnerOrigin)`
+
+SetOrigin sets Origin field to given value.
+
+
+### SetOriginNil
+
+`func (o *ListShipments200ResponseDataInner) SetOriginNil(b bool)`
+
+ SetOriginNil sets the value for Origin to be an explicit nil
+
+### UnsetOrigin
+`func (o *ListShipments200ResponseDataInner) UnsetOrigin()`
+
+UnsetOrigin ensures that no value is present for Origin, not even an explicit nil
+### GetDestination
+
+`func (o *ListShipments200ResponseDataInner) GetDestination() ListShipments200ResponseDataInnerDestination`
+
+GetDestination returns the Destination field if non-nil, zero value otherwise.
+
+### GetDestinationOk
+
+`func (o *ListShipments200ResponseDataInner) GetDestinationOk() (*ListShipments200ResponseDataInnerDestination, bool)`
+
+GetDestinationOk returns a tuple with the Destination field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDestination
+
+`func (o *ListShipments200ResponseDataInner) SetDestination(v ListShipments200ResponseDataInnerDestination)`
+
+SetDestination sets Destination field to given value.
+
+
+### SetDestinationNil
+
+`func (o *ListShipments200ResponseDataInner) SetDestinationNil(b bool)`
+
+ SetDestinationNil sets the value for Destination to be an explicit nil
+
+### UnsetDestination
+`func (o *ListShipments200ResponseDataInner) UnsetDestination()`
+
+UnsetDestination ensures that no value is present for Destination, not even an explicit nil
+### GetShippingRule
+
+`func (o *ListShipments200ResponseDataInner) GetShippingRule() ListShipments200ResponseDataInnerShippingRule`
+
+GetShippingRule returns the ShippingRule field if non-nil, zero value otherwise.
+
+### GetShippingRuleOk
+
+`func (o *ListShipments200ResponseDataInner) GetShippingRuleOk() (*ListShipments200ResponseDataInnerShippingRule, bool)`
+
+GetShippingRuleOk returns a tuple with the ShippingRule field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetShippingRule
+
+`func (o *ListShipments200ResponseDataInner) SetShippingRule(v ListShipments200ResponseDataInnerShippingRule)`
+
+SetShippingRule sets ShippingRule field to given value.
+
+
+### SetShippingRuleNil
+
+`func (o *ListShipments200ResponseDataInner) SetShippingRuleNil(b bool)`
+
+ SetShippingRuleNil sets the value for ShippingRule to be an explicit nil
+
+### UnsetShippingRule
+`func (o *ListShipments200ResponseDataInner) UnsetShippingRule()`
+
+UnsetShippingRule ensures that no value is present for ShippingRule, not even an explicit nil
 ### GetCreatedAt
 
 `func (o *ListShipments200ResponseDataInner) GetCreatedAt() string`

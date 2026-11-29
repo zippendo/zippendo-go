@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -30,6 +29,7 @@ type ListShipments200ResponseDataInnerCarrierSettings struct {
 	Services []string `json:"services"`
 	// Carrier-specific extra parameters as key/value pairs.
 	AdditionalParameters map[string]ListShippingRules200ResponseDataInnerAdditionalParametersValue `json:"additionalParameters"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ListShipments200ResponseDataInnerCarrierSettings ListShipments200ResponseDataInnerCarrierSettings
@@ -165,6 +165,11 @@ func (o ListShipments200ResponseDataInnerCarrierSettings) ToMap() (map[string]in
 	toSerialize["productId"] = o.ProductId
 	toSerialize["services"] = o.Services
 	toSerialize["additionalParameters"] = o.AdditionalParameters
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -195,15 +200,23 @@ func (o *ListShipments200ResponseDataInnerCarrierSettings) UnmarshalJSON(data []
 
 	varListShipments200ResponseDataInnerCarrierSettings := _ListShipments200ResponseDataInnerCarrierSettings{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varListShipments200ResponseDataInnerCarrierSettings)
+	err = json.Unmarshal(data, &varListShipments200ResponseDataInnerCarrierSettings)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ListShipments200ResponseDataInnerCarrierSettings(varListShipments200ResponseDataInnerCarrierSettings)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "carrierId")
+		delete(additionalProperties, "productId")
+		delete(additionalProperties, "services")
+		delete(additionalProperties, "additionalParameters")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

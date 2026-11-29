@@ -11,6 +11,9 @@ Name | Type | Description | Notes
 **Price** | **float32** | Price in cents | 
 **ProductId** | Pointer to **NullableString** | Product ID | [optional] 
 **VariantId** | Pointer to **NullableString** | Variant ID | [optional] 
+**LengthCm** | Pointer to **float32** | Per-unit length in centimetres. 0 means unknown. | [optional] 
+**WidthCm** | Pointer to **float32** | Per-unit width in centimetres. 0 means unknown. | [optional] 
+**HeightCm** | Pointer to **float32** | Per-unit height in centimetres. 0 means unknown. | [optional] 
 
 ## Methods
 
@@ -216,6 +219,81 @@ HasVariantId returns a boolean if a field has been set.
 `func (o *CreateShippingQuoteRequestItemsInner) UnsetVariantId()`
 
 UnsetVariantId ensures that no value is present for VariantId, not even an explicit nil
+### GetLengthCm
+
+`func (o *CreateShippingQuoteRequestItemsInner) GetLengthCm() float32`
+
+GetLengthCm returns the LengthCm field if non-nil, zero value otherwise.
+
+### GetLengthCmOk
+
+`func (o *CreateShippingQuoteRequestItemsInner) GetLengthCmOk() (*float32, bool)`
+
+GetLengthCmOk returns a tuple with the LengthCm field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLengthCm
+
+`func (o *CreateShippingQuoteRequestItemsInner) SetLengthCm(v float32)`
+
+SetLengthCm sets LengthCm field to given value.
+
+### HasLengthCm
+
+`func (o *CreateShippingQuoteRequestItemsInner) HasLengthCm() bool`
+
+HasLengthCm returns a boolean if a field has been set.
+
+### GetWidthCm
+
+`func (o *CreateShippingQuoteRequestItemsInner) GetWidthCm() float32`
+
+GetWidthCm returns the WidthCm field if non-nil, zero value otherwise.
+
+### GetWidthCmOk
+
+`func (o *CreateShippingQuoteRequestItemsInner) GetWidthCmOk() (*float32, bool)`
+
+GetWidthCmOk returns a tuple with the WidthCm field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetWidthCm
+
+`func (o *CreateShippingQuoteRequestItemsInner) SetWidthCm(v float32)`
+
+SetWidthCm sets WidthCm field to given value.
+
+### HasWidthCm
+
+`func (o *CreateShippingQuoteRequestItemsInner) HasWidthCm() bool`
+
+HasWidthCm returns a boolean if a field has been set.
+
+### GetHeightCm
+
+`func (o *CreateShippingQuoteRequestItemsInner) GetHeightCm() float32`
+
+GetHeightCm returns the HeightCm field if non-nil, zero value otherwise.
+
+### GetHeightCmOk
+
+`func (o *CreateShippingQuoteRequestItemsInner) GetHeightCmOk() (*float32, bool)`
+
+GetHeightCmOk returns a tuple with the HeightCm field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetHeightCm
+
+`func (o *CreateShippingQuoteRequestItemsInner) SetHeightCm(v float32)`
+
+SetHeightCm sets HeightCm field to given value.
+
+### HasHeightCm
+
+`func (o *CreateShippingQuoteRequestItemsInner) HasHeightCm() bool`
+
+HasHeightCm returns a boolean if a field has been set.
+
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

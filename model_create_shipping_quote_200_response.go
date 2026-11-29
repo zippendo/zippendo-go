@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -24,6 +23,7 @@ var _ MappedNullable = &CreateShippingQuote200Response{}
 type CreateShippingQuote200Response struct {
 	// Available shipping rates
 	Rates []CreateShippingQuote200ResponseRatesInner `json:"rates"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CreateShippingQuote200Response CreateShippingQuote200Response
@@ -81,6 +81,11 @@ func (o CreateShippingQuote200Response) MarshalJSON() ([]byte, error) {
 func (o CreateShippingQuote200Response) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["rates"] = o.Rates
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -108,15 +113,20 @@ func (o *CreateShippingQuote200Response) UnmarshalJSON(data []byte) (err error) 
 
 	varCreateShippingQuote200Response := _CreateShippingQuote200Response{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCreateShippingQuote200Response)
+	err = json.Unmarshal(data, &varCreateShippingQuote200Response)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CreateShippingQuote200Response(varCreateShippingQuote200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "rates")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

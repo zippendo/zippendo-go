@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,7 +22,7 @@ var _ MappedNullable = &ListShippingRules200ResponseDataInnerConditionsInnerOneO
 // ListShippingRules200ResponseDataInnerConditionsInnerOneOf struct for ListShippingRules200ResponseDataInnerConditionsInnerOneOf
 type ListShippingRules200ResponseDataInnerConditionsInnerOneOf struct {
 	// Condition type discriminator
-	Type string `json:"type"`
+	Type string `json:"type" validate:"regexp=^weight$"`
 	// Minimum weight in kg (inclusive)
 	Min float32 `json:"min"`
 	// Maximum weight in kg (inclusive)
@@ -32,6 +31,7 @@ type ListShippingRules200ResponseDataInnerConditionsInnerOneOf struct {
 	ShippingPrice float32 `json:"shippingPrice"`
 	// ISO 4217 currency code
 	Currency string `json:"currency"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ListShippingRules200ResponseDataInnerConditionsInnerOneOf ListShippingRules200ResponseDataInnerConditionsInnerOneOf
@@ -193,6 +193,11 @@ func (o ListShippingRules200ResponseDataInnerConditionsInnerOneOf) ToMap() (map[
 	toSerialize["max"] = o.Max
 	toSerialize["shippingPrice"] = o.ShippingPrice
 	toSerialize["currency"] = o.Currency
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -224,15 +229,24 @@ func (o *ListShippingRules200ResponseDataInnerConditionsInnerOneOf) UnmarshalJSO
 
 	varListShippingRules200ResponseDataInnerConditionsInnerOneOf := _ListShippingRules200ResponseDataInnerConditionsInnerOneOf{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varListShippingRules200ResponseDataInnerConditionsInnerOneOf)
+	err = json.Unmarshal(data, &varListShippingRules200ResponseDataInnerConditionsInnerOneOf)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ListShippingRules200ResponseDataInnerConditionsInnerOneOf(varListShippingRules200ResponseDataInnerConditionsInnerOneOf)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "min")
+		delete(additionalProperties, "max")
+		delete(additionalProperties, "shippingPrice")
+		delete(additionalProperties, "currency")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -36,6 +36,12 @@ type CreateShippingQuoteRequestItemsInner struct {
 	ProductId NullableString `json:"productId,omitempty"`
 	// Variant ID
 	VariantId NullableString `json:"variantId,omitempty"`
+	// Per-unit length in centimetres. 0 means unknown.
+	LengthCm *float32 `json:"lengthCm,omitempty"`
+	// Per-unit width in centimetres. 0 means unknown.
+	WidthCm *float32 `json:"widthCm,omitempty"`
+	// Per-unit height in centimetres. 0 means unknown.
+	HeightCm *float32 `json:"heightCm,omitempty"`
 }
 
 type _CreateShippingQuoteRequestItemsInner CreateShippingQuoteRequestItemsInner
@@ -283,6 +289,102 @@ func (o *CreateShippingQuoteRequestItemsInner) UnsetVariantId() {
 	o.VariantId.Unset()
 }
 
+// GetLengthCm returns the LengthCm field value if set, zero value otherwise.
+func (o *CreateShippingQuoteRequestItemsInner) GetLengthCm() float32 {
+	if o == nil || IsNil(o.LengthCm) {
+		var ret float32
+		return ret
+	}
+	return *o.LengthCm
+}
+
+// GetLengthCmOk returns a tuple with the LengthCm field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateShippingQuoteRequestItemsInner) GetLengthCmOk() (*float32, bool) {
+	if o == nil || IsNil(o.LengthCm) {
+		return nil, false
+	}
+	return o.LengthCm, true
+}
+
+// HasLengthCm returns a boolean if a field has been set.
+func (o *CreateShippingQuoteRequestItemsInner) HasLengthCm() bool {
+	if o != nil && !IsNil(o.LengthCm) {
+		return true
+	}
+
+	return false
+}
+
+// SetLengthCm gets a reference to the given float32 and assigns it to the LengthCm field.
+func (o *CreateShippingQuoteRequestItemsInner) SetLengthCm(v float32) {
+	o.LengthCm = &v
+}
+
+// GetWidthCm returns the WidthCm field value if set, zero value otherwise.
+func (o *CreateShippingQuoteRequestItemsInner) GetWidthCm() float32 {
+	if o == nil || IsNil(o.WidthCm) {
+		var ret float32
+		return ret
+	}
+	return *o.WidthCm
+}
+
+// GetWidthCmOk returns a tuple with the WidthCm field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateShippingQuoteRequestItemsInner) GetWidthCmOk() (*float32, bool) {
+	if o == nil || IsNil(o.WidthCm) {
+		return nil, false
+	}
+	return o.WidthCm, true
+}
+
+// HasWidthCm returns a boolean if a field has been set.
+func (o *CreateShippingQuoteRequestItemsInner) HasWidthCm() bool {
+	if o != nil && !IsNil(o.WidthCm) {
+		return true
+	}
+
+	return false
+}
+
+// SetWidthCm gets a reference to the given float32 and assigns it to the WidthCm field.
+func (o *CreateShippingQuoteRequestItemsInner) SetWidthCm(v float32) {
+	o.WidthCm = &v
+}
+
+// GetHeightCm returns the HeightCm field value if set, zero value otherwise.
+func (o *CreateShippingQuoteRequestItemsInner) GetHeightCm() float32 {
+	if o == nil || IsNil(o.HeightCm) {
+		var ret float32
+		return ret
+	}
+	return *o.HeightCm
+}
+
+// GetHeightCmOk returns a tuple with the HeightCm field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateShippingQuoteRequestItemsInner) GetHeightCmOk() (*float32, bool) {
+	if o == nil || IsNil(o.HeightCm) {
+		return nil, false
+	}
+	return o.HeightCm, true
+}
+
+// HasHeightCm returns a boolean if a field has been set.
+func (o *CreateShippingQuoteRequestItemsInner) HasHeightCm() bool {
+	if o != nil && !IsNil(o.HeightCm) {
+		return true
+	}
+
+	return false
+}
+
+// SetHeightCm gets a reference to the given float32 and assigns it to the HeightCm field.
+func (o *CreateShippingQuoteRequestItemsInner) SetHeightCm(v float32) {
+	o.HeightCm = &v
+}
+
 func (o CreateShippingQuoteRequestItemsInner) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -305,6 +407,15 @@ func (o CreateShippingQuoteRequestItemsInner) ToMap() (map[string]interface{}, e
 	}
 	if o.VariantId.IsSet() {
 		toSerialize["variantId"] = o.VariantId.Get()
+	}
+	if !IsNil(o.LengthCm) {
+		toSerialize["lengthCm"] = o.LengthCm
+	}
+	if !IsNil(o.WidthCm) {
+		toSerialize["widthCm"] = o.WidthCm
+	}
+	if !IsNil(o.HeightCm) {
+		toSerialize["heightCm"] = o.HeightCm
 	}
 	return toSerialize, nil
 }

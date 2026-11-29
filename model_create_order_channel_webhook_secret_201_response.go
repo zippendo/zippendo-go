@@ -14,7 +14,6 @@ package zippendo
 import (
 	"encoding/json"
 	"time"
-	"bytes"
 	"fmt"
 )
 
@@ -29,6 +28,7 @@ type CreateOrderChannelWebhookSecret201Response struct {
 	WebhookUrl string `json:"webhookUrl"`
 	// When this secret was issued (ISO 8601).
 	CreatedAt time.Time `json:"createdAt" validate:"regexp=^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CreateOrderChannelWebhookSecret201Response CreateOrderChannelWebhookSecret201Response
@@ -138,6 +138,11 @@ func (o CreateOrderChannelWebhookSecret201Response) ToMap() (map[string]interfac
 	toSerialize["secret"] = o.Secret
 	toSerialize["webhookUrl"] = o.WebhookUrl
 	toSerialize["createdAt"] = o.CreatedAt
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -167,15 +172,22 @@ func (o *CreateOrderChannelWebhookSecret201Response) UnmarshalJSON(data []byte) 
 
 	varCreateOrderChannelWebhookSecret201Response := _CreateOrderChannelWebhookSecret201Response{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCreateOrderChannelWebhookSecret201Response)
+	err = json.Unmarshal(data, &varCreateOrderChannelWebhookSecret201Response)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CreateOrderChannelWebhookSecret201Response(varCreateOrderChannelWebhookSecret201Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "secret")
+		delete(additionalProperties, "webhookUrl")
+		delete(additionalProperties, "createdAt")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

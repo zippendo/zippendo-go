@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -26,6 +25,7 @@ type GetBillingUsage200ResponseCurrentPeriod struct {
 	Start string `json:"start"`
 	// End of the current usage period (ISO 8601)
 	End string `json:"end"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetBillingUsage200ResponseCurrentPeriod GetBillingUsage200ResponseCurrentPeriod
@@ -109,6 +109,11 @@ func (o GetBillingUsage200ResponseCurrentPeriod) ToMap() (map[string]interface{}
 	toSerialize := map[string]interface{}{}
 	toSerialize["start"] = o.Start
 	toSerialize["end"] = o.End
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -137,15 +142,21 @@ func (o *GetBillingUsage200ResponseCurrentPeriod) UnmarshalJSON(data []byte) (er
 
 	varGetBillingUsage200ResponseCurrentPeriod := _GetBillingUsage200ResponseCurrentPeriod{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetBillingUsage200ResponseCurrentPeriod)
+	err = json.Unmarshal(data, &varGetBillingUsage200ResponseCurrentPeriod)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetBillingUsage200ResponseCurrentPeriod(varGetBillingUsage200ResponseCurrentPeriod)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "start")
+		delete(additionalProperties, "end")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

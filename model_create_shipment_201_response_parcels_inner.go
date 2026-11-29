@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -43,6 +42,7 @@ type CreateShipment201ResponseParcelsInner struct {
 	QrCodeDataUri NullableString `json:"qrCodeDataUri,omitempty"`
 	// Carrier-hosted URL of the QR code image for label-free drop-off, returned by carriers (e.g. Bring) that link to the image rather than embedding it. Independent of `qrCodeDataUri` — both are set when the hosted image was inlined successfully; null for carriers that only return embedded bytes.
 	QrCodeUrl NullableString `json:"qrCodeUrl,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CreateShipment201ResponseParcelsInner CreateShipment201ResponseParcelsInner
@@ -483,6 +483,11 @@ func (o CreateShipment201ResponseParcelsInner) ToMap() (map[string]interface{}, 
 	if o.QrCodeUrl.IsSet() {
 		toSerialize["qrCodeUrl"] = o.QrCodeUrl.Get()
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -513,15 +518,30 @@ func (o *CreateShipment201ResponseParcelsInner) UnmarshalJSON(data []byte) (err 
 
 	varCreateShipment201ResponseParcelsInner := _CreateShipment201ResponseParcelsInner{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCreateShipment201ResponseParcelsInner)
+	err = json.Unmarshal(data, &varCreateShipment201ResponseParcelsInner)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CreateShipment201ResponseParcelsInner(varCreateShipment201ResponseParcelsInner)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "weight")
+		delete(additionalProperties, "weightUnit")
+		delete(additionalProperties, "dimensions")
+		delete(additionalProperties, "orderLines")
+		delete(additionalProperties, "trackingNumber")
+		delete(additionalProperties, "trackingUrl")
+		delete(additionalProperties, "labelFreeCode")
+		delete(additionalProperties, "qrCodeLink")
+		delete(additionalProperties, "qrCodeDataUri")
+		delete(additionalProperties, "qrCodeUrl")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

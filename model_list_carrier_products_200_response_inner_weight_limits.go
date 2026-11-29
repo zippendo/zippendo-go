@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -28,6 +27,7 @@ type ListCarrierProducts200ResponseInnerWeightLimits struct {
 	Max float32 `json:"max"`
 	// Unit of the weight limits
 	Unit string `json:"unit"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ListCarrierProducts200ResponseInnerWeightLimits ListCarrierProducts200ResponseInnerWeightLimits
@@ -137,6 +137,11 @@ func (o ListCarrierProducts200ResponseInnerWeightLimits) ToMap() (map[string]int
 	toSerialize["min"] = o.Min
 	toSerialize["max"] = o.Max
 	toSerialize["unit"] = o.Unit
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -166,15 +171,22 @@ func (o *ListCarrierProducts200ResponseInnerWeightLimits) UnmarshalJSON(data []b
 
 	varListCarrierProducts200ResponseInnerWeightLimits := _ListCarrierProducts200ResponseInnerWeightLimits{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varListCarrierProducts200ResponseInnerWeightLimits)
+	err = json.Unmarshal(data, &varListCarrierProducts200ResponseInnerWeightLimits)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ListCarrierProducts200ResponseInnerWeightLimits(varListCarrierProducts200ResponseInnerWeightLimits)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "min")
+		delete(additionalProperties, "max")
+		delete(additionalProperties, "unit")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -22,6 +22,8 @@ var _ MappedNullable = &UpdateShippingRuleRequest{}
 type UpdateShippingRuleRequest struct {
 	// Shipping rule name
 	Name *string `json:"name,omitempty"`
+	// Your own label for the rule in lists and pickers; blank clears it. Checkout shows `name`, never this.
+	InternalName NullableString `json:"internalName,omitempty"`
 	// Optional description
 	Description *string `json:"description,omitempty"`
 	// Checkout name and description per language; a blank field falls back to the rule's own text
@@ -52,8 +54,10 @@ type UpdateShippingRuleRequest struct {
 	MinOrderValue NullableFloat32 `json:"minOrderValue,omitempty"`
 	// Maximum allowed order value in currency units
 	MaxOrderValue NullableFloat32 `json:"maxOrderValue,omitempty"`
-	// Rule conditions (weight/price/quantity)
+	// Price tiers; the cheapest tier the cart meets prices the rate
 	Conditions []CreateShippingRuleRequestConditionsInner `json:"conditions,omitempty"`
+	// Conditions the cart must all meet for the rate to be offered, in addition to the weight and order value limits.
+	Availability []CreateShippingRuleRequestAvailabilityInner `json:"availability,omitempty"`
 	// Generate proforma invoice for shipments
 	GenerateProformaInvoice *bool `json:"generateProformaInvoice,omitempty"`
 	// Generate commercial invoice for international shipments
@@ -125,6 +129,48 @@ func (o *UpdateShippingRuleRequest) HasName() bool {
 // SetName gets a reference to the given string and assigns it to the Name field.
 func (o *UpdateShippingRuleRequest) SetName(v string) {
 	o.Name = &v
+}
+
+// GetInternalName returns the InternalName field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateShippingRuleRequest) GetInternalName() string {
+	if o == nil || IsNil(o.InternalName.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.InternalName.Get()
+}
+
+// GetInternalNameOk returns a tuple with the InternalName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateShippingRuleRequest) GetInternalNameOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.InternalName.Get(), o.InternalName.IsSet()
+}
+
+// HasInternalName returns a boolean if a field has been set.
+func (o *UpdateShippingRuleRequest) HasInternalName() bool {
+	if o != nil && o.InternalName.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetInternalName gets a reference to the given NullableString and assigns it to the InternalName field.
+func (o *UpdateShippingRuleRequest) SetInternalName(v string) {
+	o.InternalName.Set(&v)
+}
+// SetInternalNameNil sets the value for InternalName to be an explicit nil
+func (o *UpdateShippingRuleRequest) SetInternalNameNil() {
+	o.InternalName.Set(nil)
+}
+
+// UnsetInternalName ensures that no value is present for InternalName, not even an explicit nil
+func (o *UpdateShippingRuleRequest) UnsetInternalName() {
+	o.InternalName.Unset()
 }
 
 // GetDescription returns the Description field value if set, zero value otherwise.
@@ -679,6 +725,38 @@ func (o *UpdateShippingRuleRequest) SetConditions(v []CreateShippingRuleRequestC
 	o.Conditions = v
 }
 
+// GetAvailability returns the Availability field value if set, zero value otherwise.
+func (o *UpdateShippingRuleRequest) GetAvailability() []CreateShippingRuleRequestAvailabilityInner {
+	if o == nil || IsNil(o.Availability) {
+		var ret []CreateShippingRuleRequestAvailabilityInner
+		return ret
+	}
+	return o.Availability
+}
+
+// GetAvailabilityOk returns a tuple with the Availability field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateShippingRuleRequest) GetAvailabilityOk() ([]CreateShippingRuleRequestAvailabilityInner, bool) {
+	if o == nil || IsNil(o.Availability) {
+		return nil, false
+	}
+	return o.Availability, true
+}
+
+// HasAvailability returns a boolean if a field has been set.
+func (o *UpdateShippingRuleRequest) HasAvailability() bool {
+	if o != nil && !IsNil(o.Availability) {
+		return true
+	}
+
+	return false
+}
+
+// SetAvailability gets a reference to the given []CreateShippingRuleRequestAvailabilityInner and assigns it to the Availability field.
+func (o *UpdateShippingRuleRequest) SetAvailability(v []CreateShippingRuleRequestAvailabilityInner) {
+	o.Availability = v
+}
+
 // GetGenerateProformaInvoice returns the GenerateProformaInvoice field value if set, zero value otherwise.
 func (o *UpdateShippingRuleRequest) GetGenerateProformaInvoice() bool {
 	if o == nil || IsNil(o.GenerateProformaInvoice) {
@@ -1084,6 +1162,9 @@ func (o UpdateShippingRuleRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Name) {
 		toSerialize["name"] = o.Name
 	}
+	if o.InternalName.IsSet() {
+		toSerialize["internalName"] = o.InternalName.Get()
+	}
 	if !IsNil(o.Description) {
 		toSerialize["description"] = o.Description
 	}
@@ -1131,6 +1212,9 @@ func (o UpdateShippingRuleRequest) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Conditions) {
 		toSerialize["conditions"] = o.Conditions
+	}
+	if !IsNil(o.Availability) {
+		toSerialize["availability"] = o.Availability
 	}
 	if !IsNil(o.GenerateProformaInvoice) {
 		toSerialize["generateProformaInvoice"] = o.GenerateProformaInvoice

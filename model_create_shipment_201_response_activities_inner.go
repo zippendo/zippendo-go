@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -32,6 +31,7 @@ type CreateShipment201ResponseActivitiesInner struct {
 	Metadata interface{} `json:"metadata,omitempty"`
 	// Timestamp when the activity occurred.
 	CreatedAt string `json:"createdAt"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CreateShipment201ResponseActivitiesInner CreateShipment201ResponseActivitiesInner
@@ -203,6 +203,11 @@ func (o CreateShipment201ResponseActivitiesInner) ToMap() (map[string]interface{
 		toSerialize["metadata"] = o.Metadata
 	}
 	toSerialize["createdAt"] = o.CreatedAt
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -233,15 +238,24 @@ func (o *CreateShipment201ResponseActivitiesInner) UnmarshalJSON(data []byte) (e
 
 	varCreateShipment201ResponseActivitiesInner := _CreateShipment201ResponseActivitiesInner{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCreateShipment201ResponseActivitiesInner)
+	err = json.Unmarshal(data, &varCreateShipment201ResponseActivitiesInner)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CreateShipment201ResponseActivitiesInner(varCreateShipment201ResponseActivitiesInner)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "action")
+		delete(additionalProperties, "description")
+		delete(additionalProperties, "metadata")
+		delete(additionalProperties, "createdAt")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

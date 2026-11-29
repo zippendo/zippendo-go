@@ -13,7 +13,10 @@ Name | Type | Description | Notes
 **SubtotalAmount** | Pointer to **NullableFloat32** | Order subtotal before shipping and tax. | [optional] 
 **TotalAmount** | Pointer to **NullableFloat32** | Order grand total. | [optional] 
 **Currency** | Pointer to **NullableString** | ISO 4217 currency code. | [optional] 
+**Destination** | [**NullableListOrders200ResponseDataInnerDestination**](ListOrders200ResponseDataInnerDestination.md) |  | 
+**ShippingRule** | [**NullableListOrders200ResponseDataInnerShippingRule**](ListOrders200ResponseDataInnerShippingRule.md) |  | 
 **ShipmentCount** | **int32** | Number of shipments created for the order. | 
+**TrackingStatus** | Pointer to **string** | Where the order&#39;s parcels are, from the tracking of its outbound shipments. With several shipments, an exception or a return shows first, then the shipment furthest behind. Left out while part of the order is not sent yet or has no tracking status. | [optional] 
 **OrderChannel** | [**ListOrders200ResponseDataInnerOrderChannel**](ListOrders200ResponseDataInnerOrderChannel.md) |  | 
 **CreatedAt** | **string** | Creation timestamp (ISO 8601). | 
 **UpdatedAt** | **string** | Last update timestamp (ISO 8601). | 
@@ -22,7 +25,7 @@ Name | Type | Description | Notes
 
 ### NewListOrders200ResponseDataInner
 
-`func NewListOrders200ResponseDataInner(id string, orderNumber string, status string, brandId NullableString, shipmentCount int32, orderChannel ListOrders200ResponseDataInnerOrderChannel, createdAt string, updatedAt string, ) *ListOrders200ResponseDataInner`
+`func NewListOrders200ResponseDataInner(id string, orderNumber string, status string, brandId NullableString, destination NullableListOrders200ResponseDataInnerDestination, shippingRule NullableListOrders200ResponseDataInnerShippingRule, shipmentCount int32, orderChannel ListOrders200ResponseDataInnerOrderChannel, createdAt string, updatedAt string, ) *ListOrders200ResponseDataInner`
 
 NewListOrders200ResponseDataInner instantiates a new ListOrders200ResponseDataInner object
 This constructor will assign default values to properties that have it defined,
@@ -302,6 +305,66 @@ HasCurrency returns a boolean if a field has been set.
 `func (o *ListOrders200ResponseDataInner) UnsetCurrency()`
 
 UnsetCurrency ensures that no value is present for Currency, not even an explicit nil
+### GetDestination
+
+`func (o *ListOrders200ResponseDataInner) GetDestination() ListOrders200ResponseDataInnerDestination`
+
+GetDestination returns the Destination field if non-nil, zero value otherwise.
+
+### GetDestinationOk
+
+`func (o *ListOrders200ResponseDataInner) GetDestinationOk() (*ListOrders200ResponseDataInnerDestination, bool)`
+
+GetDestinationOk returns a tuple with the Destination field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDestination
+
+`func (o *ListOrders200ResponseDataInner) SetDestination(v ListOrders200ResponseDataInnerDestination)`
+
+SetDestination sets Destination field to given value.
+
+
+### SetDestinationNil
+
+`func (o *ListOrders200ResponseDataInner) SetDestinationNil(b bool)`
+
+ SetDestinationNil sets the value for Destination to be an explicit nil
+
+### UnsetDestination
+`func (o *ListOrders200ResponseDataInner) UnsetDestination()`
+
+UnsetDestination ensures that no value is present for Destination, not even an explicit nil
+### GetShippingRule
+
+`func (o *ListOrders200ResponseDataInner) GetShippingRule() ListOrders200ResponseDataInnerShippingRule`
+
+GetShippingRule returns the ShippingRule field if non-nil, zero value otherwise.
+
+### GetShippingRuleOk
+
+`func (o *ListOrders200ResponseDataInner) GetShippingRuleOk() (*ListOrders200ResponseDataInnerShippingRule, bool)`
+
+GetShippingRuleOk returns a tuple with the ShippingRule field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetShippingRule
+
+`func (o *ListOrders200ResponseDataInner) SetShippingRule(v ListOrders200ResponseDataInnerShippingRule)`
+
+SetShippingRule sets ShippingRule field to given value.
+
+
+### SetShippingRuleNil
+
+`func (o *ListOrders200ResponseDataInner) SetShippingRuleNil(b bool)`
+
+ SetShippingRuleNil sets the value for ShippingRule to be an explicit nil
+
+### UnsetShippingRule
+`func (o *ListOrders200ResponseDataInner) UnsetShippingRule()`
+
+UnsetShippingRule ensures that no value is present for ShippingRule, not even an explicit nil
 ### GetShipmentCount
 
 `func (o *ListOrders200ResponseDataInner) GetShipmentCount() int32`
@@ -321,6 +384,31 @@ and a boolean to check if the value has been set.
 
 SetShipmentCount sets ShipmentCount field to given value.
 
+
+### GetTrackingStatus
+
+`func (o *ListOrders200ResponseDataInner) GetTrackingStatus() string`
+
+GetTrackingStatus returns the TrackingStatus field if non-nil, zero value otherwise.
+
+### GetTrackingStatusOk
+
+`func (o *ListOrders200ResponseDataInner) GetTrackingStatusOk() (*string, bool)`
+
+GetTrackingStatusOk returns a tuple with the TrackingStatus field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTrackingStatus
+
+`func (o *ListOrders200ResponseDataInner) SetTrackingStatus(v string)`
+
+SetTrackingStatus sets TrackingStatus field to given value.
+
+### HasTrackingStatus
+
+`func (o *ListOrders200ResponseDataInner) HasTrackingStatus() bool`
+
+HasTrackingStatus returns a boolean if a field has been set.
 
 ### GetOrderChannel
 

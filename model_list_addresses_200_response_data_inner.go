@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -58,6 +57,7 @@ type ListAddresses200ResponseDataInner struct {
 	CreatedAt string `json:"createdAt"`
 	// Last update timestamp (ISO 8601)
 	UpdatedAt string `json:"updatedAt"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ListAddresses200ResponseDataInner ListAddresses200ResponseDataInner
@@ -577,6 +577,11 @@ func (o ListAddresses200ResponseDataInner) ToMap() (map[string]interface{}, erro
 	toSerialize["brandId"] = o.BrandId.Get()
 	toSerialize["createdAt"] = o.CreatedAt
 	toSerialize["updatedAt"] = o.UpdatedAt
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -620,15 +625,37 @@ func (o *ListAddresses200ResponseDataInner) UnmarshalJSON(data []byte) (err erro
 
 	varListAddresses200ResponseDataInner := _ListAddresses200ResponseDataInner{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varListAddresses200ResponseDataInner)
+	err = json.Unmarshal(data, &varListAddresses200ResponseDataInner)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ListAddresses200ResponseDataInner(varListAddresses200ResponseDataInner)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "description")
+		delete(additionalProperties, "attContact")
+		delete(additionalProperties, "address1")
+		delete(additionalProperties, "address2")
+		delete(additionalProperties, "zipcode")
+		delete(additionalProperties, "city")
+		delete(additionalProperties, "phone")
+		delete(additionalProperties, "countryCode")
+		delete(additionalProperties, "state")
+		delete(additionalProperties, "email")
+		delete(additionalProperties, "customs")
+		delete(additionalProperties, "addressTypes")
+		delete(additionalProperties, "orgId")
+		delete(additionalProperties, "brandId")
+		delete(additionalProperties, "createdAt")
+		delete(additionalProperties, "updatedAt")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

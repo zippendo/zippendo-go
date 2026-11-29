@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -64,6 +63,7 @@ type GetOrder200ResponseOrderLinesInner struct {
 	Id *string `json:"id,omitempty"`
 	// Quantity already allocated to outbound shipments.
 	PackedQuantity int32 `json:"packedQuantity"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetOrder200ResponseOrderLinesInner GetOrder200ResponseOrderLinesInner
@@ -973,6 +973,11 @@ func (o GetOrder200ResponseOrderLinesInner) ToMap() (map[string]interface{}, err
 		toSerialize["id"] = o.Id
 	}
 	toSerialize["packedQuantity"] = o.PackedQuantity
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -1002,15 +1007,40 @@ func (o *GetOrder200ResponseOrderLinesInner) UnmarshalJSON(data []byte) (err err
 
 	varGetOrder200ResponseOrderLinesInner := _GetOrder200ResponseOrderLinesInner{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetOrder200ResponseOrderLinesInner)
+	err = json.Unmarshal(data, &varGetOrder200ResponseOrderLinesInner)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetOrder200ResponseOrderLinesInner(varGetOrder200ResponseOrderLinesInner)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "sku")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "quantity")
+		delete(additionalProperties, "unitPrice")
+		delete(additionalProperties, "totalPrice")
+		delete(additionalProperties, "currency")
+		delete(additionalProperties, "weight")
+		delete(additionalProperties, "weightUnit")
+		delete(additionalProperties, "variantId")
+		delete(additionalProperties, "productId")
+		delete(additionalProperties, "imageUrl")
+		delete(additionalProperties, "hsCode")
+		delete(additionalProperties, "countryOfOrigin")
+		delete(additionalProperties, "provinceOfOrigin")
+		delete(additionalProperties, "barcode")
+		delete(additionalProperties, "requiresShipping")
+		delete(additionalProperties, "taxable")
+		delete(additionalProperties, "giftCard")
+		delete(additionalProperties, "vendor")
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "packedQuantity")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -24,6 +23,7 @@ var _ MappedNullable = &GetOrg200ResponseCount{}
 type GetOrg200ResponseCount struct {
 	// Number of members in the organization
 	Members float32 `json:"members"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetOrg200ResponseCount GetOrg200ResponseCount
@@ -81,6 +81,11 @@ func (o GetOrg200ResponseCount) MarshalJSON() ([]byte, error) {
 func (o GetOrg200ResponseCount) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["members"] = o.Members
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -108,15 +113,20 @@ func (o *GetOrg200ResponseCount) UnmarshalJSON(data []byte) (err error) {
 
 	varGetOrg200ResponseCount := _GetOrg200ResponseCount{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetOrg200ResponseCount)
+	err = json.Unmarshal(data, &varGetOrg200ResponseCount)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetOrg200ResponseCount(varGetOrg200ResponseCount)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "members")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

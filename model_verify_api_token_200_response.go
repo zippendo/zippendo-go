@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -34,6 +33,7 @@ type VerifyApiToken200Response struct {
 	Scopes []string `json:"scopes,omitempty"`
 	// Expiry timestamp (ISO 8601), null if it never expires
 	ExpiresAt NullableString `json:"expiresAt,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _VerifyApiToken200Response VerifyApiToken200Response
@@ -276,6 +276,11 @@ func (o VerifyApiToken200Response) ToMap() (map[string]interface{}, error) {
 	if o.ExpiresAt.IsSet() {
 		toSerialize["expiresAt"] = o.ExpiresAt.Get()
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -303,15 +308,25 @@ func (o *VerifyApiToken200Response) UnmarshalJSON(data []byte) (err error) {
 
 	varVerifyApiToken200Response := _VerifyApiToken200Response{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varVerifyApiToken200Response)
+	err = json.Unmarshal(data, &varVerifyApiToken200Response)
 
 	if err != nil {
 		return err
 	}
 
 	*o = VerifyApiToken200Response(varVerifyApiToken200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "valid")
+		delete(additionalProperties, "tokenId")
+		delete(additionalProperties, "userId")
+		delete(additionalProperties, "orgId")
+		delete(additionalProperties, "scopes")
+		delete(additionalProperties, "expiresAt")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

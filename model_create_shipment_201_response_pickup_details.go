@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -30,6 +29,7 @@ type CreateShipment201ResponsePickupDetails struct {
 	To string `json:"to"`
 	// Pickup instruction to the carrier.
 	Instruction *string `json:"instruction,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CreateShipment201ResponsePickupDetails CreateShipment201ResponsePickupDetails
@@ -174,6 +174,11 @@ func (o CreateShipment201ResponsePickupDetails) ToMap() (map[string]interface{},
 	if !IsNil(o.Instruction) {
 		toSerialize["instruction"] = o.Instruction
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -203,15 +208,23 @@ func (o *CreateShipment201ResponsePickupDetails) UnmarshalJSON(data []byte) (err
 
 	varCreateShipment201ResponsePickupDetails := _CreateShipment201ResponsePickupDetails{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCreateShipment201ResponsePickupDetails)
+	err = json.Unmarshal(data, &varCreateShipment201ResponsePickupDetails)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CreateShipment201ResponsePickupDetails(varCreateShipment201ResponsePickupDetails)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "date")
+		delete(additionalProperties, "from")
+		delete(additionalProperties, "to")
+		delete(additionalProperties, "instruction")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

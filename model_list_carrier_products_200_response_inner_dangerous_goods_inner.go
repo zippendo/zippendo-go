@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -31,6 +30,7 @@ type ListCarrierProducts200ResponseInnerDangerousGoodsInner struct {
 	OwnedParameters []string `json:"ownedParameters,omitempty"`
 	// The carrier takes this declaration on a shipment of one parcel only.
 	SingleParcel *bool `json:"singleParcel,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ListCarrierProducts200ResponseInnerDangerousGoodsInner ListCarrierProducts200ResponseInnerDangerousGoodsInner
@@ -210,6 +210,11 @@ func (o ListCarrierProducts200ResponseInnerDangerousGoodsInner) ToMap() (map[str
 	if !IsNil(o.SingleParcel) {
 		toSerialize["singleParcel"] = o.SingleParcel
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -239,15 +244,24 @@ func (o *ListCarrierProducts200ResponseInnerDangerousGoodsInner) UnmarshalJSON(d
 
 	varListCarrierProducts200ResponseInnerDangerousGoodsInner := _ListCarrierProducts200ResponseInnerDangerousGoodsInner{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varListCarrierProducts200ResponseInnerDangerousGoodsInner)
+	err = json.Unmarshal(data, &varListCarrierProducts200ResponseInnerDangerousGoodsInner)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ListCarrierProducts200ResponseInnerDangerousGoodsInner(varListCarrierProducts200ResponseInnerDangerousGoodsInner)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "kind")
+		delete(additionalProperties, "serviceId")
+		delete(additionalProperties, "parameters")
+		delete(additionalProperties, "ownedParameters")
+		delete(additionalProperties, "singleParcel")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -24,6 +23,7 @@ var _ MappedNullable = &SplitShipment201Response{}
 type SplitShipment201Response struct {
 	OriginalShipment CreateShipment201Response `json:"originalShipment"`
 	NewShipment CreateShipment201Response `json:"newShipment"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _SplitShipment201Response SplitShipment201Response
@@ -107,6 +107,11 @@ func (o SplitShipment201Response) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["originalShipment"] = o.OriginalShipment
 	toSerialize["newShipment"] = o.NewShipment
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -135,15 +140,21 @@ func (o *SplitShipment201Response) UnmarshalJSON(data []byte) (err error) {
 
 	varSplitShipment201Response := _SplitShipment201Response{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varSplitShipment201Response)
+	err = json.Unmarshal(data, &varSplitShipment201Response)
 
 	if err != nil {
 		return err
 	}
 
 	*o = SplitShipment201Response(varSplitShipment201Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "originalShipment")
+		delete(additionalProperties, "newShipment")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

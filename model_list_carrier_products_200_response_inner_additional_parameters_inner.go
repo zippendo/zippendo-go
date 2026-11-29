@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -36,6 +35,7 @@ type ListCarrierProducts200ResponseInnerAdditionalParametersInner struct {
 	IsRequired bool `json:"isRequired"`
 	// Service IDs for which this parameter is required
 	RequiredService []string `json:"requiredService,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ListCarrierProducts200ResponseInnerAdditionalParametersInner ListCarrierProducts200ResponseInnerAdditionalParametersInner
@@ -269,6 +269,11 @@ func (o ListCarrierProducts200ResponseInnerAdditionalParametersInner) ToMap() (m
 	if !IsNil(o.RequiredService) {
 		toSerialize["requiredService"] = o.RequiredService
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -300,15 +305,26 @@ func (o *ListCarrierProducts200ResponseInnerAdditionalParametersInner) Unmarshal
 
 	varListCarrierProducts200ResponseInnerAdditionalParametersInner := _ListCarrierProducts200ResponseInnerAdditionalParametersInner{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varListCarrierProducts200ResponseInnerAdditionalParametersInner)
+	err = json.Unmarshal(data, &varListCarrierProducts200ResponseInnerAdditionalParametersInner)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ListCarrierProducts200ResponseInnerAdditionalParametersInner(varListCarrierProducts200ResponseInnerAdditionalParametersInner)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "key")
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "options")
+		delete(additionalProperties, "description")
+		delete(additionalProperties, "isRequired")
+		delete(additionalProperties, "requiredService")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

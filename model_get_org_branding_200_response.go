@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -28,6 +27,7 @@ type GetOrgBranding200Response struct {
 	SecondaryColor NullableString `json:"secondaryColor"`
 	// Authenticated URL to download the org logo image, or null if no logo is set
 	LogoUrl NullableString `json:"logoUrl"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetOrgBranding200Response GetOrgBranding200Response
@@ -143,6 +143,11 @@ func (o GetOrgBranding200Response) ToMap() (map[string]interface{}, error) {
 	toSerialize["primaryColor"] = o.PrimaryColor.Get()
 	toSerialize["secondaryColor"] = o.SecondaryColor.Get()
 	toSerialize["logoUrl"] = o.LogoUrl.Get()
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -172,15 +177,22 @@ func (o *GetOrgBranding200Response) UnmarshalJSON(data []byte) (err error) {
 
 	varGetOrgBranding200Response := _GetOrgBranding200Response{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetOrgBranding200Response)
+	err = json.Unmarshal(data, &varGetOrgBranding200Response)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetOrgBranding200Response(varGetOrgBranding200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "primaryColor")
+		delete(additionalProperties, "secondaryColor")
+		delete(additionalProperties, "logoUrl")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

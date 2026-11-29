@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -40,13 +39,18 @@ type ListOrders200ResponseDataInner struct {
 	TotalAmount NullableFloat32 `json:"totalAmount,omitempty"`
 	// ISO 4217 currency code.
 	Currency NullableString `json:"currency,omitempty"`
+	Destination NullableListOrders200ResponseDataInnerDestination `json:"destination"`
+	ShippingRule NullableListOrders200ResponseDataInnerShippingRule `json:"shippingRule"`
 	// Number of shipments created for the order.
 	ShipmentCount int32 `json:"shipmentCount"`
+	// Where the order's parcels are, from the tracking of its outbound shipments. With several shipments, an exception or a return shows first, then the shipment furthest behind. Left out while part of the order is not sent yet or has no tracking status.
+	TrackingStatus *string `json:"trackingStatus,omitempty"`
 	OrderChannel ListOrders200ResponseDataInnerOrderChannel `json:"orderChannel"`
 	// Creation timestamp (ISO 8601).
 	CreatedAt string `json:"createdAt"`
 	// Last update timestamp (ISO 8601).
 	UpdatedAt string `json:"updatedAt"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ListOrders200ResponseDataInner ListOrders200ResponseDataInner
@@ -55,12 +59,14 @@ type _ListOrders200ResponseDataInner ListOrders200ResponseDataInner
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListOrders200ResponseDataInner(id string, orderNumber string, status string, brandId NullableString, shipmentCount int32, orderChannel ListOrders200ResponseDataInnerOrderChannel, createdAt string, updatedAt string) *ListOrders200ResponseDataInner {
+func NewListOrders200ResponseDataInner(id string, orderNumber string, status string, brandId NullableString, destination NullableListOrders200ResponseDataInnerDestination, shippingRule NullableListOrders200ResponseDataInnerShippingRule, shipmentCount int32, orderChannel ListOrders200ResponseDataInnerOrderChannel, createdAt string, updatedAt string) *ListOrders200ResponseDataInner {
 	this := ListOrders200ResponseDataInner{}
 	this.Id = id
 	this.OrderNumber = orderNumber
 	this.Status = status
 	this.BrandId = brandId
+	this.Destination = destination
+	this.ShippingRule = shippingRule
 	this.ShipmentCount = shipmentCount
 	this.OrderChannel = orderChannel
 	this.CreatedAt = createdAt
@@ -384,6 +390,58 @@ func (o *ListOrders200ResponseDataInner) UnsetCurrency() {
 	o.Currency.Unset()
 }
 
+// GetDestination returns the Destination field value
+// If the value is explicit nil, the zero value for ListOrders200ResponseDataInnerDestination will be returned
+func (o *ListOrders200ResponseDataInner) GetDestination() ListOrders200ResponseDataInnerDestination {
+	if o == nil || o.Destination.Get() == nil {
+		var ret ListOrders200ResponseDataInnerDestination
+		return ret
+	}
+
+	return *o.Destination.Get()
+}
+
+// GetDestinationOk returns a tuple with the Destination field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListOrders200ResponseDataInner) GetDestinationOk() (*ListOrders200ResponseDataInnerDestination, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Destination.Get(), o.Destination.IsSet()
+}
+
+// SetDestination sets field value
+func (o *ListOrders200ResponseDataInner) SetDestination(v ListOrders200ResponseDataInnerDestination) {
+	o.Destination.Set(&v)
+}
+
+// GetShippingRule returns the ShippingRule field value
+// If the value is explicit nil, the zero value for ListOrders200ResponseDataInnerShippingRule will be returned
+func (o *ListOrders200ResponseDataInner) GetShippingRule() ListOrders200ResponseDataInnerShippingRule {
+	if o == nil || o.ShippingRule.Get() == nil {
+		var ret ListOrders200ResponseDataInnerShippingRule
+		return ret
+	}
+
+	return *o.ShippingRule.Get()
+}
+
+// GetShippingRuleOk returns a tuple with the ShippingRule field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListOrders200ResponseDataInner) GetShippingRuleOk() (*ListOrders200ResponseDataInnerShippingRule, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ShippingRule.Get(), o.ShippingRule.IsSet()
+}
+
+// SetShippingRule sets field value
+func (o *ListOrders200ResponseDataInner) SetShippingRule(v ListOrders200ResponseDataInnerShippingRule) {
+	o.ShippingRule.Set(&v)
+}
+
 // GetShipmentCount returns the ShipmentCount field value
 func (o *ListOrders200ResponseDataInner) GetShipmentCount() int32 {
 	if o == nil {
@@ -406,6 +464,38 @@ func (o *ListOrders200ResponseDataInner) GetShipmentCountOk() (*int32, bool) {
 // SetShipmentCount sets field value
 func (o *ListOrders200ResponseDataInner) SetShipmentCount(v int32) {
 	o.ShipmentCount = v
+}
+
+// GetTrackingStatus returns the TrackingStatus field value if set, zero value otherwise.
+func (o *ListOrders200ResponseDataInner) GetTrackingStatus() string {
+	if o == nil || IsNil(o.TrackingStatus) {
+		var ret string
+		return ret
+	}
+	return *o.TrackingStatus
+}
+
+// GetTrackingStatusOk returns a tuple with the TrackingStatus field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListOrders200ResponseDataInner) GetTrackingStatusOk() (*string, bool) {
+	if o == nil || IsNil(o.TrackingStatus) {
+		return nil, false
+	}
+	return o.TrackingStatus, true
+}
+
+// HasTrackingStatus returns a boolean if a field has been set.
+func (o *ListOrders200ResponseDataInner) HasTrackingStatus() bool {
+	if o != nil && !IsNil(o.TrackingStatus) {
+		return true
+	}
+
+	return false
+}
+
+// SetTrackingStatus gets a reference to the given string and assigns it to the TrackingStatus field.
+func (o *ListOrders200ResponseDataInner) SetTrackingStatus(v string) {
+	o.TrackingStatus = &v
 }
 
 // GetOrderChannel returns the OrderChannel field value
@@ -509,10 +599,20 @@ func (o ListOrders200ResponseDataInner) ToMap() (map[string]interface{}, error) 
 	if o.Currency.IsSet() {
 		toSerialize["currency"] = o.Currency.Get()
 	}
+	toSerialize["destination"] = o.Destination.Get()
+	toSerialize["shippingRule"] = o.ShippingRule.Get()
 	toSerialize["shipmentCount"] = o.ShipmentCount
+	if !IsNil(o.TrackingStatus) {
+		toSerialize["trackingStatus"] = o.TrackingStatus
+	}
 	toSerialize["orderChannel"] = o.OrderChannel
 	toSerialize["createdAt"] = o.CreatedAt
 	toSerialize["updatedAt"] = o.UpdatedAt
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -525,6 +625,8 @@ func (o *ListOrders200ResponseDataInner) UnmarshalJSON(data []byte) (err error) 
 		"orderNumber",
 		"status",
 		"brandId",
+		"destination",
+		"shippingRule",
 		"shipmentCount",
 		"orderChannel",
 		"createdAt",
@@ -547,15 +649,35 @@ func (o *ListOrders200ResponseDataInner) UnmarshalJSON(data []byte) (err error) 
 
 	varListOrders200ResponseDataInner := _ListOrders200ResponseDataInner{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varListOrders200ResponseDataInner)
+	err = json.Unmarshal(data, &varListOrders200ResponseDataInner)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ListOrders200ResponseDataInner(varListOrders200ResponseDataInner)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "orderNumber")
+		delete(additionalProperties, "customerName")
+		delete(additionalProperties, "customerEmail")
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "brandId")
+		delete(additionalProperties, "subtotalAmount")
+		delete(additionalProperties, "totalAmount")
+		delete(additionalProperties, "currency")
+		delete(additionalProperties, "destination")
+		delete(additionalProperties, "shippingRule")
+		delete(additionalProperties, "shipmentCount")
+		delete(additionalProperties, "trackingStatus")
+		delete(additionalProperties, "orderChannel")
+		delete(additionalProperties, "createdAt")
+		delete(additionalProperties, "updatedAt")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

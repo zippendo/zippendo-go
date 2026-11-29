@@ -23,7 +23,7 @@ var _ MappedNullable = &CreateShippingRuleRequestConditionsInnerOneOf2{}
 // CreateShippingRuleRequestConditionsInnerOneOf2 struct for CreateShippingRuleRequestConditionsInnerOneOf2
 type CreateShippingRuleRequestConditionsInnerOneOf2 struct {
 	// Condition type discriminator
-	Type string `json:"type"`
+	Type string `json:"type" validate:"regexp=^priceRange$"`
 	// Whether to compare against subtotal (before discounts) or total (after discounts)
 	PriceType *string `json:"priceType,omitempty"`
 	// Minimum cart value (inclusive)

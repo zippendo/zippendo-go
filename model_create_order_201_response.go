@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -57,6 +56,7 @@ type CreateOrder201Response struct {
 	CreatedAt string `json:"createdAt"`
 	// Last update timestamp (ISO 8601).
 	UpdatedAt string `json:"updatedAt"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CreateOrder201Response CreateOrder201Response
@@ -737,6 +737,11 @@ func (o CreateOrder201Response) ToMap() (map[string]interface{}, error) {
 	toSerialize["orgId"] = o.OrgId
 	toSerialize["createdAt"] = o.CreatedAt
 	toSerialize["updatedAt"] = o.UpdatedAt
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -771,15 +776,37 @@ func (o *CreateOrder201Response) UnmarshalJSON(data []byte) (err error) {
 
 	varCreateOrder201Response := _CreateOrder201Response{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCreateOrder201Response)
+	err = json.Unmarshal(data, &varCreateOrder201Response)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CreateOrder201Response(varCreateOrder201Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "orderNumber")
+		delete(additionalProperties, "externalId")
+		delete(additionalProperties, "customerName")
+		delete(additionalProperties, "customerEmail")
+		delete(additionalProperties, "shippingAddress")
+		delete(additionalProperties, "orderLines")
+		delete(additionalProperties, "subtotalAmount")
+		delete(additionalProperties, "totalAmount")
+		delete(additionalProperties, "currency")
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "shippingRuleId")
+		delete(additionalProperties, "notes")
+		delete(additionalProperties, "externalData")
+		delete(additionalProperties, "orderChannelId")
+		delete(additionalProperties, "orgId")
+		delete(additionalProperties, "createdAt")
+		delete(additionalProperties, "updatedAt")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

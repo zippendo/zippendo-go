@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -24,6 +23,7 @@ var _ MappedNullable = &DeleteOrgWebhook200Response{}
 type DeleteOrgWebhook200Response struct {
 	// Result message
 	Message string `json:"message"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _DeleteOrgWebhook200Response DeleteOrgWebhook200Response
@@ -81,6 +81,11 @@ func (o DeleteOrgWebhook200Response) MarshalJSON() ([]byte, error) {
 func (o DeleteOrgWebhook200Response) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["message"] = o.Message
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -108,15 +113,20 @@ func (o *DeleteOrgWebhook200Response) UnmarshalJSON(data []byte) (err error) {
 
 	varDeleteOrgWebhook200Response := _DeleteOrgWebhook200Response{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varDeleteOrgWebhook200Response)
+	err = json.Unmarshal(data, &varDeleteOrgWebhook200Response)
 
 	if err != nil {
 		return err
 	}
 
 	*o = DeleteOrgWebhook200Response(varDeleteOrgWebhook200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "message")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

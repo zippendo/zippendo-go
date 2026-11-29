@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -45,6 +44,7 @@ type ListCarrierProducts200ResponseInner struct {
 	// How this product declares dangerous goods: the service to request and the parameters that carry the details. Absent when the product cannot carry them.
 	DangerousGoods []ListCarrierProducts200ResponseInnerDangerousGoodsInner `json:"dangerousGoods,omitempty"`
 	WeightLimits *ListCarrierProducts200ResponseInnerWeightLimits `json:"weightLimits,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ListCarrierProducts200ResponseInner ListCarrierProducts200ResponseInner
@@ -437,6 +437,11 @@ func (o ListCarrierProducts200ResponseInner) ToMap() (map[string]interface{}, er
 	if !IsNil(o.WeightLimits) {
 		toSerialize["weightLimits"] = o.WeightLimits
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -470,15 +475,31 @@ func (o *ListCarrierProducts200ResponseInner) UnmarshalJSON(data []byte) (err er
 
 	varListCarrierProducts200ResponseInner := _ListCarrierProducts200ResponseInner{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varListCarrierProducts200ResponseInner)
+	err = json.Unmarshal(data, &varListCarrierProducts200ResponseInner)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ListCarrierProducts200ResponseInner(varListCarrierProducts200ResponseInner)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "productId")
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "description")
+		delete(additionalProperties, "availableCountries")
+		delete(additionalProperties, "availableSenderCountries")
+		delete(additionalProperties, "isServicePoint")
+		delete(additionalProperties, "isPickupAvailable")
+		delete(additionalProperties, "services")
+		delete(additionalProperties, "additionalParameters")
+		delete(additionalProperties, "dangerousGoods")
+		delete(additionalProperties, "weightLimits")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

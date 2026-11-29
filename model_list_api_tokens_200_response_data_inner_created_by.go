@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -28,6 +27,7 @@ type ListApiTokens200ResponseDataInnerCreatedBy struct {
 	Name NullableString `json:"name"`
 	// Creator email address
 	Email string `json:"email"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ListApiTokens200ResponseDataInnerCreatedBy ListApiTokens200ResponseDataInnerCreatedBy
@@ -139,6 +139,11 @@ func (o ListApiTokens200ResponseDataInnerCreatedBy) ToMap() (map[string]interfac
 	toSerialize["id"] = o.Id
 	toSerialize["name"] = o.Name.Get()
 	toSerialize["email"] = o.Email
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -168,15 +173,22 @@ func (o *ListApiTokens200ResponseDataInnerCreatedBy) UnmarshalJSON(data []byte) 
 
 	varListApiTokens200ResponseDataInnerCreatedBy := _ListApiTokens200ResponseDataInnerCreatedBy{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varListApiTokens200ResponseDataInnerCreatedBy)
+	err = json.Unmarshal(data, &varListApiTokens200ResponseDataInnerCreatedBy)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ListApiTokens200ResponseDataInnerCreatedBy(varListApiTokens200ResponseDataInnerCreatedBy)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "email")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

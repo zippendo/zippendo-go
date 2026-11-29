@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -32,6 +31,7 @@ type ListCarriers200Response struct {
 	Limit float32 `json:"limit"`
 	// Total number of pages
 	TotalPages float32 `json:"totalPages"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ListCarriers200Response ListCarriers200Response
@@ -193,6 +193,11 @@ func (o ListCarriers200Response) ToMap() (map[string]interface{}, error) {
 	toSerialize["page"] = o.Page
 	toSerialize["limit"] = o.Limit
 	toSerialize["totalPages"] = o.TotalPages
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -224,15 +229,24 @@ func (o *ListCarriers200Response) UnmarshalJSON(data []byte) (err error) {
 
 	varListCarriers200Response := _ListCarriers200Response{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varListCarriers200Response)
+	err = json.Unmarshal(data, &varListCarriers200Response)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ListCarriers200Response(varListCarriers200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "data")
+		delete(additionalProperties, "total")
+		delete(additionalProperties, "page")
+		delete(additionalProperties, "limit")
+		delete(additionalProperties, "totalPages")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

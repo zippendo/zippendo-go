@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -23,11 +22,12 @@ var _ MappedNullable = &ListShippingRules200ResponseDataInnerConditionsInnerOneO
 // ListShippingRules200ResponseDataInnerConditionsInnerOneOf4 struct for ListShippingRules200ResponseDataInnerConditionsInnerOneOf4
 type ListShippingRules200ResponseDataInnerConditionsInnerOneOf4 struct {
 	// Condition type discriminator
-	Type string `json:"type"`
+	Type string `json:"type" validate:"regexp=^flatRate$"`
 	// Flat shipping price
 	ShippingPrice float32 `json:"shippingPrice"`
 	// ISO 4217 currency code
 	Currency string `json:"currency"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ListShippingRules200ResponseDataInnerConditionsInnerOneOf4 ListShippingRules200ResponseDataInnerConditionsInnerOneOf4
@@ -137,6 +137,11 @@ func (o ListShippingRules200ResponseDataInnerConditionsInnerOneOf4) ToMap() (map
 	toSerialize["type"] = o.Type
 	toSerialize["shippingPrice"] = o.ShippingPrice
 	toSerialize["currency"] = o.Currency
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -166,15 +171,22 @@ func (o *ListShippingRules200ResponseDataInnerConditionsInnerOneOf4) UnmarshalJS
 
 	varListShippingRules200ResponseDataInnerConditionsInnerOneOf4 := _ListShippingRules200ResponseDataInnerConditionsInnerOneOf4{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varListShippingRules200ResponseDataInnerConditionsInnerOneOf4)
+	err = json.Unmarshal(data, &varListShippingRules200ResponseDataInnerConditionsInnerOneOf4)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ListShippingRules200ResponseDataInnerConditionsInnerOneOf4(varListShippingRules200ResponseDataInnerConditionsInnerOneOf4)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "shippingPrice")
+		delete(additionalProperties, "currency")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

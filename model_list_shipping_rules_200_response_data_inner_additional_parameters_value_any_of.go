@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -30,6 +29,7 @@ type ListShippingRules200ResponseDataInnerAdditionalParametersValueAnyOf struct 
 	Address string `json:"address"`
 	// Latitude/longitude of the service point.
 	Coordinates []ListShippingRules200ResponseDataInnerAdditionalParametersValueAnyOfCoordinatesInner `json:"coordinates,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ListShippingRules200ResponseDataInnerAdditionalParametersValueAnyOf ListShippingRules200ResponseDataInnerAdditionalParametersValueAnyOf
@@ -174,6 +174,11 @@ func (o ListShippingRules200ResponseDataInnerAdditionalParametersValueAnyOf) ToM
 	if !IsNil(o.Coordinates) {
 		toSerialize["coordinates"] = o.Coordinates
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -203,15 +208,23 @@ func (o *ListShippingRules200ResponseDataInnerAdditionalParametersValueAnyOf) Un
 
 	varListShippingRules200ResponseDataInnerAdditionalParametersValueAnyOf := _ListShippingRules200ResponseDataInnerAdditionalParametersValueAnyOf{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varListShippingRules200ResponseDataInnerAdditionalParametersValueAnyOf)
+	err = json.Unmarshal(data, &varListShippingRules200ResponseDataInnerAdditionalParametersValueAnyOf)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ListShippingRules200ResponseDataInnerAdditionalParametersValueAnyOf(varListShippingRules200ResponseDataInnerAdditionalParametersValueAnyOf)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "address")
+		delete(additionalProperties, "coordinates")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

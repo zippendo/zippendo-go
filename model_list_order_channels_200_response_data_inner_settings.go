@@ -14,7 +14,6 @@ package zippendo
 import (
 	"encoding/json"
 	"time"
-	"bytes"
 	"fmt"
 )
 
@@ -57,6 +56,7 @@ type ListOrderChannels200ResponseDataInnerSettings struct {
 	SyncOrdersSince NullableTime `json:"syncOrdersSince,omitempty" validate:"regexp=^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"`
 	// Number of service points to show at checkout (1-20).
 	ServicePointCount int32 `json:"servicePointCount"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ListOrderChannels200ResponseDataInnerSettings ListOrderChannels200ResponseDataInnerSettings
@@ -711,6 +711,11 @@ func (o ListOrderChannels200ResponseDataInnerSettings) ToMap() (map[string]inter
 		toSerialize["syncOrdersSince"] = o.SyncOrdersSince.Get()
 	}
 	toSerialize["servicePointCount"] = o.ServicePointCount
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -743,15 +748,36 @@ func (o *ListOrderChannels200ResponseDataInnerSettings) UnmarshalJSON(data []byt
 
 	varListOrderChannels200ResponseDataInnerSettings := _ListOrderChannels200ResponseDataInnerSettings{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varListOrderChannels200ResponseDataInnerSettings)
+	err = json.Unmarshal(data, &varListOrderChannels200ResponseDataInnerSettings)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ListOrderChannels200ResponseDataInnerSettings(varListOrderChannels200ResponseDataInnerSettings)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "useWebhooks")
+		delete(additionalProperties, "webhookId")
+		delete(additionalProperties, "webhookIds")
+		delete(additionalProperties, "webhookSecretCreatedAt")
+		delete(additionalProperties, "siteUrl")
+		delete(additionalProperties, "autoFulfill")
+		delete(additionalProperties, "checkoutTokenCreatedAt")
+		delete(additionalProperties, "autoSync")
+		delete(additionalProperties, "syncIntervalMinutes")
+		delete(additionalProperties, "autoShipOnCreate")
+		delete(additionalProperties, "defaultCarrierId")
+		delete(additionalProperties, "defaultProductId")
+		delete(additionalProperties, "defaultAddressId")
+		delete(additionalProperties, "shippingMethodMappings")
+		delete(additionalProperties, "syncOnlyUnfulfilled")
+		delete(additionalProperties, "syncOrdersSince")
+		delete(additionalProperties, "servicePointCount")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

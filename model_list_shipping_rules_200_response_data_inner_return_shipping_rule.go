@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -26,6 +25,9 @@ type ListShippingRules200ResponseDataInnerReturnShippingRule struct {
 	Id string `json:"id"`
 	// Return shipping rule name
 	Name string `json:"name"`
+	// Return shipping rule's internal name
+	InternalName NullableString `json:"internalName"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ListShippingRules200ResponseDataInnerReturnShippingRule ListShippingRules200ResponseDataInnerReturnShippingRule
@@ -34,10 +36,11 @@ type _ListShippingRules200ResponseDataInnerReturnShippingRule ListShippingRules2
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListShippingRules200ResponseDataInnerReturnShippingRule(id string, name string) *ListShippingRules200ResponseDataInnerReturnShippingRule {
+func NewListShippingRules200ResponseDataInnerReturnShippingRule(id string, name string, internalName NullableString) *ListShippingRules200ResponseDataInnerReturnShippingRule {
 	this := ListShippingRules200ResponseDataInnerReturnShippingRule{}
 	this.Id = id
 	this.Name = name
+	this.InternalName = internalName
 	return &this
 }
 
@@ -97,6 +100,32 @@ func (o *ListShippingRules200ResponseDataInnerReturnShippingRule) SetName(v stri
 	o.Name = v
 }
 
+// GetInternalName returns the InternalName field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *ListShippingRules200ResponseDataInnerReturnShippingRule) GetInternalName() string {
+	if o == nil || o.InternalName.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.InternalName.Get()
+}
+
+// GetInternalNameOk returns a tuple with the InternalName field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListShippingRules200ResponseDataInnerReturnShippingRule) GetInternalNameOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.InternalName.Get(), o.InternalName.IsSet()
+}
+
+// SetInternalName sets field value
+func (o *ListShippingRules200ResponseDataInnerReturnShippingRule) SetInternalName(v string) {
+	o.InternalName.Set(&v)
+}
+
 func (o ListShippingRules200ResponseDataInnerReturnShippingRule) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -109,6 +138,12 @@ func (o ListShippingRules200ResponseDataInnerReturnShippingRule) ToMap() (map[st
 	toSerialize := map[string]interface{}{}
 	toSerialize["id"] = o.Id
 	toSerialize["name"] = o.Name
+	toSerialize["internalName"] = o.InternalName.Get()
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -119,6 +154,7 @@ func (o *ListShippingRules200ResponseDataInnerReturnShippingRule) UnmarshalJSON(
 	requiredProperties := []string{
 		"id",
 		"name",
+		"internalName",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -137,15 +173,22 @@ func (o *ListShippingRules200ResponseDataInnerReturnShippingRule) UnmarshalJSON(
 
 	varListShippingRules200ResponseDataInnerReturnShippingRule := _ListShippingRules200ResponseDataInnerReturnShippingRule{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varListShippingRules200ResponseDataInnerReturnShippingRule)
+	err = json.Unmarshal(data, &varListShippingRules200ResponseDataInnerReturnShippingRule)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ListShippingRules200ResponseDataInnerReturnShippingRule(varListShippingRules200ResponseDataInnerReturnShippingRule)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "internalName")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

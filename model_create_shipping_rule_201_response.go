@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -26,9 +25,11 @@ type CreateShippingRule201Response struct {
 	Id string `json:"id"`
 	// Shipping rule name
 	Name string `json:"name"`
+	// Your own label for the rule in lists and pickers. Checkout shows `name`, never this.
+	InternalName NullableString `json:"internalName"`
 	// Optional description
 	Description NullableString `json:"description"`
-	// Checkout name and description per language
+	// Checkout name and description per language, keyed by ISO 639-1 language code
 	Translations map[string]ListShippingRules200ResponseDataInnerTranslationsValue `json:"translations"`
 	// Whether this rule is for outbound or inbound (return) shipments
 	Direction string `json:"direction"`
@@ -56,8 +57,10 @@ type CreateShippingRule201Response struct {
 	MinOrderValue NullableFloat32 `json:"minOrderValue"`
 	// Maximum allowed order value in currency units. Orders exceeding this are excluded from the rule.
 	MaxOrderValue NullableFloat32 `json:"maxOrderValue"`
-	// Rule conditions (weight/price/quantity)
+	// Price tiers; the cheapest tier the cart meets prices the rate
 	Conditions []ListShippingRules200ResponseDataInnerConditionsInner `json:"conditions"`
+	// Conditions the cart must all meet for the rate to be offered, in addition to the weight and order value limits.
+	Availability []ListShippingRules200ResponseDataInnerAvailabilityInner `json:"availability"`
 	// Generate proforma invoice for shipments
 	GenerateProformaInvoice bool `json:"generateProformaInvoice"`
 	// Generate commercial invoice for international shipments
@@ -86,6 +89,7 @@ type CreateShippingRule201Response struct {
 	CreatedAt string `json:"createdAt"`
 	// Last update timestamp (ISO 8601)
 	UpdatedAt string `json:"updatedAt"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CreateShippingRule201Response CreateShippingRule201Response
@@ -94,10 +98,11 @@ type _CreateShippingRule201Response CreateShippingRule201Response
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateShippingRule201Response(id string, name string, description NullableString, translations map[string]ListShippingRules200ResponseDataInnerTranslationsValue, direction string, carrierId string, productId string, services []string, additionalParameters map[string]ListShippingRules200ResponseDataInnerAdditionalParametersValue, addressId string, receivingCountries []string, emailNotification bool, phoneNotification bool, minWeight NullableFloat32, maxWeight NullableFloat32, minOrderValue NullableFloat32, maxOrderValue NullableFloat32, conditions []ListShippingRules200ResponseDataInnerConditionsInner, generateProformaInvoice bool, generateCommercialInvoice bool, generatePackingList bool, autoPrintLabels bool, autoPrintDocuments bool, autoPrintTrigger string, labelPrinterId NullableString, documentPrinterId NullableString, returnShippingRuleId NullableString, autoCreateReturnShipment bool, orgId string, brandId NullableString, createdAt string, updatedAt string) *CreateShippingRule201Response {
+func NewCreateShippingRule201Response(id string, name string, internalName NullableString, description NullableString, translations map[string]ListShippingRules200ResponseDataInnerTranslationsValue, direction string, carrierId string, productId string, services []string, additionalParameters map[string]ListShippingRules200ResponseDataInnerAdditionalParametersValue, addressId string, receivingCountries []string, emailNotification bool, phoneNotification bool, minWeight NullableFloat32, maxWeight NullableFloat32, minOrderValue NullableFloat32, maxOrderValue NullableFloat32, conditions []ListShippingRules200ResponseDataInnerConditionsInner, availability []ListShippingRules200ResponseDataInnerAvailabilityInner, generateProformaInvoice bool, generateCommercialInvoice bool, generatePackingList bool, autoPrintLabels bool, autoPrintDocuments bool, autoPrintTrigger string, labelPrinterId NullableString, documentPrinterId NullableString, returnShippingRuleId NullableString, autoCreateReturnShipment bool, orgId string, brandId NullableString, createdAt string, updatedAt string) *CreateShippingRule201Response {
 	this := CreateShippingRule201Response{}
 	this.Id = id
 	this.Name = name
+	this.InternalName = internalName
 	this.Description = description
 	this.Translations = translations
 	this.Direction = direction
@@ -114,6 +119,7 @@ func NewCreateShippingRule201Response(id string, name string, description Nullab
 	this.MinOrderValue = minOrderValue
 	this.MaxOrderValue = maxOrderValue
 	this.Conditions = conditions
+	this.Availability = availability
 	this.GenerateProformaInvoice = generateProformaInvoice
 	this.GenerateCommercialInvoice = generateCommercialInvoice
 	this.GeneratePackingList = generatePackingList
@@ -203,6 +209,32 @@ func (o *CreateShippingRule201Response) GetNameOk() (*string, bool) {
 // SetName sets field value
 func (o *CreateShippingRule201Response) SetName(v string) {
 	o.Name = v
+}
+
+// GetInternalName returns the InternalName field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *CreateShippingRule201Response) GetInternalName() string {
+	if o == nil || o.InternalName.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.InternalName.Get()
+}
+
+// GetInternalNameOk returns a tuple with the InternalName field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateShippingRule201Response) GetInternalNameOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.InternalName.Get(), o.InternalName.IsSet()
+}
+
+// SetInternalName sets field value
+func (o *CreateShippingRule201Response) SetInternalName(v string) {
+	o.InternalName.Set(&v)
 }
 
 // GetDescription returns the Description field value
@@ -599,6 +631,30 @@ func (o *CreateShippingRule201Response) SetConditions(v []ListShippingRules200Re
 	o.Conditions = v
 }
 
+// GetAvailability returns the Availability field value
+func (o *CreateShippingRule201Response) GetAvailability() []ListShippingRules200ResponseDataInnerAvailabilityInner {
+	if o == nil {
+		var ret []ListShippingRules200ResponseDataInnerAvailabilityInner
+		return ret
+	}
+
+	return o.Availability
+}
+
+// GetAvailabilityOk returns a tuple with the Availability field value
+// and a boolean to check if the value has been set.
+func (o *CreateShippingRule201Response) GetAvailabilityOk() ([]ListShippingRules200ResponseDataInnerAvailabilityInner, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Availability, true
+}
+
+// SetAvailability sets field value
+func (o *CreateShippingRule201Response) SetAvailability(v []ListShippingRules200ResponseDataInnerAvailabilityInner) {
+	o.Availability = v
+}
+
 // GetGenerateProformaInvoice returns the GenerateProformaInvoice field value
 func (o *CreateShippingRule201Response) GetGenerateProformaInvoice() bool {
 	if o == nil {
@@ -955,6 +1011,7 @@ func (o CreateShippingRule201Response) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["id"] = o.Id
 	toSerialize["name"] = o.Name
+	toSerialize["internalName"] = o.InternalName.Get()
 	toSerialize["description"] = o.Description.Get()
 	toSerialize["translations"] = o.Translations
 	toSerialize["direction"] = o.Direction
@@ -971,6 +1028,7 @@ func (o CreateShippingRule201Response) ToMap() (map[string]interface{}, error) {
 	toSerialize["minOrderValue"] = o.MinOrderValue.Get()
 	toSerialize["maxOrderValue"] = o.MaxOrderValue.Get()
 	toSerialize["conditions"] = o.Conditions
+	toSerialize["availability"] = o.Availability
 	toSerialize["generateProformaInvoice"] = o.GenerateProformaInvoice
 	toSerialize["generateCommercialInvoice"] = o.GenerateCommercialInvoice
 	toSerialize["generatePackingList"] = o.GeneratePackingList
@@ -985,6 +1043,11 @@ func (o CreateShippingRule201Response) ToMap() (map[string]interface{}, error) {
 	toSerialize["brandId"] = o.BrandId.Get()
 	toSerialize["createdAt"] = o.CreatedAt
 	toSerialize["updatedAt"] = o.UpdatedAt
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -995,6 +1058,7 @@ func (o *CreateShippingRule201Response) UnmarshalJSON(data []byte) (err error) {
 	requiredProperties := []string{
 		"id",
 		"name",
+		"internalName",
 		"description",
 		"translations",
 		"direction",
@@ -1011,6 +1075,7 @@ func (o *CreateShippingRule201Response) UnmarshalJSON(data []byte) (err error) {
 		"minOrderValue",
 		"maxOrderValue",
 		"conditions",
+		"availability",
 		"generateProformaInvoice",
 		"generateCommercialInvoice",
 		"generatePackingList",
@@ -1043,15 +1108,53 @@ func (o *CreateShippingRule201Response) UnmarshalJSON(data []byte) (err error) {
 
 	varCreateShippingRule201Response := _CreateShippingRule201Response{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCreateShippingRule201Response)
+	err = json.Unmarshal(data, &varCreateShippingRule201Response)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CreateShippingRule201Response(varCreateShippingRule201Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "internalName")
+		delete(additionalProperties, "description")
+		delete(additionalProperties, "translations")
+		delete(additionalProperties, "direction")
+		delete(additionalProperties, "carrierId")
+		delete(additionalProperties, "productId")
+		delete(additionalProperties, "services")
+		delete(additionalProperties, "additionalParameters")
+		delete(additionalProperties, "addressId")
+		delete(additionalProperties, "receivingCountries")
+		delete(additionalProperties, "emailNotification")
+		delete(additionalProperties, "phoneNotification")
+		delete(additionalProperties, "minWeight")
+		delete(additionalProperties, "maxWeight")
+		delete(additionalProperties, "minOrderValue")
+		delete(additionalProperties, "maxOrderValue")
+		delete(additionalProperties, "conditions")
+		delete(additionalProperties, "availability")
+		delete(additionalProperties, "generateProformaInvoice")
+		delete(additionalProperties, "generateCommercialInvoice")
+		delete(additionalProperties, "generatePackingList")
+		delete(additionalProperties, "autoPrintLabels")
+		delete(additionalProperties, "autoPrintDocuments")
+		delete(additionalProperties, "autoPrintTrigger")
+		delete(additionalProperties, "labelPrinterId")
+		delete(additionalProperties, "documentPrinterId")
+		delete(additionalProperties, "returnShippingRuleId")
+		delete(additionalProperties, "autoCreateReturnShipment")
+		delete(additionalProperties, "orgId")
+		delete(additionalProperties, "brandId")
+		delete(additionalProperties, "createdAt")
+		delete(additionalProperties, "updatedAt")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -28,6 +27,7 @@ type ListOrders200ResponseDataInnerOrderChannel struct {
 	Name string `json:"name"`
 	// Type of the order channel (sales platform).
 	Type string `json:"type"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ListOrders200ResponseDataInnerOrderChannel ListOrders200ResponseDataInnerOrderChannel
@@ -137,6 +137,11 @@ func (o ListOrders200ResponseDataInnerOrderChannel) ToMap() (map[string]interfac
 	toSerialize["id"] = o.Id
 	toSerialize["name"] = o.Name
 	toSerialize["type"] = o.Type
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -166,15 +171,22 @@ func (o *ListOrders200ResponseDataInnerOrderChannel) UnmarshalJSON(data []byte) 
 
 	varListOrders200ResponseDataInnerOrderChannel := _ListOrders200ResponseDataInnerOrderChannel{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varListOrders200ResponseDataInnerOrderChannel)
+	err = json.Unmarshal(data, &varListOrders200ResponseDataInnerOrderChannel)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ListOrders200ResponseDataInnerOrderChannel(varListOrders200ResponseDataInnerOrderChannel)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "type")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

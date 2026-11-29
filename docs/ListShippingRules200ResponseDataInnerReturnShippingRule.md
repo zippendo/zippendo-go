@@ -6,12 +6,13 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | **string** | Return shipping rule ID | 
 **Name** | **string** | Return shipping rule name | 
+**InternalName** | **NullableString** | Return shipping rule&#39;s internal name | 
 
 ## Methods
 
 ### NewListShippingRules200ResponseDataInnerReturnShippingRule
 
-`func NewListShippingRules200ResponseDataInnerReturnShippingRule(id string, name string, ) *ListShippingRules200ResponseDataInnerReturnShippingRule`
+`func NewListShippingRules200ResponseDataInnerReturnShippingRule(id string, name string, internalName NullableString, ) *ListShippingRules200ResponseDataInnerReturnShippingRule`
 
 NewListShippingRules200ResponseDataInnerReturnShippingRule instantiates a new ListShippingRules200ResponseDataInnerReturnShippingRule object
 This constructor will assign default values to properties that have it defined,
@@ -66,6 +67,36 @@ and a boolean to check if the value has been set.
 SetName sets Name field to given value.
 
 
+### GetInternalName
+
+`func (o *ListShippingRules200ResponseDataInnerReturnShippingRule) GetInternalName() string`
+
+GetInternalName returns the InternalName field if non-nil, zero value otherwise.
+
+### GetInternalNameOk
+
+`func (o *ListShippingRules200ResponseDataInnerReturnShippingRule) GetInternalNameOk() (*string, bool)`
+
+GetInternalNameOk returns a tuple with the InternalName field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetInternalName
+
+`func (o *ListShippingRules200ResponseDataInnerReturnShippingRule) SetInternalName(v string)`
+
+SetInternalName sets InternalName field to given value.
+
+
+### SetInternalNameNil
+
+`func (o *ListShippingRules200ResponseDataInnerReturnShippingRule) SetInternalNameNil(b bool)`
+
+ SetInternalNameNil sets the value for InternalName to be an explicit nil
+
+### UnsetInternalName
+`func (o *ListShippingRules200ResponseDataInnerReturnShippingRule) UnsetInternalName()`
+
+UnsetInternalName ensures that no value is present for InternalName, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

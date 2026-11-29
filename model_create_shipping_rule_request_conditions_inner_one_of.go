@@ -23,7 +23,7 @@ var _ MappedNullable = &CreateShippingRuleRequestConditionsInnerOneOf{}
 // CreateShippingRuleRequestConditionsInnerOneOf struct for CreateShippingRuleRequestConditionsInnerOneOf
 type CreateShippingRuleRequestConditionsInnerOneOf struct {
 	// Condition type discriminator
-	Type string `json:"type"`
+	Type string `json:"type" validate:"regexp=^weight$"`
 	// Minimum weight in kg (inclusive)
 	Min float32 `json:"min"`
 	// Maximum weight in kg (inclusive)

@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -26,6 +25,7 @@ type CreateShippingQuote404Response struct {
 	Error string `json:"error"`
 	// Human-readable error message
 	Message string `json:"message"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CreateShippingQuote404Response CreateShippingQuote404Response
@@ -109,6 +109,11 @@ func (o CreateShippingQuote404Response) ToMap() (map[string]interface{}, error) 
 	toSerialize := map[string]interface{}{}
 	toSerialize["error"] = o.Error
 	toSerialize["message"] = o.Message
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -137,15 +142,21 @@ func (o *CreateShippingQuote404Response) UnmarshalJSON(data []byte) (err error) 
 
 	varCreateShippingQuote404Response := _CreateShippingQuote404Response{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCreateShippingQuote404Response)
+	err = json.Unmarshal(data, &varCreateShippingQuote404Response)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CreateShippingQuote404Response(varCreateShippingQuote404Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "error")
+		delete(additionalProperties, "message")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

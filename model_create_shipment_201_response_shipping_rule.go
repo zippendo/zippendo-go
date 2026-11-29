@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -26,6 +25,8 @@ type CreateShipment201ResponseShippingRule struct {
 	Id string `json:"id"`
 	// Display name of the shipping rule.
 	Name string `json:"name"`
+	// The rule's internal name, shown to your team instead of its checkout name.
+	InternalName NullableString `json:"internalName,omitempty"`
 	// Carrier applied by the rule.
 	CarrierId string `json:"carrierId"`
 	// Carrier product applied by the rule.
@@ -46,6 +47,7 @@ type CreateShipment201ResponseShippingRule struct {
 	LabelPrinterId NullableString `json:"labelPrinterId,omitempty"`
 	// Printer used for documents.
 	DocumentPrinterId NullableString `json:"documentPrinterId,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CreateShipment201ResponseShippingRule CreateShipment201ResponseShippingRule
@@ -119,6 +121,48 @@ func (o *CreateShipment201ResponseShippingRule) GetNameOk() (*string, bool) {
 // SetName sets field value
 func (o *CreateShipment201ResponseShippingRule) SetName(v string) {
 	o.Name = v
+}
+
+// GetInternalName returns the InternalName field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateShipment201ResponseShippingRule) GetInternalName() string {
+	if o == nil || IsNil(o.InternalName.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.InternalName.Get()
+}
+
+// GetInternalNameOk returns a tuple with the InternalName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateShipment201ResponseShippingRule) GetInternalNameOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.InternalName.Get(), o.InternalName.IsSet()
+}
+
+// HasInternalName returns a boolean if a field has been set.
+func (o *CreateShipment201ResponseShippingRule) HasInternalName() bool {
+	if o != nil && o.InternalName.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetInternalName gets a reference to the given NullableString and assigns it to the InternalName field.
+func (o *CreateShipment201ResponseShippingRule) SetInternalName(v string) {
+	o.InternalName.Set(&v)
+}
+// SetInternalNameNil sets the value for InternalName to be an explicit nil
+func (o *CreateShipment201ResponseShippingRule) SetInternalNameNil() {
+	o.InternalName.Set(nil)
+}
+
+// UnsetInternalName ensures that no value is present for InternalName, not even an explicit nil
+func (o *CreateShipment201ResponseShippingRule) UnsetInternalName() {
+	o.InternalName.Unset()
 }
 
 // GetCarrierId returns the CarrierId field value
@@ -451,6 +495,9 @@ func (o CreateShipment201ResponseShippingRule) ToMap() (map[string]interface{}, 
 	toSerialize := map[string]interface{}{}
 	toSerialize["id"] = o.Id
 	toSerialize["name"] = o.Name
+	if o.InternalName.IsSet() {
+		toSerialize["internalName"] = o.InternalName.Get()
+	}
 	toSerialize["carrierId"] = o.CarrierId
 	toSerialize["productId"] = o.ProductId
 	toSerialize["services"] = o.Services
@@ -473,6 +520,11 @@ func (o CreateShipment201ResponseShippingRule) ToMap() (map[string]interface{}, 
 	if o.DocumentPrinterId.IsSet() {
 		toSerialize["documentPrinterId"] = o.DocumentPrinterId.Get()
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -505,15 +557,32 @@ func (o *CreateShipment201ResponseShippingRule) UnmarshalJSON(data []byte) (err 
 
 	varCreateShipment201ResponseShippingRule := _CreateShipment201ResponseShippingRule{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCreateShipment201ResponseShippingRule)
+	err = json.Unmarshal(data, &varCreateShipment201ResponseShippingRule)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CreateShipment201ResponseShippingRule(varCreateShipment201ResponseShippingRule)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "internalName")
+		delete(additionalProperties, "carrierId")
+		delete(additionalProperties, "productId")
+		delete(additionalProperties, "services")
+		delete(additionalProperties, "addressId")
+		delete(additionalProperties, "returnShippingRuleId")
+		delete(additionalProperties, "autoCreateReturnShipment")
+		delete(additionalProperties, "autoPrintLabels")
+		delete(additionalProperties, "autoPrintDocuments")
+		delete(additionalProperties, "labelPrinterId")
+		delete(additionalProperties, "documentPrinterId")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

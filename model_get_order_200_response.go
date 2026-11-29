@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -60,6 +59,7 @@ type GetOrder200Response struct {
 	OrderChannel ListOrders200ResponseDataInnerOrderChannel `json:"orderChannel"`
 	ShippingRule NullableGetOrder200ResponseShippingRule `json:"shippingRule,omitempty"`
 	Shipments []GetOrder200ResponseShipmentsInner `json:"shipments"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetOrder200Response GetOrder200Response
@@ -837,6 +837,11 @@ func (o GetOrder200Response) ToMap() (map[string]interface{}, error) {
 		toSerialize["shippingRule"] = o.ShippingRule.Get()
 	}
 	toSerialize["shipments"] = o.Shipments
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -873,15 +878,40 @@ func (o *GetOrder200Response) UnmarshalJSON(data []byte) (err error) {
 
 	varGetOrder200Response := _GetOrder200Response{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetOrder200Response)
+	err = json.Unmarshal(data, &varGetOrder200Response)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetOrder200Response(varGetOrder200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "orderNumber")
+		delete(additionalProperties, "externalId")
+		delete(additionalProperties, "customerName")
+		delete(additionalProperties, "customerEmail")
+		delete(additionalProperties, "shippingAddress")
+		delete(additionalProperties, "orderLines")
+		delete(additionalProperties, "subtotalAmount")
+		delete(additionalProperties, "totalAmount")
+		delete(additionalProperties, "currency")
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "shippingRuleId")
+		delete(additionalProperties, "notes")
+		delete(additionalProperties, "externalData")
+		delete(additionalProperties, "orderChannelId")
+		delete(additionalProperties, "orgId")
+		delete(additionalProperties, "createdAt")
+		delete(additionalProperties, "updatedAt")
+		delete(additionalProperties, "orderChannel")
+		delete(additionalProperties, "shippingRule")
+		delete(additionalProperties, "shipments")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

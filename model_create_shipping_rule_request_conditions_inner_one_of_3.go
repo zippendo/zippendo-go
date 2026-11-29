@@ -23,7 +23,7 @@ var _ MappedNullable = &CreateShippingRuleRequestConditionsInnerOneOf3{}
 // CreateShippingRuleRequestConditionsInnerOneOf3 struct for CreateShippingRuleRequestConditionsInnerOneOf3
 type CreateShippingRuleRequestConditionsInnerOneOf3 struct {
 	// Condition type discriminator
-	Type string `json:"type"`
+	Type string `json:"type" validate:"regexp=^quantity$"`
 	// Comparison operator
 	Operator string `json:"operator"`
 	// Quantity value to compare against

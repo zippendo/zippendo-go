@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -24,6 +23,7 @@ var _ MappedNullable = &RevokeApiToken200Response{}
 type RevokeApiToken200Response struct {
 	// Result message
 	Message string `json:"message"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _RevokeApiToken200Response RevokeApiToken200Response
@@ -81,6 +81,11 @@ func (o RevokeApiToken200Response) MarshalJSON() ([]byte, error) {
 func (o RevokeApiToken200Response) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["message"] = o.Message
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -108,15 +113,20 @@ func (o *RevokeApiToken200Response) UnmarshalJSON(data []byte) (err error) {
 
 	varRevokeApiToken200Response := _RevokeApiToken200Response{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varRevokeApiToken200Response)
+	err = json.Unmarshal(data, &varRevokeApiToken200Response)
 
 	if err != nil {
 		return err
 	}
 
 	*o = RevokeApiToken200Response(varRevokeApiToken200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "message")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

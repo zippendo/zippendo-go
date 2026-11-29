@@ -34,7 +34,10 @@ type ListCarrierProducts200ResponseInnerDangerousGoodsInnerParameters struct {
 	WeightKg *string `json:"weightKg,omitempty"`
 	// Key of the additional parameter that takes the weight of the dangerous goods in the heaviest parcel, in kg.
 	WeightKgPerParcel *string `json:"weightKgPerParcel,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ListCarrierProducts200ResponseInnerDangerousGoodsInnerParameters ListCarrierProducts200ResponseInnerDangerousGoodsInnerParameters
 
 // NewListCarrierProducts200ResponseInnerDangerousGoodsInnerParameters instantiates a new ListCarrierProducts200ResponseInnerDangerousGoodsInnerParameters object
 // This constructor will assign default values to properties that have it defined,
@@ -308,7 +311,39 @@ func (o ListCarrierProducts200ResponseInnerDangerousGoodsInnerParameters) ToMap(
 	if !IsNil(o.WeightKgPerParcel) {
 		toSerialize["weightKgPerParcel"] = o.WeightKgPerParcel
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ListCarrierProducts200ResponseInnerDangerousGoodsInnerParameters) UnmarshalJSON(data []byte) (err error) {
+	varListCarrierProducts200ResponseInnerDangerousGoodsInnerParameters := _ListCarrierProducts200ResponseInnerDangerousGoodsInnerParameters{}
+
+	err = json.Unmarshal(data, &varListCarrierProducts200ResponseInnerDangerousGoodsInnerParameters)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ListCarrierProducts200ResponseInnerDangerousGoodsInnerParameters(varListCarrierProducts200ResponseInnerDangerousGoodsInnerParameters)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "unNumber")
+		delete(additionalProperties, "hazardClass")
+		delete(additionalProperties, "packingGroup")
+		delete(additionalProperties, "properShippingName")
+		delete(additionalProperties, "weightGramsPerParcel")
+		delete(additionalProperties, "weightKg")
+		delete(additionalProperties, "weightKgPerParcel")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableListCarrierProducts200ResponseInnerDangerousGoodsInnerParameters struct {

@@ -23,7 +23,7 @@ var _ MappedNullable = &CreateShippingRuleRequestConditionsInnerOneOf4{}
 // CreateShippingRuleRequestConditionsInnerOneOf4 struct for CreateShippingRuleRequestConditionsInnerOneOf4
 type CreateShippingRuleRequestConditionsInnerOneOf4 struct {
 	// Condition type discriminator
-	Type string `json:"type"`
+	Type string `json:"type" validate:"regexp=^flatRate$"`
 	// Flat shipping price
 	ShippingPrice float32 `json:"shippingPrice"`
 	// ISO 4217 currency code

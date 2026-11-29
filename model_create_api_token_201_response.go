@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -40,6 +39,7 @@ type CreateApiToken201Response struct {
 	CreatedAt string `json:"createdAt"`
 	// Full API token (only shown once)
 	Token string `json:"token"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CreateApiToken201Response CreateApiToken201Response
@@ -311,6 +311,11 @@ func (o CreateApiToken201Response) ToMap() (map[string]interface{}, error) {
 	toSerialize["expiresAt"] = o.ExpiresAt.Get()
 	toSerialize["createdAt"] = o.CreatedAt
 	toSerialize["token"] = o.Token
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -346,15 +351,28 @@ func (o *CreateApiToken201Response) UnmarshalJSON(data []byte) (err error) {
 
 	varCreateApiToken201Response := _CreateApiToken201Response{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCreateApiToken201Response)
+	err = json.Unmarshal(data, &varCreateApiToken201Response)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CreateApiToken201Response(varCreateApiToken201Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "tokenPrefix")
+		delete(additionalProperties, "scopes")
+		delete(additionalProperties, "brandId")
+		delete(additionalProperties, "lastUsedAt")
+		delete(additionalProperties, "expiresAt")
+		delete(additionalProperties, "createdAt")
+		delete(additionalProperties, "token")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

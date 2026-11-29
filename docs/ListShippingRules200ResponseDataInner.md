@@ -6,8 +6,9 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | **string** | Unique shipping rule identifier | 
 **Name** | **string** | Shipping rule name | 
+**InternalName** | **NullableString** | Your own label for the rule in lists and pickers. Checkout shows &#x60;name&#x60;, never this. | 
 **Description** | **NullableString** | Optional description | 
-**Translations** | [**map[string]ListShippingRules200ResponseDataInnerTranslationsValue**](ListShippingRules200ResponseDataInnerTranslationsValue.md) | Checkout name and description per language | 
+**Translations** | [**map[string]ListShippingRules200ResponseDataInnerTranslationsValue**](ListShippingRules200ResponseDataInnerTranslationsValue.md) | Checkout name and description per language, keyed by ISO 639-1 language code | 
 **Direction** | **string** | Whether this rule is for outbound or inbound (return) shipments | [default to "outbound"]
 **CarrierId** | **string** | Carrier ID | 
 **ProductId** | **string** | Product ID from carrier | 
@@ -21,7 +22,8 @@ Name | Type | Description | Notes
 **MaxWeight** | **NullableFloat32** | Maximum allowed weight in kg. Orders exceeding this are excluded from the rule. | 
 **MinOrderValue** | **NullableFloat32** | Minimum required order value in currency units. Orders below this are excluded from the rule. | 
 **MaxOrderValue** | **NullableFloat32** | Maximum allowed order value in currency units. Orders exceeding this are excluded from the rule. | 
-**Conditions** | [**[]ListShippingRules200ResponseDataInnerConditionsInner**](ListShippingRules200ResponseDataInnerConditionsInner.md) | Rule conditions (weight/price/quantity) | 
+**Conditions** | [**[]ListShippingRules200ResponseDataInnerConditionsInner**](ListShippingRules200ResponseDataInnerConditionsInner.md) | Price tiers; the cheapest tier the cart meets prices the rate | 
+**Availability** | [**[]ListShippingRules200ResponseDataInnerAvailabilityInner**](ListShippingRules200ResponseDataInnerAvailabilityInner.md) | Conditions the cart must all meet for the rate to be offered, in addition to the weight and order value limits. | 
 **GenerateProformaInvoice** | **bool** | Generate proforma invoice for shipments | [default to false]
 **GenerateCommercialInvoice** | **bool** | Generate commercial invoice for international shipments | [default to false]
 **GeneratePackingList** | **bool** | Generate a packing slip with parcel and item details | [default to false]
@@ -46,7 +48,7 @@ Name | Type | Description | Notes
 
 ### NewListShippingRules200ResponseDataInner
 
-`func NewListShippingRules200ResponseDataInner(id string, name string, description NullableString, translations map[string]ListShippingRules200ResponseDataInnerTranslationsValue, direction string, carrierId string, productId string, services []string, additionalParameters map[string]ListShippingRules200ResponseDataInnerAdditionalParametersValue, addressId string, receivingCountries []string, emailNotification bool, phoneNotification bool, minWeight NullableFloat32, maxWeight NullableFloat32, minOrderValue NullableFloat32, maxOrderValue NullableFloat32, conditions []ListShippingRules200ResponseDataInnerConditionsInner, generateProformaInvoice bool, generateCommercialInvoice bool, generatePackingList bool, autoPrintLabels bool, autoPrintDocuments bool, autoPrintTrigger string, labelPrinterId NullableString, documentPrinterId NullableString, returnShippingRuleId NullableString, autoCreateReturnShipment bool, orgId string, brandId NullableString, createdAt string, updatedAt string, carrier ListShippingRules200ResponseDataInnerCarrier, address ListAddresses200ResponseDataInner, ) *ListShippingRules200ResponseDataInner`
+`func NewListShippingRules200ResponseDataInner(id string, name string, internalName NullableString, description NullableString, translations map[string]ListShippingRules200ResponseDataInnerTranslationsValue, direction string, carrierId string, productId string, services []string, additionalParameters map[string]ListShippingRules200ResponseDataInnerAdditionalParametersValue, addressId string, receivingCountries []string, emailNotification bool, phoneNotification bool, minWeight NullableFloat32, maxWeight NullableFloat32, minOrderValue NullableFloat32, maxOrderValue NullableFloat32, conditions []ListShippingRules200ResponseDataInnerConditionsInner, availability []ListShippingRules200ResponseDataInnerAvailabilityInner, generateProformaInvoice bool, generateCommercialInvoice bool, generatePackingList bool, autoPrintLabels bool, autoPrintDocuments bool, autoPrintTrigger string, labelPrinterId NullableString, documentPrinterId NullableString, returnShippingRuleId NullableString, autoCreateReturnShipment bool, orgId string, brandId NullableString, createdAt string, updatedAt string, carrier ListShippingRules200ResponseDataInnerCarrier, address ListAddresses200ResponseDataInner, ) *ListShippingRules200ResponseDataInner`
 
 NewListShippingRules200ResponseDataInner instantiates a new ListShippingRules200ResponseDataInner object
 This constructor will assign default values to properties that have it defined,
@@ -101,6 +103,36 @@ and a boolean to check if the value has been set.
 SetName sets Name field to given value.
 
 
+### GetInternalName
+
+`func (o *ListShippingRules200ResponseDataInner) GetInternalName() string`
+
+GetInternalName returns the InternalName field if non-nil, zero value otherwise.
+
+### GetInternalNameOk
+
+`func (o *ListShippingRules200ResponseDataInner) GetInternalNameOk() (*string, bool)`
+
+GetInternalNameOk returns a tuple with the InternalName field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetInternalName
+
+`func (o *ListShippingRules200ResponseDataInner) SetInternalName(v string)`
+
+SetInternalName sets InternalName field to given value.
+
+
+### SetInternalNameNil
+
+`func (o *ListShippingRules200ResponseDataInner) SetInternalNameNil(b bool)`
+
+ SetInternalNameNil sets the value for InternalName to be an explicit nil
+
+### UnsetInternalName
+`func (o *ListShippingRules200ResponseDataInner) UnsetInternalName()`
+
+UnsetInternalName ensures that no value is present for InternalName, not even an explicit nil
 ### GetDescription
 
 `func (o *ListShippingRules200ResponseDataInner) GetDescription() string`
@@ -469,6 +501,26 @@ and a boolean to check if the value has been set.
 `func (o *ListShippingRules200ResponseDataInner) SetConditions(v []ListShippingRules200ResponseDataInnerConditionsInner)`
 
 SetConditions sets Conditions field to given value.
+
+
+### GetAvailability
+
+`func (o *ListShippingRules200ResponseDataInner) GetAvailability() []ListShippingRules200ResponseDataInnerAvailabilityInner`
+
+GetAvailability returns the Availability field if non-nil, zero value otherwise.
+
+### GetAvailabilityOk
+
+`func (o *ListShippingRules200ResponseDataInner) GetAvailabilityOk() (*[]ListShippingRules200ResponseDataInnerAvailabilityInner, bool)`
+
+GetAvailabilityOk returns a tuple with the Availability field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAvailability
+
+`func (o *ListShippingRules200ResponseDataInner) SetAvailability(v []ListShippingRules200ResponseDataInnerAvailabilityInner)`
+
+SetAvailability sets Availability field to given value.
 
 
 ### GetGenerateProformaInvoice

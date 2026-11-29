@@ -24,7 +24,10 @@ type ListShippingRules200ResponseDataInnerTranslationsValue struct {
 	Name *string `json:"name,omitempty"`
 	// Rate description in this language
 	Description *string `json:"description,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ListShippingRules200ResponseDataInnerTranslationsValue ListShippingRules200ResponseDataInnerTranslationsValue
 
 // NewListShippingRules200ResponseDataInnerTranslationsValue instantiates a new ListShippingRules200ResponseDataInnerTranslationsValue object
 // This constructor will assign default values to properties that have it defined,
@@ -123,7 +126,34 @@ func (o ListShippingRules200ResponseDataInnerTranslationsValue) ToMap() (map[str
 	if !IsNil(o.Description) {
 		toSerialize["description"] = o.Description
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ListShippingRules200ResponseDataInnerTranslationsValue) UnmarshalJSON(data []byte) (err error) {
+	varListShippingRules200ResponseDataInnerTranslationsValue := _ListShippingRules200ResponseDataInnerTranslationsValue{}
+
+	err = json.Unmarshal(data, &varListShippingRules200ResponseDataInnerTranslationsValue)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ListShippingRules200ResponseDataInnerTranslationsValue(varListShippingRules200ResponseDataInnerTranslationsValue)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "description")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableListShippingRules200ResponseDataInnerTranslationsValue struct {

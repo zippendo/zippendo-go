@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -48,6 +47,7 @@ type CreateOrder201ResponseShippingAddress struct {
 	Phone NullableString `json:"phone,omitempty"`
 	// Receiver email address.
 	Email NullableString `json:"email,omitempty" validate:"regexp=^(?!\\.)(?!.*\\.\\.)([A-Za-z0-9_'+\\-\\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2\\,}$"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CreateOrder201ResponseShippingAddress CreateOrder201ResponseShippingAddress
@@ -569,6 +569,11 @@ func (o CreateOrder201ResponseShippingAddress) ToMap() (map[string]interface{}, 
 	if o.Email.IsSet() {
 		toSerialize["email"] = o.Email.Get()
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -600,15 +605,32 @@ func (o *CreateOrder201ResponseShippingAddress) UnmarshalJSON(data []byte) (err 
 
 	varCreateOrder201ResponseShippingAddress := _CreateOrder201ResponseShippingAddress{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCreateOrder201ResponseShippingAddress)
+	err = json.Unmarshal(data, &varCreateOrder201ResponseShippingAddress)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CreateOrder201ResponseShippingAddress(varCreateOrder201ResponseShippingAddress)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "attention")
+		delete(additionalProperties, "company")
+		delete(additionalProperties, "address1")
+		delete(additionalProperties, "address2")
+		delete(additionalProperties, "city")
+		delete(additionalProperties, "province")
+		delete(additionalProperties, "provinceCode")
+		delete(additionalProperties, "postalCode")
+		delete(additionalProperties, "country")
+		delete(additionalProperties, "countryCode")
+		delete(additionalProperties, "phone")
+		delete(additionalProperties, "email")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

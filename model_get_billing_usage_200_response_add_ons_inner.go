@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -30,6 +29,7 @@ type GetBillingUsage200ResponseAddOnsInner struct {
 	UnitPrice float32 `json:"unitPrice"`
 	// Total price per month, in minor units of the billing currency
 	TotalPrice float32 `json:"totalPrice"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetBillingUsage200ResponseAddOnsInner GetBillingUsage200ResponseAddOnsInner
@@ -165,6 +165,11 @@ func (o GetBillingUsage200ResponseAddOnsInner) ToMap() (map[string]interface{}, 
 	toSerialize["quantity"] = o.Quantity
 	toSerialize["unitPrice"] = o.UnitPrice
 	toSerialize["totalPrice"] = o.TotalPrice
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -195,15 +200,23 @@ func (o *GetBillingUsage200ResponseAddOnsInner) UnmarshalJSON(data []byte) (err 
 
 	varGetBillingUsage200ResponseAddOnsInner := _GetBillingUsage200ResponseAddOnsInner{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetBillingUsage200ResponseAddOnsInner)
+	err = json.Unmarshal(data, &varGetBillingUsage200ResponseAddOnsInner)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetBillingUsage200ResponseAddOnsInner(varGetBillingUsage200ResponseAddOnsInner)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "quantity")
+		delete(additionalProperties, "unitPrice")
+		delete(additionalProperties, "totalPrice")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

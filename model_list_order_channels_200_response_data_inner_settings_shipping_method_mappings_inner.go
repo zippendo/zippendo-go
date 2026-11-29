@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -28,6 +27,7 @@ type ListOrderChannels200ResponseDataInnerSettingsShippingMethodMappingsInner st
 	ShippingRuleId string `json:"shippingRuleId"`
 	// For rules whose product delivers to a service point: 'nearest' auto-selects the closest point to the receiver's address; 'manual' keeps the shipment in draft for manual selection.
 	ServicePointSelection *string `json:"servicePointSelection,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ListOrderChannels200ResponseDataInnerSettingsShippingMethodMappingsInner ListOrderChannels200ResponseDataInnerSettingsShippingMethodMappingsInner
@@ -146,6 +146,11 @@ func (o ListOrderChannels200ResponseDataInnerSettingsShippingMethodMappingsInner
 	if !IsNil(o.ServicePointSelection) {
 		toSerialize["servicePointSelection"] = o.ServicePointSelection
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -174,15 +179,22 @@ func (o *ListOrderChannels200ResponseDataInnerSettingsShippingMethodMappingsInne
 
 	varListOrderChannels200ResponseDataInnerSettingsShippingMethodMappingsInner := _ListOrderChannels200ResponseDataInnerSettingsShippingMethodMappingsInner{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varListOrderChannels200ResponseDataInnerSettingsShippingMethodMappingsInner)
+	err = json.Unmarshal(data, &varListOrderChannels200ResponseDataInnerSettingsShippingMethodMappingsInner)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ListOrderChannels200ResponseDataInnerSettingsShippingMethodMappingsInner(varListOrderChannels200ResponseDataInnerSettingsShippingMethodMappingsInner)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "match")
+		delete(additionalProperties, "shippingRuleId")
+		delete(additionalProperties, "servicePointSelection")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

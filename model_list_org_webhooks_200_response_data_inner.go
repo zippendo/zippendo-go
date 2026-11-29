@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -38,6 +37,7 @@ type ListOrgWebhooks200ResponseDataInner struct {
 	CreatedAt string `json:"createdAt"`
 	// Last update timestamp (ISO 8601)
 	UpdatedAt string `json:"updatedAt"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ListOrgWebhooks200ResponseDataInner ListOrgWebhooks200ResponseDataInner
@@ -279,6 +279,11 @@ func (o ListOrgWebhooks200ResponseDataInner) ToMap() (map[string]interface{}, er
 	toSerialize["brandId"] = o.BrandId.Get()
 	toSerialize["createdAt"] = o.CreatedAt
 	toSerialize["updatedAt"] = o.UpdatedAt
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -313,15 +318,27 @@ func (o *ListOrgWebhooks200ResponseDataInner) UnmarshalJSON(data []byte) (err er
 
 	varListOrgWebhooks200ResponseDataInner := _ListOrgWebhooks200ResponseDataInner{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varListOrgWebhooks200ResponseDataInner)
+	err = json.Unmarshal(data, &varListOrgWebhooks200ResponseDataInner)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ListOrgWebhooks200ResponseDataInner(varListOrgWebhooks200ResponseDataInner)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "url")
+		delete(additionalProperties, "events")
+		delete(additionalProperties, "isActive")
+		delete(additionalProperties, "brandId")
+		delete(additionalProperties, "createdAt")
+		delete(additionalProperties, "updatedAt")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -28,6 +27,7 @@ type GetOrderChannelWebhookStatus200Response struct {
 	WebhookUrl string `json:"webhookUrl"`
 	// Webhooks registered for this channel's callback URL.
 	Webhooks []GetOrderChannelWebhookStatus200ResponseWebhooksInner `json:"webhooks"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetOrderChannelWebhookStatus200Response GetOrderChannelWebhookStatus200Response
@@ -137,6 +137,11 @@ func (o GetOrderChannelWebhookStatus200Response) ToMap() (map[string]interface{}
 	toSerialize["enabled"] = o.Enabled
 	toSerialize["webhookUrl"] = o.WebhookUrl
 	toSerialize["webhooks"] = o.Webhooks
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -166,15 +171,22 @@ func (o *GetOrderChannelWebhookStatus200Response) UnmarshalJSON(data []byte) (er
 
 	varGetOrderChannelWebhookStatus200Response := _GetOrderChannelWebhookStatus200Response{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGetOrderChannelWebhookStatus200Response)
+	err = json.Unmarshal(data, &varGetOrderChannelWebhookStatus200Response)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GetOrderChannelWebhookStatus200Response(varGetOrderChannelWebhookStatus200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "enabled")
+		delete(additionalProperties, "webhookUrl")
+		delete(additionalProperties, "webhooks")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

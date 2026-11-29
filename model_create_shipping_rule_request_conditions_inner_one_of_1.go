@@ -23,7 +23,7 @@ var _ MappedNullable = &CreateShippingRuleRequestConditionsInnerOneOf1{}
 // CreateShippingRuleRequestConditionsInnerOneOf1 struct for CreateShippingRuleRequestConditionsInnerOneOf1
 type CreateShippingRuleRequestConditionsInnerOneOf1 struct {
 	// Condition type discriminator
-	Type string `json:"type"`
+	Type string `json:"type" validate:"regexp=^price$"`
 	// Whether to compare against subtotal (before discounts) or total (after discounts)
 	PriceType *string `json:"priceType,omitempty"`
 	// Comparison operator

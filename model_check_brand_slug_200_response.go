@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -26,6 +25,7 @@ type CheckBrandSlug200Response struct {
 	Slug string `json:"slug"`
 	// Whether the slug is free within this organization
 	Available bool `json:"available"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CheckBrandSlug200Response CheckBrandSlug200Response
@@ -109,6 +109,11 @@ func (o CheckBrandSlug200Response) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["slug"] = o.Slug
 	toSerialize["available"] = o.Available
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -137,15 +142,21 @@ func (o *CheckBrandSlug200Response) UnmarshalJSON(data []byte) (err error) {
 
 	varCheckBrandSlug200Response := _CheckBrandSlug200Response{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCheckBrandSlug200Response)
+	err = json.Unmarshal(data, &varCheckBrandSlug200Response)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CheckBrandSlug200Response(varCheckBrandSlug200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "slug")
+		delete(additionalProperties, "available")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -26,6 +25,7 @@ type ListShippingRules200ResponseDataInnerLabelPrinter struct {
 	Id string `json:"id"`
 	// Printer name
 	Name string `json:"name"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ListShippingRules200ResponseDataInnerLabelPrinter ListShippingRules200ResponseDataInnerLabelPrinter
@@ -109,6 +109,11 @@ func (o ListShippingRules200ResponseDataInnerLabelPrinter) ToMap() (map[string]i
 	toSerialize := map[string]interface{}{}
 	toSerialize["id"] = o.Id
 	toSerialize["name"] = o.Name
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -137,15 +142,21 @@ func (o *ListShippingRules200ResponseDataInnerLabelPrinter) UnmarshalJSON(data [
 
 	varListShippingRules200ResponseDataInnerLabelPrinter := _ListShippingRules200ResponseDataInnerLabelPrinter{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varListShippingRules200ResponseDataInnerLabelPrinter)
+	err = json.Unmarshal(data, &varListShippingRules200ResponseDataInnerLabelPrinter)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ListShippingRules200ResponseDataInnerLabelPrinter(varListShippingRules200ResponseDataInnerLabelPrinter)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "name")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

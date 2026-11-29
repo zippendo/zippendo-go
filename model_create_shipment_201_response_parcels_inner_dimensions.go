@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -28,6 +27,7 @@ type CreateShipment201ResponseParcelsInnerDimensions struct {
 	Width float32 `json:"width"`
 	// Parcel height in centimetres.
 	Height float32 `json:"height"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CreateShipment201ResponseParcelsInnerDimensions CreateShipment201ResponseParcelsInnerDimensions
@@ -137,6 +137,11 @@ func (o CreateShipment201ResponseParcelsInnerDimensions) ToMap() (map[string]int
 	toSerialize["length"] = o.Length
 	toSerialize["width"] = o.Width
 	toSerialize["height"] = o.Height
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -166,15 +171,22 @@ func (o *CreateShipment201ResponseParcelsInnerDimensions) UnmarshalJSON(data []b
 
 	varCreateShipment201ResponseParcelsInnerDimensions := _CreateShipment201ResponseParcelsInnerDimensions{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCreateShipment201ResponseParcelsInnerDimensions)
+	err = json.Unmarshal(data, &varCreateShipment201ResponseParcelsInnerDimensions)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CreateShipment201ResponseParcelsInnerDimensions(varCreateShipment201ResponseParcelsInnerDimensions)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "length")
+		delete(additionalProperties, "width")
+		delete(additionalProperties, "height")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

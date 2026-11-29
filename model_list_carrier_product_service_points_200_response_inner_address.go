@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -34,6 +33,7 @@ type ListCarrierProductServicePoints200ResponseInnerAddress struct {
 	City string `json:"city"`
 	// ISO 3166-1 alpha-2 country code
 	CountryCode string `json:"countryCode"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ListCarrierProductServicePoints200ResponseInnerAddress ListCarrierProductServicePoints200ResponseInnerAddress
@@ -259,6 +259,11 @@ func (o ListCarrierProductServicePoints200ResponseInnerAddress) ToMap() (map[str
 	}
 	toSerialize["city"] = o.City
 	toSerialize["countryCode"] = o.CountryCode
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -289,15 +294,25 @@ func (o *ListCarrierProductServicePoints200ResponseInnerAddress) UnmarshalJSON(d
 
 	varListCarrierProductServicePoints200ResponseInnerAddress := _ListCarrierProductServicePoints200ResponseInnerAddress{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varListCarrierProductServicePoints200ResponseInnerAddress)
+	err = json.Unmarshal(data, &varListCarrierProductServicePoints200ResponseInnerAddress)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ListCarrierProductServicePoints200ResponseInnerAddress(varListCarrierProductServicePoints200ResponseInnerAddress)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "address1")
+		delete(additionalProperties, "address2")
+		delete(additionalProperties, "postalCode")
+		delete(additionalProperties, "state")
+		delete(additionalProperties, "city")
+		delete(additionalProperties, "countryCode")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

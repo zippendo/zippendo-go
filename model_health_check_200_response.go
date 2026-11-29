@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -28,6 +27,7 @@ type HealthCheck200Response struct {
 	Timestamp string `json:"timestamp"`
 	// API version
 	Version string `json:"version"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _HealthCheck200Response HealthCheck200Response
@@ -137,6 +137,11 @@ func (o HealthCheck200Response) ToMap() (map[string]interface{}, error) {
 	toSerialize["status"] = o.Status
 	toSerialize["timestamp"] = o.Timestamp
 	toSerialize["version"] = o.Version
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -166,15 +171,22 @@ func (o *HealthCheck200Response) UnmarshalJSON(data []byte) (err error) {
 
 	varHealthCheck200Response := _HealthCheck200Response{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varHealthCheck200Response)
+	err = json.Unmarshal(data, &varHealthCheck200Response)
 
 	if err != nil {
 		return err
 	}
 
 	*o = HealthCheck200Response(varHealthCheck200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "timestamp")
+		delete(additionalProperties, "version")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

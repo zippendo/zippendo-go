@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -28,6 +27,7 @@ type ListCarrierProducts200ResponseInnerAdditionalParametersInnerOptionsInner st
 	Key string `json:"key"`
 	// Value submitted when the option is selected
 	Value string `json:"value"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ListCarrierProducts200ResponseInnerAdditionalParametersInnerOptionsInner ListCarrierProducts200ResponseInnerAdditionalParametersInnerOptionsInner
@@ -137,6 +137,11 @@ func (o ListCarrierProducts200ResponseInnerAdditionalParametersInnerOptionsInner
 	toSerialize["name"] = o.Name
 	toSerialize["key"] = o.Key
 	toSerialize["value"] = o.Value
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -166,15 +171,22 @@ func (o *ListCarrierProducts200ResponseInnerAdditionalParametersInnerOptionsInne
 
 	varListCarrierProducts200ResponseInnerAdditionalParametersInnerOptionsInner := _ListCarrierProducts200ResponseInnerAdditionalParametersInnerOptionsInner{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varListCarrierProducts200ResponseInnerAdditionalParametersInnerOptionsInner)
+	err = json.Unmarshal(data, &varListCarrierProducts200ResponseInnerAdditionalParametersInnerOptionsInner)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ListCarrierProducts200ResponseInnerAdditionalParametersInnerOptionsInner(varListCarrierProducts200ResponseInnerAdditionalParametersInnerOptionsInner)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "key")
+		delete(additionalProperties, "value")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

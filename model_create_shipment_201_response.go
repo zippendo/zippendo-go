@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -30,7 +29,7 @@ type CreateShipment201Response struct {
 	AddressId NullableString `json:"addressId,omitempty"`
 	// Selected service point ID.
 	ServicePointId NullableString `json:"servicePointId,omitempty"`
-	// Parties involved in the shipment (sender, receiver, etc.).
+	// Parties involved in the shipment (sender, receiver, etc.). An address taken from an order can have blank fields; the shipment cannot be sent until they are filled in.
 	Parties []CreateShipment201ResponsePartiesInner `json:"parties"`
 	// Direction of the shipment relative to the organization.
 	Type string `json:"type"`
@@ -66,6 +65,7 @@ type CreateShipment201Response struct {
 	CreatedAt string `json:"createdAt"`
 	// Timestamp when the shipment was last updated.
 	UpdatedAt string `json:"updatedAt"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CreateShipment201Response CreateShipment201Response
@@ -903,6 +903,11 @@ func (o CreateShipment201Response) ToMap() (map[string]interface{}, error) {
 	toSerialize["activities"] = o.Activities
 	toSerialize["createdAt"] = o.CreatedAt
 	toSerialize["updatedAt"] = o.UpdatedAt
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -943,15 +948,43 @@ func (o *CreateShipment201Response) UnmarshalJSON(data []byte) (err error) {
 
 	varCreateShipment201Response := _CreateShipment201Response{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCreateShipment201Response)
+	err = json.Unmarshal(data, &varCreateShipment201Response)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CreateShipment201Response(varCreateShipment201Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "reference")
+		delete(additionalProperties, "addressId")
+		delete(additionalProperties, "servicePointId")
+		delete(additionalProperties, "parties")
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "carrierSettings")
+		delete(additionalProperties, "parcels")
+		delete(additionalProperties, "pickupDetails")
+		delete(additionalProperties, "termOfTrade")
+		delete(additionalProperties, "documents")
+		delete(additionalProperties, "errors")
+		delete(additionalProperties, "tracking")
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "orgId")
+		delete(additionalProperties, "orderId")
+		delete(additionalProperties, "shippingRuleId")
+		delete(additionalProperties, "shippingRule")
+		delete(additionalProperties, "labelPrinterId")
+		delete(additionalProperties, "documentPrinterId")
+		delete(additionalProperties, "logs")
+		delete(additionalProperties, "activities")
+		delete(additionalProperties, "createdAt")
+		delete(additionalProperties, "updatedAt")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

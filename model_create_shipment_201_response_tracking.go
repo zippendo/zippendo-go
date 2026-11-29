@@ -36,7 +36,10 @@ type CreateShipment201ResponseTracking struct {
 	QrCodeDataUri NullableString `json:"qrCodeDataUri,omitempty"`
 	// Carrier-hosted URL of the QR code image for label-free drop-off, returned by carriers (e.g. Bring) that link to the image rather than embedding it. Independent of `qrCodeDataUri` — both are set when the hosted image was inlined successfully; null for carriers that only return embedded bytes.
 	QrCodeUrl NullableString `json:"qrCodeUrl,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _CreateShipment201ResponseTracking CreateShipment201ResponseTracking
 
 // NewCreateShipment201ResponseTracking instantiates a new CreateShipment201ResponseTracking object
 // This constructor will assign default values to properties that have it defined,
@@ -425,7 +428,40 @@ func (o CreateShipment201ResponseTracking) ToMap() (map[string]interface{}, erro
 	if o.QrCodeUrl.IsSet() {
 		toSerialize["qrCodeUrl"] = o.QrCodeUrl.Get()
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *CreateShipment201ResponseTracking) UnmarshalJSON(data []byte) (err error) {
+	varCreateShipment201ResponseTracking := _CreateShipment201ResponseTracking{}
+
+	err = json.Unmarshal(data, &varCreateShipment201ResponseTracking)
+
+	if err != nil {
+		return err
+	}
+
+	*o = CreateShipment201ResponseTracking(varCreateShipment201ResponseTracking)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "url")
+		delete(additionalProperties, "number")
+		delete(additionalProperties, "labelFreeCode")
+		delete(additionalProperties, "expectedPickupDate")
+		delete(additionalProperties, "cancellationRequestedAt")
+		delete(additionalProperties, "qrCodeLink")
+		delete(additionalProperties, "qrCodeDataUri")
+		delete(additionalProperties, "qrCodeUrl")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableCreateShipment201ResponseTracking struct {

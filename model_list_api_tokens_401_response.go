@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -28,6 +27,7 @@ type ListApiTokens401Response struct {
 	Error string `json:"error"`
 	// Human-readable English detail (i18n fallback)
 	Message string `json:"message"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ListApiTokens401Response ListApiTokens401Response
@@ -146,6 +146,11 @@ func (o ListApiTokens401Response) ToMap() (map[string]interface{}, error) {
 	}
 	toSerialize["error"] = o.Error
 	toSerialize["message"] = o.Message
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -174,15 +179,22 @@ func (o *ListApiTokens401Response) UnmarshalJSON(data []byte) (err error) {
 
 	varListApiTokens401Response := _ListApiTokens401Response{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varListApiTokens401Response)
+	err = json.Unmarshal(data, &varListApiTokens401Response)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ListApiTokens401Response(varListApiTokens401Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "code")
+		delete(additionalProperties, "error")
+		delete(additionalProperties, "message")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

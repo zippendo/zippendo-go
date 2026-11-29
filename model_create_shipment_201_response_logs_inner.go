@@ -13,7 +13,6 @@ package zippendo
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -38,6 +37,7 @@ type CreateShipment201ResponseLogsInner struct {
 	Duration NullableFloat32 `json:"duration,omitempty"`
 	// Timestamp when the log entry was created.
 	CreatedAt string `json:"createdAt"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CreateShipment201ResponseLogsInner CreateShipment201ResponseLogsInner
@@ -348,6 +348,11 @@ func (o CreateShipment201ResponseLogsInner) ToMap() (map[string]interface{}, err
 		toSerialize["duration"] = o.Duration.Get()
 	}
 	toSerialize["createdAt"] = o.CreatedAt
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -378,15 +383,27 @@ func (o *CreateShipment201ResponseLogsInner) UnmarshalJSON(data []byte) (err err
 
 	varCreateShipment201ResponseLogsInner := _CreateShipment201ResponseLogsInner{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCreateShipment201ResponseLogsInner)
+	err = json.Unmarshal(data, &varCreateShipment201ResponseLogsInner)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CreateShipment201ResponseLogsInner(varCreateShipment201ResponseLogsInner)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "direction")
+		delete(additionalProperties, "request")
+		delete(additionalProperties, "response")
+		delete(additionalProperties, "statusCode")
+		delete(additionalProperties, "error")
+		delete(additionalProperties, "duration")
+		delete(additionalProperties, "createdAt")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }
