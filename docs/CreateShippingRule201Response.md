@@ -22,8 +22,9 @@ Name | Type | Description | Notes
 **MaxWeight** | **NullableFloat32** | Maximum allowed weight in kg. Orders exceeding this are excluded from the rule. | 
 **MinOrderValue** | **NullableFloat32** | Minimum required order value in currency units. Orders below this are excluded from the rule. | 
 **MaxOrderValue** | **NullableFloat32** | Maximum allowed order value in currency units. Orders exceeding this are excluded from the rule. | 
-**Conditions** | [**[]ListShippingRules200ResponseDataInnerConditionsInner**](ListShippingRules200ResponseDataInnerConditionsInner.md) | Price tiers; the cheapest tier the cart meets prices the rate | 
+**Conditions** | [**[]ListShippingRules200ResponseDataInnerConditionsInner**](ListShippingRules200ResponseDataInnerConditionsInner.md) | Price tiers; when no &#x60;productConditions&#x60; entry matches, the cheapest tier the cart meets prices the rate | 
 **Availability** | [**[]ListShippingRules200ResponseDataInnerAvailabilityInner**](ListShippingRules200ResponseDataInnerAvailabilityInner.md) | Conditions the cart must all meet for the rate to be offered, in addition to the weight and order value limits. | 
+**ProductConditions** | [**[]ListShippingRules200ResponseDataInnerProductConditionsInner**](ListShippingRules200ResponseDataInnerProductConditionsInner.md) | Price tiers on the products in the cart: SKUs and item sizes. The first one the cart matches prices the rate, ahead of the &#x60;conditions&#x60; tiers; the rate is offered when a tier in either list matches. | 
 **GenerateProformaInvoice** | **bool** | Generate proforma invoice for shipments | [default to false]
 **GenerateCommercialInvoice** | **bool** | Generate commercial invoice for international shipments | [default to false]
 **GeneratePackingList** | **bool** | Generate a packing slip with parcel and item details | [default to false]
@@ -43,7 +44,7 @@ Name | Type | Description | Notes
 
 ### NewCreateShippingRule201Response
 
-`func NewCreateShippingRule201Response(id string, name string, internalName NullableString, description NullableString, translations map[string]ListShippingRules200ResponseDataInnerTranslationsValue, direction string, carrierId string, productId string, services []string, additionalParameters map[string]ListShippingRules200ResponseDataInnerAdditionalParametersValue, addressId string, receivingCountries []string, emailNotification bool, phoneNotification bool, minWeight NullableFloat32, maxWeight NullableFloat32, minOrderValue NullableFloat32, maxOrderValue NullableFloat32, conditions []ListShippingRules200ResponseDataInnerConditionsInner, availability []ListShippingRules200ResponseDataInnerAvailabilityInner, generateProformaInvoice bool, generateCommercialInvoice bool, generatePackingList bool, autoPrintLabels bool, autoPrintDocuments bool, autoPrintTrigger string, labelPrinterId NullableString, documentPrinterId NullableString, returnShippingRuleId NullableString, autoCreateReturnShipment bool, orgId string, brandId NullableString, createdAt string, updatedAt string, ) *CreateShippingRule201Response`
+`func NewCreateShippingRule201Response(id string, name string, internalName NullableString, description NullableString, translations map[string]ListShippingRules200ResponseDataInnerTranslationsValue, direction string, carrierId string, productId string, services []string, additionalParameters map[string]ListShippingRules200ResponseDataInnerAdditionalParametersValue, addressId string, receivingCountries []string, emailNotification bool, phoneNotification bool, minWeight NullableFloat32, maxWeight NullableFloat32, minOrderValue NullableFloat32, maxOrderValue NullableFloat32, conditions []ListShippingRules200ResponseDataInnerConditionsInner, availability []ListShippingRules200ResponseDataInnerAvailabilityInner, productConditions []ListShippingRules200ResponseDataInnerProductConditionsInner, generateProformaInvoice bool, generateCommercialInvoice bool, generatePackingList bool, autoPrintLabels bool, autoPrintDocuments bool, autoPrintTrigger string, labelPrinterId NullableString, documentPrinterId NullableString, returnShippingRuleId NullableString, autoCreateReturnShipment bool, orgId string, brandId NullableString, createdAt string, updatedAt string, ) *CreateShippingRule201Response`
 
 NewCreateShippingRule201Response instantiates a new CreateShippingRule201Response object
 This constructor will assign default values to properties that have it defined,
@@ -516,6 +517,26 @@ and a boolean to check if the value has been set.
 `func (o *CreateShippingRule201Response) SetAvailability(v []ListShippingRules200ResponseDataInnerAvailabilityInner)`
 
 SetAvailability sets Availability field to given value.
+
+
+### GetProductConditions
+
+`func (o *CreateShippingRule201Response) GetProductConditions() []ListShippingRules200ResponseDataInnerProductConditionsInner`
+
+GetProductConditions returns the ProductConditions field if non-nil, zero value otherwise.
+
+### GetProductConditionsOk
+
+`func (o *CreateShippingRule201Response) GetProductConditionsOk() (*[]ListShippingRules200ResponseDataInnerProductConditionsInner, bool)`
+
+GetProductConditionsOk returns a tuple with the ProductConditions field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetProductConditions
+
+`func (o *CreateShippingRule201Response) SetProductConditions(v []ListShippingRules200ResponseDataInnerProductConditionsInner)`
+
+SetProductConditions sets ProductConditions field to given value.
 
 
 ### GetGenerateProformaInvoice

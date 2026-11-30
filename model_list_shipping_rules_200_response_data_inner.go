@@ -57,10 +57,12 @@ type ListShippingRules200ResponseDataInner struct {
 	MinOrderValue NullableFloat32 `json:"minOrderValue"`
 	// Maximum allowed order value in currency units. Orders exceeding this are excluded from the rule.
 	MaxOrderValue NullableFloat32 `json:"maxOrderValue"`
-	// Price tiers; the cheapest tier the cart meets prices the rate
+	// Price tiers; when no `productConditions` entry matches, the cheapest tier the cart meets prices the rate
 	Conditions []ListShippingRules200ResponseDataInnerConditionsInner `json:"conditions"`
 	// Conditions the cart must all meet for the rate to be offered, in addition to the weight and order value limits.
 	Availability []ListShippingRules200ResponseDataInnerAvailabilityInner `json:"availability"`
+	// Price tiers on the products in the cart: SKUs and item sizes. The first one the cart matches prices the rate, ahead of the `conditions` tiers; the rate is offered when a tier in either list matches.
+	ProductConditions []ListShippingRules200ResponseDataInnerProductConditionsInner `json:"productConditions"`
 	// Generate proforma invoice for shipments
 	GenerateProformaInvoice bool `json:"generateProformaInvoice"`
 	// Generate commercial invoice for international shipments
@@ -103,7 +105,7 @@ type _ListShippingRules200ResponseDataInner ListShippingRules200ResponseDataInne
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListShippingRules200ResponseDataInner(id string, name string, internalName NullableString, description NullableString, translations map[string]ListShippingRules200ResponseDataInnerTranslationsValue, direction string, carrierId string, productId string, services []string, additionalParameters map[string]ListShippingRules200ResponseDataInnerAdditionalParametersValue, addressId string, receivingCountries []string, emailNotification bool, phoneNotification bool, minWeight NullableFloat32, maxWeight NullableFloat32, minOrderValue NullableFloat32, maxOrderValue NullableFloat32, conditions []ListShippingRules200ResponseDataInnerConditionsInner, availability []ListShippingRules200ResponseDataInnerAvailabilityInner, generateProformaInvoice bool, generateCommercialInvoice bool, generatePackingList bool, autoPrintLabels bool, autoPrintDocuments bool, autoPrintTrigger string, labelPrinterId NullableString, documentPrinterId NullableString, returnShippingRuleId NullableString, autoCreateReturnShipment bool, orgId string, brandId NullableString, createdAt string, updatedAt string, carrier ListShippingRules200ResponseDataInnerCarrier, address ListAddresses200ResponseDataInner) *ListShippingRules200ResponseDataInner {
+func NewListShippingRules200ResponseDataInner(id string, name string, internalName NullableString, description NullableString, translations map[string]ListShippingRules200ResponseDataInnerTranslationsValue, direction string, carrierId string, productId string, services []string, additionalParameters map[string]ListShippingRules200ResponseDataInnerAdditionalParametersValue, addressId string, receivingCountries []string, emailNotification bool, phoneNotification bool, minWeight NullableFloat32, maxWeight NullableFloat32, minOrderValue NullableFloat32, maxOrderValue NullableFloat32, conditions []ListShippingRules200ResponseDataInnerConditionsInner, availability []ListShippingRules200ResponseDataInnerAvailabilityInner, productConditions []ListShippingRules200ResponseDataInnerProductConditionsInner, generateProformaInvoice bool, generateCommercialInvoice bool, generatePackingList bool, autoPrintLabels bool, autoPrintDocuments bool, autoPrintTrigger string, labelPrinterId NullableString, documentPrinterId NullableString, returnShippingRuleId NullableString, autoCreateReturnShipment bool, orgId string, brandId NullableString, createdAt string, updatedAt string, carrier ListShippingRules200ResponseDataInnerCarrier, address ListAddresses200ResponseDataInner) *ListShippingRules200ResponseDataInner {
 	this := ListShippingRules200ResponseDataInner{}
 	this.Id = id
 	this.Name = name
@@ -125,6 +127,7 @@ func NewListShippingRules200ResponseDataInner(id string, name string, internalNa
 	this.MaxOrderValue = maxOrderValue
 	this.Conditions = conditions
 	this.Availability = availability
+	this.ProductConditions = productConditions
 	this.GenerateProformaInvoice = generateProformaInvoice
 	this.GenerateCommercialInvoice = generateCommercialInvoice
 	this.GeneratePackingList = generatePackingList
@@ -660,6 +663,30 @@ func (o *ListShippingRules200ResponseDataInner) GetAvailabilityOk() ([]ListShipp
 // SetAvailability sets field value
 func (o *ListShippingRules200ResponseDataInner) SetAvailability(v []ListShippingRules200ResponseDataInnerAvailabilityInner) {
 	o.Availability = v
+}
+
+// GetProductConditions returns the ProductConditions field value
+func (o *ListShippingRules200ResponseDataInner) GetProductConditions() []ListShippingRules200ResponseDataInnerProductConditionsInner {
+	if o == nil {
+		var ret []ListShippingRules200ResponseDataInnerProductConditionsInner
+		return ret
+	}
+
+	return o.ProductConditions
+}
+
+// GetProductConditionsOk returns a tuple with the ProductConditions field value
+// and a boolean to check if the value has been set.
+func (o *ListShippingRules200ResponseDataInner) GetProductConditionsOk() ([]ListShippingRules200ResponseDataInnerProductConditionsInner, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ProductConditions, true
+}
+
+// SetProductConditions sets field value
+func (o *ListShippingRules200ResponseDataInner) SetProductConditions(v []ListShippingRules200ResponseDataInnerProductConditionsInner) {
+	o.ProductConditions = v
 }
 
 // GetGenerateProformaInvoice returns the GenerateProformaInvoice field value
@@ -1210,6 +1237,7 @@ func (o ListShippingRules200ResponseDataInner) ToMap() (map[string]interface{}, 
 	toSerialize["maxOrderValue"] = o.MaxOrderValue.Get()
 	toSerialize["conditions"] = o.Conditions
 	toSerialize["availability"] = o.Availability
+	toSerialize["productConditions"] = o.ProductConditions
 	toSerialize["generateProformaInvoice"] = o.GenerateProformaInvoice
 	toSerialize["generateCommercialInvoice"] = o.GenerateCommercialInvoice
 	toSerialize["generatePackingList"] = o.GeneratePackingList
@@ -1268,6 +1296,7 @@ func (o *ListShippingRules200ResponseDataInner) UnmarshalJSON(data []byte) (err 
 		"maxOrderValue",
 		"conditions",
 		"availability",
+		"productConditions",
 		"generateProformaInvoice",
 		"generateCommercialInvoice",
 		"generatePackingList",
@@ -1333,6 +1362,7 @@ func (o *ListShippingRules200ResponseDataInner) UnmarshalJSON(data []byte) (err 
 		delete(additionalProperties, "maxOrderValue")
 		delete(additionalProperties, "conditions")
 		delete(additionalProperties, "availability")
+		delete(additionalProperties, "productConditions")
 		delete(additionalProperties, "generateProformaInvoice")
 		delete(additionalProperties, "generateCommercialInvoice")
 		delete(additionalProperties, "generatePackingList")

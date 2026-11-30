@@ -33,6 +33,15 @@ func TestDecodeShippingRuleAvailabilityWithAddedFields(t *testing.T) {
 	}
 }
 
+func TestDecodeShippingRuleProductConditionsWithAddedFields(t *testing.T) {
+	for _, payload := range []string{
+		`{"type":"products","match":"containsAny","skus":["SOFA-*"],"shippingPrice":300,"currency":"DKK","addedLater":true}`,
+		`{"type":"dimensions","match":"anyItemExceeds","lengthCm":100,"widthCm":50,"heightCm":50,"shippingPrice":150,"currency":"DKK","addedLater":true}`,
+	} {
+		assertDecodesIntoOwnMember(t, payload, &ListShippingRules200ResponseDataInnerProductConditionsInner{})
+	}
+}
+
 // A payload decoded into a member with fewer fields keeps the surplus in AdditionalProperties, so only the added
 // field may be left over there.
 func assertDecodesIntoOwnMember(t *testing.T, payload string, union any) {

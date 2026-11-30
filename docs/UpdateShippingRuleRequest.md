@@ -21,8 +21,9 @@ Name | Type | Description | Notes
 **MaxWeight** | Pointer to **NullableFloat32** | Maximum allowed weight in kg | [optional] 
 **MinOrderValue** | Pointer to **NullableFloat32** | Minimum required order value in currency units | [optional] 
 **MaxOrderValue** | Pointer to **NullableFloat32** | Maximum allowed order value in currency units | [optional] 
-**Conditions** | Pointer to [**[]CreateShippingRuleRequestConditionsInner**](CreateShippingRuleRequestConditionsInner.md) | Price tiers; the cheapest tier the cart meets prices the rate | [optional] 
+**Conditions** | Pointer to [**[]CreateShippingRuleRequestConditionsInner**](CreateShippingRuleRequestConditionsInner.md) | Price tiers; when no &#x60;productConditions&#x60; entry matches, the cheapest tier the cart meets prices the rate | [optional] 
 **Availability** | Pointer to [**[]CreateShippingRuleRequestAvailabilityInner**](CreateShippingRuleRequestAvailabilityInner.md) | Conditions the cart must all meet for the rate to be offered, in addition to the weight and order value limits. | [optional] 
+**ProductConditions** | Pointer to [**[]CreateShippingRuleRequestProductConditionsInner**](CreateShippingRuleRequestProductConditionsInner.md) | Price tiers on the products in the cart: SKUs and item sizes. The first one the cart matches prices the rate, ahead of the &#x60;conditions&#x60; tiers; the rate is offered when a tier in either list matches. | [optional] 
 **GenerateProformaInvoice** | Pointer to **bool** | Generate proforma invoice for shipments | [optional] 
 **GenerateCommercialInvoice** | Pointer to **bool** | Generate commercial invoice for international shipments | [optional] 
 **GeneratePackingList** | Pointer to **bool** | Generate a packing slip with parcel and item details | [optional] 
@@ -578,6 +579,31 @@ SetAvailability sets Availability field to given value.
 `func (o *UpdateShippingRuleRequest) HasAvailability() bool`
 
 HasAvailability returns a boolean if a field has been set.
+
+### GetProductConditions
+
+`func (o *UpdateShippingRuleRequest) GetProductConditions() []CreateShippingRuleRequestProductConditionsInner`
+
+GetProductConditions returns the ProductConditions field if non-nil, zero value otherwise.
+
+### GetProductConditionsOk
+
+`func (o *UpdateShippingRuleRequest) GetProductConditionsOk() (*[]CreateShippingRuleRequestProductConditionsInner, bool)`
+
+GetProductConditionsOk returns a tuple with the ProductConditions field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetProductConditions
+
+`func (o *UpdateShippingRuleRequest) SetProductConditions(v []CreateShippingRuleRequestProductConditionsInner)`
+
+SetProductConditions sets ProductConditions field to given value.
+
+### HasProductConditions
+
+`func (o *UpdateShippingRuleRequest) HasProductConditions() bool`
+
+HasProductConditions returns a boolean if a field has been set.
 
 ### GetGenerateProformaInvoice
 

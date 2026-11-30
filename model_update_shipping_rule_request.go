@@ -54,10 +54,12 @@ type UpdateShippingRuleRequest struct {
 	MinOrderValue NullableFloat32 `json:"minOrderValue,omitempty"`
 	// Maximum allowed order value in currency units
 	MaxOrderValue NullableFloat32 `json:"maxOrderValue,omitempty"`
-	// Price tiers; the cheapest tier the cart meets prices the rate
+	// Price tiers; when no `productConditions` entry matches, the cheapest tier the cart meets prices the rate
 	Conditions []CreateShippingRuleRequestConditionsInner `json:"conditions,omitempty"`
 	// Conditions the cart must all meet for the rate to be offered, in addition to the weight and order value limits.
 	Availability []CreateShippingRuleRequestAvailabilityInner `json:"availability,omitempty"`
+	// Price tiers on the products in the cart: SKUs and item sizes. The first one the cart matches prices the rate, ahead of the `conditions` tiers; the rate is offered when a tier in either list matches.
+	ProductConditions []CreateShippingRuleRequestProductConditionsInner `json:"productConditions,omitempty"`
 	// Generate proforma invoice for shipments
 	GenerateProformaInvoice *bool `json:"generateProformaInvoice,omitempty"`
 	// Generate commercial invoice for international shipments
@@ -757,6 +759,38 @@ func (o *UpdateShippingRuleRequest) SetAvailability(v []CreateShippingRuleReques
 	o.Availability = v
 }
 
+// GetProductConditions returns the ProductConditions field value if set, zero value otherwise.
+func (o *UpdateShippingRuleRequest) GetProductConditions() []CreateShippingRuleRequestProductConditionsInner {
+	if o == nil || IsNil(o.ProductConditions) {
+		var ret []CreateShippingRuleRequestProductConditionsInner
+		return ret
+	}
+	return o.ProductConditions
+}
+
+// GetProductConditionsOk returns a tuple with the ProductConditions field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateShippingRuleRequest) GetProductConditionsOk() ([]CreateShippingRuleRequestProductConditionsInner, bool) {
+	if o == nil || IsNil(o.ProductConditions) {
+		return nil, false
+	}
+	return o.ProductConditions, true
+}
+
+// HasProductConditions returns a boolean if a field has been set.
+func (o *UpdateShippingRuleRequest) HasProductConditions() bool {
+	if o != nil && !IsNil(o.ProductConditions) {
+		return true
+	}
+
+	return false
+}
+
+// SetProductConditions gets a reference to the given []CreateShippingRuleRequestProductConditionsInner and assigns it to the ProductConditions field.
+func (o *UpdateShippingRuleRequest) SetProductConditions(v []CreateShippingRuleRequestProductConditionsInner) {
+	o.ProductConditions = v
+}
+
 // GetGenerateProformaInvoice returns the GenerateProformaInvoice field value if set, zero value otherwise.
 func (o *UpdateShippingRuleRequest) GetGenerateProformaInvoice() bool {
 	if o == nil || IsNil(o.GenerateProformaInvoice) {
@@ -1215,6 +1249,9 @@ func (o UpdateShippingRuleRequest) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Availability) {
 		toSerialize["availability"] = o.Availability
+	}
+	if !IsNil(o.ProductConditions) {
+		toSerialize["productConditions"] = o.ProductConditions
 	}
 	if !IsNil(o.GenerateProformaInvoice) {
 		toSerialize["generateProformaInvoice"] = o.GenerateProformaInvoice
