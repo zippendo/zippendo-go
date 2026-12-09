@@ -232,7 +232,7 @@ Name | Type | Description  | Notes
 
 ## ListOrders
 
-> ListOrders200Response ListOrders(ctx, orgId).Page(page).Limit(limit).BrandId(brandId).BrandScope(brandScope).Status(status).OrderChannelId(orderChannelId).Search(search).Filter(filter).Execute()
+> ListOrders200Response ListOrders(ctx, orgId).Page(page).Limit(limit).BrandId(brandId).BrandScope(brandScope).Status(status).Type_(type_).OrderChannelId(orderChannelId).Search(search).Filter(filter).Execute()
 
 List orders
 
@@ -257,13 +257,14 @@ func main() {
 	brandId := "brnd_8f3kd92ld0" // string | Filter by brand. Pass a brand ID, or \"none\" for records not assigned to any brand. (optional)
 	brandScope := "own" // string | How the brand context narrows this list: \"own\" returns only rows assigned to the current brand (requires a brand session, a brand-bound token, or the X-Zippendo-Brand header), \"shared\" returns only unassigned organization-wide rows, \"both\" (default) returns both. The X-Zippendo-Brand-Scope header supplies a default when the parameter is omitted. For strictly brand-owned records (orders, shipments), a brand-scoped request combined with \"shared\" returns no rows, since those records are never visible organization-wide from within a brand context. (optional)
 	status := "processing" // string | Order fulfillment status derived from its shipments. (optional)
+	type_ := "sale" // string | List sales or returns; sales when omitted. (optional)
 	orderChannelId := "clz9k2f0a0001abcd1234efgh" // string | Filter by order channel ID. (optional)
 	search := "Anna" // string | Search by order number or customer name/email. (optional)
 	filter := "{\"conjunction\":\"and\",\"conditions\":[{\"id\":\"c_1\",\"field\":\"status\",\"operator\":\"in\",\"value\":[\"pending\",\"processing\"]}]}" // string | Advanced filter as a JSON-encoded definition: a `conjunction` (`and`/`or`) over `conditions`, each `{ id, field, operator, value }` or a nested group. Fields and operators per list are documented under Filtering lists in the API overview. An invalid filter returns 400 `FILTER_INVALID`. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.OrdersAPI.ListOrders(context.Background(), orgId).Page(page).Limit(limit).BrandId(brandId).BrandScope(brandScope).Status(status).OrderChannelId(orderChannelId).Search(search).Filter(filter).Execute()
+	resp, r, err := apiClient.OrdersAPI.ListOrders(context.Background(), orgId).Page(page).Limit(limit).BrandId(brandId).BrandScope(brandScope).Status(status).Type_(type_).OrderChannelId(orderChannelId).Search(search).Filter(filter).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `OrdersAPI.ListOrders``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -294,6 +295,7 @@ Name | Type | Description  | Notes
  **brandId** | **string** | Filter by brand. Pass a brand ID, or \&quot;none\&quot; for records not assigned to any brand. | 
  **brandScope** | **string** | How the brand context narrows this list: \&quot;own\&quot; returns only rows assigned to the current brand (requires a brand session, a brand-bound token, or the X-Zippendo-Brand header), \&quot;shared\&quot; returns only unassigned organization-wide rows, \&quot;both\&quot; (default) returns both. The X-Zippendo-Brand-Scope header supplies a default when the parameter is omitted. For strictly brand-owned records (orders, shipments), a brand-scoped request combined with \&quot;shared\&quot; returns no rows, since those records are never visible organization-wide from within a brand context. | 
  **status** | **string** | Order fulfillment status derived from its shipments. | 
+ **type_** | **string** | List sales or returns; sales when omitted. | 
  **orderChannelId** | **string** | Filter by order channel ID. | 
  **search** | **string** | Search by order number or customer name/email. | 
  **filter** | **string** | Advanced filter as a JSON-encoded definition: a &#x60;conjunction&#x60; (&#x60;and&#x60;/&#x60;or&#x60;) over &#x60;conditions&#x60;, each &#x60;{ id, field, operator, value }&#x60; or a nested group. Fields and operators per list are documented under Filtering lists in the API overview. An invalid filter returns 400 &#x60;FILTER_INVALID&#x60;. | 

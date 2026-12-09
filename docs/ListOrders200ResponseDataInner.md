@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **CustomerName** | Pointer to **NullableString** | Customer full name. | [optional] 
 **CustomerEmail** | Pointer to **NullableString** | Customer email address. | [optional] 
 **Status** | **string** | Order fulfillment status derived from its shipments. | 
+**Type** | Pointer to **string** | Whether the order is a sale or a return of one. | [optional] 
 **BrandId** | **NullableString** | Brand this record belongs to, or null when it is organization-wide | 
 **SubtotalAmount** | Pointer to **NullableFloat32** | Order subtotal before shipping and tax. | [optional] 
 **TotalAmount** | Pointer to **NullableFloat32** | Order grand total. | [optional] 
@@ -169,6 +170,31 @@ and a boolean to check if the value has been set.
 
 SetStatus sets Status field to given value.
 
+
+### GetType
+
+`func (o *ListOrders200ResponseDataInner) GetType() string`
+
+GetType returns the Type field if non-nil, zero value otherwise.
+
+### GetTypeOk
+
+`func (o *ListOrders200ResponseDataInner) GetTypeOk() (*string, bool)`
+
+GetTypeOk returns a tuple with the Type field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetType
+
+`func (o *ListOrders200ResponseDataInner) SetType(v string)`
+
+SetType sets Type field to given value.
+
+### HasType
+
+`func (o *ListOrders200ResponseDataInner) HasType() bool`
+
+HasType returns a boolean if a field has been set.
 
 ### GetBrandId
 

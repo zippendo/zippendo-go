@@ -195,7 +195,7 @@ func (r ApiDisconnectCarrierRequest) Execute() (string, *http.Response, error) {
 /*
 DisconnectCarrier Disconnect carrier
 
-Disconnects a carrier from the organization. A carrier that has pickups cannot be disconnected.
+Disconnects a carrier from the organization. A carrier that has pickups cannot be disconnected, nor one a return method books with while a return made with that method waits for approval or for its return shipment.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param orgId Organization ID

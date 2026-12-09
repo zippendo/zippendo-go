@@ -457,6 +457,7 @@ type ApiListOrdersRequest struct {
 	brandId *string
 	brandScope *string
 	status *string
+	type_ *string
 	orderChannelId *string
 	search *string
 	filter *string
@@ -489,6 +490,12 @@ func (r ApiListOrdersRequest) BrandScope(brandScope string) ApiListOrdersRequest
 // Order fulfillment status derived from its shipments.
 func (r ApiListOrdersRequest) Status(status string) ApiListOrdersRequest {
 	r.status = &status
+	return r
+}
+
+// List sales or returns; sales when omitted.
+func (r ApiListOrdersRequest) Type_(type_ string) ApiListOrdersRequest {
+	r.type_ = &type_
 	return r
 }
 
@@ -575,6 +582,9 @@ func (a *OrdersAPIService) ListOrdersExecute(r ApiListOrdersRequest) (*ListOrder
 	}
 	if r.status != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "status", r.status, "form", "")
+	}
+	if r.type_ != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "type", r.type_, "form", "")
 	}
 	if r.orderChannelId != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "orderChannelId", r.orderChannelId, "form", "")

@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **TotalAmount** | Pointer to **NullableFloat32** | Order grand total. | [optional] 
 **Currency** | Pointer to **NullableString** | ISO 4217 currency code. | [optional] 
 **Status** | **string** | Order fulfillment status derived from its shipments. | 
+**Type** | Pointer to **string** | Whether the order is a sale or a return of one. | [optional] 
 **ShippingRuleId** | Pointer to **NullableString** | ID of the applied shipping rule. | [optional] 
 **Notes** | Pointer to **NullableString** | Free-form internal notes. | [optional] 
 **ExternalData** | Pointer to **map[string]interface{}** | Raw platform-specific payload for reference. | [optional] 
@@ -24,6 +25,8 @@ Name | Type | Description | Notes
 **UpdatedAt** | **string** | Last update timestamp (ISO 8601). | 
 **OrderChannel** | [**ListOrders200ResponseDataInnerOrderChannel**](ListOrders200ResponseDataInnerOrderChannel.md) |  | 
 **ShippingRule** | Pointer to [**NullableGetOrder200ResponseShippingRule**](GetOrder200ResponseShippingRule.md) |  | [optional] 
+**ReturnInfo** | Pointer to [**NullableGetOrder200ResponseReturnInfo**](GetOrder200ResponseReturnInfo.md) |  | [optional] 
+**ReturnOrders** | Pointer to [**[]GetOrder200ResponseReturnOrdersInner**](GetOrder200ResponseReturnOrdersInner.md) | Return orders made from this sale. | [optional] 
 **Shipments** | [**[]GetOrder200ResponseShipmentsInner**](GetOrder200ResponseShipmentsInner.md) |  | 
 
 ## Methods
@@ -370,6 +373,31 @@ and a boolean to check if the value has been set.
 SetStatus sets Status field to given value.
 
 
+### GetType
+
+`func (o *GetOrder200Response) GetType() string`
+
+GetType returns the Type field if non-nil, zero value otherwise.
+
+### GetTypeOk
+
+`func (o *GetOrder200Response) GetTypeOk() (*string, bool)`
+
+GetTypeOk returns a tuple with the Type field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetType
+
+`func (o *GetOrder200Response) SetType(v string)`
+
+SetType sets Type field to given value.
+
+### HasType
+
+`func (o *GetOrder200Response) HasType() bool`
+
+HasType returns a boolean if a field has been set.
+
 ### GetShippingRuleId
 
 `func (o *GetOrder200Response) GetShippingRuleId() string`
@@ -610,6 +638,66 @@ HasShippingRule returns a boolean if a field has been set.
 `func (o *GetOrder200Response) UnsetShippingRule()`
 
 UnsetShippingRule ensures that no value is present for ShippingRule, not even an explicit nil
+### GetReturnInfo
+
+`func (o *GetOrder200Response) GetReturnInfo() GetOrder200ResponseReturnInfo`
+
+GetReturnInfo returns the ReturnInfo field if non-nil, zero value otherwise.
+
+### GetReturnInfoOk
+
+`func (o *GetOrder200Response) GetReturnInfoOk() (*GetOrder200ResponseReturnInfo, bool)`
+
+GetReturnInfoOk returns a tuple with the ReturnInfo field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetReturnInfo
+
+`func (o *GetOrder200Response) SetReturnInfo(v GetOrder200ResponseReturnInfo)`
+
+SetReturnInfo sets ReturnInfo field to given value.
+
+### HasReturnInfo
+
+`func (o *GetOrder200Response) HasReturnInfo() bool`
+
+HasReturnInfo returns a boolean if a field has been set.
+
+### SetReturnInfoNil
+
+`func (o *GetOrder200Response) SetReturnInfoNil(b bool)`
+
+ SetReturnInfoNil sets the value for ReturnInfo to be an explicit nil
+
+### UnsetReturnInfo
+`func (o *GetOrder200Response) UnsetReturnInfo()`
+
+UnsetReturnInfo ensures that no value is present for ReturnInfo, not even an explicit nil
+### GetReturnOrders
+
+`func (o *GetOrder200Response) GetReturnOrders() []GetOrder200ResponseReturnOrdersInner`
+
+GetReturnOrders returns the ReturnOrders field if non-nil, zero value otherwise.
+
+### GetReturnOrdersOk
+
+`func (o *GetOrder200Response) GetReturnOrdersOk() (*[]GetOrder200ResponseReturnOrdersInner, bool)`
+
+GetReturnOrdersOk returns a tuple with the ReturnOrders field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetReturnOrders
+
+`func (o *GetOrder200Response) SetReturnOrders(v []GetOrder200ResponseReturnOrdersInner)`
+
+SetReturnOrders sets ReturnOrders field to given value.
+
+### HasReturnOrders
+
+`func (o *GetOrder200Response) HasReturnOrders() bool`
+
+HasReturnOrders returns a boolean if a field has been set.
+
 ### GetShipments
 
 `func (o *GetOrder200Response) GetShipments() []GetOrder200ResponseShipmentsInner`

@@ -42,6 +42,8 @@ type CreateOrder201Response struct {
 	Currency NullableString `json:"currency,omitempty"`
 	// Order fulfillment status derived from its shipments.
 	Status string `json:"status"`
+	// Whether the order is a sale or a return of one.
+	Type *string `json:"type,omitempty"`
 	// ID of the applied shipping rule.
 	ShippingRuleId NullableString `json:"shippingRuleId,omitempty"`
 	// Free-form internal notes.
@@ -476,6 +478,38 @@ func (o *CreateOrder201Response) SetStatus(v string) {
 	o.Status = v
 }
 
+// GetType returns the Type field value if set, zero value otherwise.
+func (o *CreateOrder201Response) GetType() string {
+	if o == nil || IsNil(o.Type) {
+		var ret string
+		return ret
+	}
+	return *o.Type
+}
+
+// GetTypeOk returns a tuple with the Type field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateOrder201Response) GetTypeOk() (*string, bool) {
+	if o == nil || IsNil(o.Type) {
+		return nil, false
+	}
+	return o.Type, true
+}
+
+// HasType returns a boolean if a field has been set.
+func (o *CreateOrder201Response) HasType() bool {
+	if o != nil && !IsNil(o.Type) {
+		return true
+	}
+
+	return false
+}
+
+// SetType gets a reference to the given string and assigns it to the Type field.
+func (o *CreateOrder201Response) SetType(v string) {
+	o.Type = &v
+}
+
 // GetShippingRuleId returns the ShippingRuleId field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *CreateOrder201Response) GetShippingRuleId() string {
 	if o == nil || IsNil(o.ShippingRuleId.Get()) {
@@ -724,6 +758,9 @@ func (o CreateOrder201Response) ToMap() (map[string]interface{}, error) {
 		toSerialize["currency"] = o.Currency.Get()
 	}
 	toSerialize["status"] = o.Status
+	if !IsNil(o.Type) {
+		toSerialize["type"] = o.Type
+	}
 	if o.ShippingRuleId.IsSet() {
 		toSerialize["shippingRuleId"] = o.ShippingRuleId.Get()
 	}
@@ -798,6 +835,7 @@ func (o *CreateOrder201Response) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "totalAmount")
 		delete(additionalProperties, "currency")
 		delete(additionalProperties, "status")
+		delete(additionalProperties, "type")
 		delete(additionalProperties, "shippingRuleId")
 		delete(additionalProperties, "notes")
 		delete(additionalProperties, "externalData")

@@ -42,6 +42,8 @@ type GetOrder200Response struct {
 	Currency NullableString `json:"currency,omitempty"`
 	// Order fulfillment status derived from its shipments.
 	Status string `json:"status"`
+	// Whether the order is a sale or a return of one.
+	Type *string `json:"type,omitempty"`
 	// ID of the applied shipping rule.
 	ShippingRuleId NullableString `json:"shippingRuleId,omitempty"`
 	// Free-form internal notes.
@@ -58,6 +60,9 @@ type GetOrder200Response struct {
 	UpdatedAt string `json:"updatedAt"`
 	OrderChannel ListOrders200ResponseDataInnerOrderChannel `json:"orderChannel"`
 	ShippingRule NullableGetOrder200ResponseShippingRule `json:"shippingRule,omitempty"`
+	ReturnInfo NullableGetOrder200ResponseReturnInfo `json:"returnInfo,omitempty"`
+	// Return orders made from this sale.
+	ReturnOrders []GetOrder200ResponseReturnOrdersInner `json:"returnOrders,omitempty"`
 	Shipments []GetOrder200ResponseShipmentsInner `json:"shipments"`
 	AdditionalProperties map[string]interface{}
 }
@@ -481,6 +486,38 @@ func (o *GetOrder200Response) SetStatus(v string) {
 	o.Status = v
 }
 
+// GetType returns the Type field value if set, zero value otherwise.
+func (o *GetOrder200Response) GetType() string {
+	if o == nil || IsNil(o.Type) {
+		var ret string
+		return ret
+	}
+	return *o.Type
+}
+
+// GetTypeOk returns a tuple with the Type field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetOrder200Response) GetTypeOk() (*string, bool) {
+	if o == nil || IsNil(o.Type) {
+		return nil, false
+	}
+	return o.Type, true
+}
+
+// HasType returns a boolean if a field has been set.
+func (o *GetOrder200Response) HasType() bool {
+	if o != nil && !IsNil(o.Type) {
+		return true
+	}
+
+	return false
+}
+
+// SetType gets a reference to the given string and assigns it to the Type field.
+func (o *GetOrder200Response) SetType(v string) {
+	o.Type = &v
+}
+
 // GetShippingRuleId returns the ShippingRuleId field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *GetOrder200Response) GetShippingRuleId() string {
 	if o == nil || IsNil(o.ShippingRuleId.Get()) {
@@ -760,6 +797,80 @@ func (o *GetOrder200Response) UnsetShippingRule() {
 	o.ShippingRule.Unset()
 }
 
+// GetReturnInfo returns the ReturnInfo field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetOrder200Response) GetReturnInfo() GetOrder200ResponseReturnInfo {
+	if o == nil || IsNil(o.ReturnInfo.Get()) {
+		var ret GetOrder200ResponseReturnInfo
+		return ret
+	}
+	return *o.ReturnInfo.Get()
+}
+
+// GetReturnInfoOk returns a tuple with the ReturnInfo field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetOrder200Response) GetReturnInfoOk() (*GetOrder200ResponseReturnInfo, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ReturnInfo.Get(), o.ReturnInfo.IsSet()
+}
+
+// HasReturnInfo returns a boolean if a field has been set.
+func (o *GetOrder200Response) HasReturnInfo() bool {
+	if o != nil && o.ReturnInfo.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetReturnInfo gets a reference to the given NullableGetOrder200ResponseReturnInfo and assigns it to the ReturnInfo field.
+func (o *GetOrder200Response) SetReturnInfo(v GetOrder200ResponseReturnInfo) {
+	o.ReturnInfo.Set(&v)
+}
+// SetReturnInfoNil sets the value for ReturnInfo to be an explicit nil
+func (o *GetOrder200Response) SetReturnInfoNil() {
+	o.ReturnInfo.Set(nil)
+}
+
+// UnsetReturnInfo ensures that no value is present for ReturnInfo, not even an explicit nil
+func (o *GetOrder200Response) UnsetReturnInfo() {
+	o.ReturnInfo.Unset()
+}
+
+// GetReturnOrders returns the ReturnOrders field value if set, zero value otherwise.
+func (o *GetOrder200Response) GetReturnOrders() []GetOrder200ResponseReturnOrdersInner {
+	if o == nil || IsNil(o.ReturnOrders) {
+		var ret []GetOrder200ResponseReturnOrdersInner
+		return ret
+	}
+	return o.ReturnOrders
+}
+
+// GetReturnOrdersOk returns a tuple with the ReturnOrders field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetOrder200Response) GetReturnOrdersOk() ([]GetOrder200ResponseReturnOrdersInner, bool) {
+	if o == nil || IsNil(o.ReturnOrders) {
+		return nil, false
+	}
+	return o.ReturnOrders, true
+}
+
+// HasReturnOrders returns a boolean if a field has been set.
+func (o *GetOrder200Response) HasReturnOrders() bool {
+	if o != nil && !IsNil(o.ReturnOrders) {
+		return true
+	}
+
+	return false
+}
+
+// SetReturnOrders gets a reference to the given []GetOrder200ResponseReturnOrdersInner and assigns it to the ReturnOrders field.
+func (o *GetOrder200Response) SetReturnOrders(v []GetOrder200ResponseReturnOrdersInner) {
+	o.ReturnOrders = v
+}
+
 // GetShipments returns the Shipments field value
 func (o *GetOrder200Response) GetShipments() []GetOrder200ResponseShipmentsInner {
 	if o == nil {
@@ -819,6 +930,9 @@ func (o GetOrder200Response) ToMap() (map[string]interface{}, error) {
 		toSerialize["currency"] = o.Currency.Get()
 	}
 	toSerialize["status"] = o.Status
+	if !IsNil(o.Type) {
+		toSerialize["type"] = o.Type
+	}
 	if o.ShippingRuleId.IsSet() {
 		toSerialize["shippingRuleId"] = o.ShippingRuleId.Get()
 	}
@@ -835,6 +949,12 @@ func (o GetOrder200Response) ToMap() (map[string]interface{}, error) {
 	toSerialize["orderChannel"] = o.OrderChannel
 	if o.ShippingRule.IsSet() {
 		toSerialize["shippingRule"] = o.ShippingRule.Get()
+	}
+	if o.ReturnInfo.IsSet() {
+		toSerialize["returnInfo"] = o.ReturnInfo.Get()
+	}
+	if !IsNil(o.ReturnOrders) {
+		toSerialize["returnOrders"] = o.ReturnOrders
 	}
 	toSerialize["shipments"] = o.Shipments
 
@@ -900,6 +1020,7 @@ func (o *GetOrder200Response) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "totalAmount")
 		delete(additionalProperties, "currency")
 		delete(additionalProperties, "status")
+		delete(additionalProperties, "type")
 		delete(additionalProperties, "shippingRuleId")
 		delete(additionalProperties, "notes")
 		delete(additionalProperties, "externalData")
@@ -909,6 +1030,8 @@ func (o *GetOrder200Response) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "updatedAt")
 		delete(additionalProperties, "orderChannel")
 		delete(additionalProperties, "shippingRule")
+		delete(additionalProperties, "returnInfo")
+		delete(additionalProperties, "returnOrders")
 		delete(additionalProperties, "shipments")
 		o.AdditionalProperties = additionalProperties
 	}

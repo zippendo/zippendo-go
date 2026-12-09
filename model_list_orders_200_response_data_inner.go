@@ -31,6 +31,8 @@ type ListOrders200ResponseDataInner struct {
 	CustomerEmail NullableString `json:"customerEmail,omitempty"`
 	// Order fulfillment status derived from its shipments.
 	Status string `json:"status"`
+	// Whether the order is a sale or a return of one.
+	Type *string `json:"type,omitempty"`
 	// Brand this record belongs to, or null when it is organization-wide
 	BrandId NullableString `json:"brandId"`
 	// Order subtotal before shipping and tax.
@@ -236,6 +238,38 @@ func (o *ListOrders200ResponseDataInner) GetStatusOk() (*string, bool) {
 // SetStatus sets field value
 func (o *ListOrders200ResponseDataInner) SetStatus(v string) {
 	o.Status = v
+}
+
+// GetType returns the Type field value if set, zero value otherwise.
+func (o *ListOrders200ResponseDataInner) GetType() string {
+	if o == nil || IsNil(o.Type) {
+		var ret string
+		return ret
+	}
+	return *o.Type
+}
+
+// GetTypeOk returns a tuple with the Type field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListOrders200ResponseDataInner) GetTypeOk() (*string, bool) {
+	if o == nil || IsNil(o.Type) {
+		return nil, false
+	}
+	return o.Type, true
+}
+
+// HasType returns a boolean if a field has been set.
+func (o *ListOrders200ResponseDataInner) HasType() bool {
+	if o != nil && !IsNil(o.Type) {
+		return true
+	}
+
+	return false
+}
+
+// SetType gets a reference to the given string and assigns it to the Type field.
+func (o *ListOrders200ResponseDataInner) SetType(v string) {
+	o.Type = &v
 }
 
 // GetBrandId returns the BrandId field value
@@ -589,6 +623,9 @@ func (o ListOrders200ResponseDataInner) ToMap() (map[string]interface{}, error) 
 		toSerialize["customerEmail"] = o.CustomerEmail.Get()
 	}
 	toSerialize["status"] = o.Status
+	if !IsNil(o.Type) {
+		toSerialize["type"] = o.Type
+	}
 	toSerialize["brandId"] = o.BrandId.Get()
 	if o.SubtotalAmount.IsSet() {
 		toSerialize["subtotalAmount"] = o.SubtotalAmount.Get()
@@ -665,6 +702,7 @@ func (o *ListOrders200ResponseDataInner) UnmarshalJSON(data []byte) (err error) 
 		delete(additionalProperties, "customerName")
 		delete(additionalProperties, "customerEmail")
 		delete(additionalProperties, "status")
+		delete(additionalProperties, "type")
 		delete(additionalProperties, "brandId")
 		delete(additionalProperties, "subtotalAmount")
 		delete(additionalProperties, "totalAmount")

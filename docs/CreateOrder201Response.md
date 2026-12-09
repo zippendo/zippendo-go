@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **TotalAmount** | Pointer to **NullableFloat32** | Order grand total. | [optional] 
 **Currency** | Pointer to **NullableString** | ISO 4217 currency code. | [optional] 
 **Status** | **string** | Order fulfillment status derived from its shipments. | 
+**Type** | Pointer to **string** | Whether the order is a sale or a return of one. | [optional] 
 **ShippingRuleId** | Pointer to **NullableString** | ID of the applied shipping rule. | [optional] 
 **Notes** | Pointer to **NullableString** | Free-form internal notes. | [optional] 
 **ExternalData** | Pointer to **map[string]interface{}** | Raw platform-specific payload for reference. | [optional] 
@@ -366,6 +367,31 @@ and a boolean to check if the value has been set.
 
 SetStatus sets Status field to given value.
 
+
+### GetType
+
+`func (o *CreateOrder201Response) GetType() string`
+
+GetType returns the Type field if non-nil, zero value otherwise.
+
+### GetTypeOk
+
+`func (o *CreateOrder201Response) GetTypeOk() (*string, bool)`
+
+GetTypeOk returns a tuple with the Type field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetType
+
+`func (o *CreateOrder201Response) SetType(v string)`
+
+SetType sets Type field to given value.
+
+### HasType
+
+`func (o *CreateOrder201Response) HasType() bool`
+
+HasType returns a boolean if a field has been set.
 
 ### GetShippingRuleId
 
