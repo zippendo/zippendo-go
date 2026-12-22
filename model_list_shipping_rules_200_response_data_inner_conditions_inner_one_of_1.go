@@ -23,7 +23,7 @@ var _ MappedNullable = &ListShippingRules200ResponseDataInnerConditionsInnerOneO
 type ListShippingRules200ResponseDataInnerConditionsInnerOneOf1 struct {
 	// Condition type discriminator
 	Type string `json:"type" validate:"regexp=^price$"`
-	// Whether to compare against subtotal (before discounts) or total (after discounts)
+	// Which cart value the condition compares. `subtotal` is the sum of item price × quantity; `total` is the `totalPriceCents` sent to the shipping quote endpoint, or the subtotal when it is not sent. Checkout rates compare both against the order value the webshop sends.
 	PriceType string `json:"priceType"`
 	// Comparison operator
 	Operator string `json:"operator"`

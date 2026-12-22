@@ -30,7 +30,7 @@ type ListOrderChannels200ResponseDataInnerSettings struct {
 	WebhookIds []int32 `json:"webhookIds,omitempty"`
 	// When the custom channel's webhook signing secret was issued. A non-secret signal so clients can show that a secret exists; the secret itself is never returned after creation.
 	WebhookSecretCreatedAt NullableTime `json:"webhookSecretCreatedAt,omitempty" validate:"regexp=^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"`
-	// WooCommerce store URL.
+	// Store URL of a WooCommerce or Magento channel.
 	SiteUrl *string `json:"siteUrl,omitempty"`
 	// Push tracking back to the platform when a shipment is dispatched. Enabled by default (opt-out) — set to false to disable write-back; an unset value still syncs.
 	AutoFulfill *bool `json:"autoFulfill,omitempty"`
@@ -40,7 +40,7 @@ type ListOrderChannels200ResponseDataInnerSettings struct {
 	AutoSync bool `json:"autoSync"`
 	// Polling interval in minutes (5-1440).
 	SyncIntervalMinutes int32 `json:"syncIntervalMinutes"`
-	// Create a shipment automatically when an order arrives.
+	// Send the shipment to the carrier automatically when an incoming order matches a shipping rule.
 	AutoShipOnCreate bool `json:"autoShipOnCreate"`
 	// Default carrier ID for auto-shipping.
 	DefaultCarrierId NullableString `json:"defaultCarrierId,omitempty"`

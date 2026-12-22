@@ -24,7 +24,7 @@ var _ MappedNullable = &CreateShippingRuleRequestConditionsInnerOneOf2{}
 type CreateShippingRuleRequestConditionsInnerOneOf2 struct {
 	// Condition type discriminator
 	Type string `json:"type" validate:"regexp=^priceRange$"`
-	// Whether to compare against subtotal (before discounts) or total (after discounts)
+	// Which cart value the condition compares. `subtotal` is the sum of item price × quantity; `total` is the `totalPriceCents` sent to the shipping quote endpoint, or the subtotal when it is not sent. Checkout rates compare both against the order value the webshop sends.
 	PriceType *string `json:"priceType,omitempty"`
 	// Minimum cart value (inclusive)
 	Min float32 `json:"min"`

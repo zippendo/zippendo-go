@@ -24,7 +24,7 @@ var _ MappedNullable = &CreateOrderChannelRequest{}
 type CreateOrderChannelRequest struct {
 	// Display name for the channel.
 	Name string `json:"name"`
-	// Type of the order channel. Platform channels (Shopify, WooCommerce) are created via their connect flows.
+	// Type of the order channel. Platform channels (Shopify, WooCommerce, Magento) are created via their connect flows.
 	Type string `json:"type"`
 	// Brand this channel belongs to; null for organization-wide
 	BrandId NullableString `json:"brandId,omitempty"`

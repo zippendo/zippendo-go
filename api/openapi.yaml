@@ -5929,6 +5929,7 @@ paths:
           - woocommerce
           - manual
           - custom
+          - magento
           example: shopify
           type: string
         style: form
@@ -6098,7 +6099,9 @@ paths:
           result = Zippendo::OrderChannelsApi.new.create_order_channel("...", Zippendo::CreateOrderChannelRequest.new)
   /orgs/{orgId}/order-channels/{channelId}:
     delete:
-      description: Deletes an order channel and cascades deletion of its orders.
+      description: "Deletes an order channel and its orders, including the channel's\
+        \ return orders with their refund records and return photos. Its shipments\
+        \ stay, without the link to their order."
       operationId: deleteOrderChannel
       parameters:
       - description: Organization ID.
@@ -7866,6 +7869,7 @@ components:
           - SHOPIFY_PENDING_INSTALL_EXPIRED
           - SHOP_ALREADY_CONNECTED
           - SHOP_CLAIMED_BY_ANOTHER_ORG
+          - MAGENTO_CONNECT_FAILED
           - WOOCOMMERCE_CONNECT_FAILED
           - WOOCOMMERCE_AUTH_STATE_INVALID
           - CHECKOUT_TOKEN_INVALID
@@ -10358,8 +10362,10 @@ components:
           type: string
         priceType:
           default: total
-          description: Whether to compare against subtotal (before discounts) or total
-            (after discounts)
+          description: "Which cart value the condition compares. `subtotal` is the\
+            \ sum of item price × quantity; `total` is the `totalPriceCents` sent\
+            \ to the shipping quote endpoint, or the subtotal when it is not sent.\
+            \ Checkout rates compare both against the order value the webshop sends."
           enum:
           - subtotal
           - total
@@ -10411,8 +10417,10 @@ components:
           type: string
         priceType:
           default: total
-          description: Whether to compare against subtotal (before discounts) or total
-            (after discounts)
+          description: "Which cart value the condition compares. `subtotal` is the\
+            \ sum of item price × quantity; `total` is the `totalPriceCents` sent\
+            \ to the shipping quote endpoint, or the subtotal when it is not sent.\
+            \ Checkout rates compare both against the order value the webshop sends."
           enum:
           - subtotal
           - total
@@ -11557,8 +11565,10 @@ components:
           type: string
         priceType:
           default: total
-          description: Whether to compare against subtotal (before discounts) or total
-            (after discounts)
+          description: "Which cart value the condition compares. `subtotal` is the\
+            \ sum of item price × quantity; `total` is the `totalPriceCents` sent\
+            \ to the shipping quote endpoint, or the subtotal when it is not sent.\
+            \ Checkout rates compare both against the order value the webshop sends."
           enum:
           - subtotal
           - total
@@ -11608,8 +11618,10 @@ components:
           type: string
         priceType:
           default: total
-          description: Whether to compare against subtotal (before discounts) or total
-            (after discounts)
+          description: "Which cart value the condition compares. `subtotal` is the\
+            \ sum of item price × quantity; `total` is the `totalPriceCents` sent\
+            \ to the shipping quote endpoint, or the subtotal when it is not sent.\
+            \ Checkout rates compare both against the order value the webshop sends."
           enum:
           - subtotal
           - total
@@ -15295,6 +15307,7 @@ components:
           - SHOPIFY_PENDING_INSTALL_EXPIRED
           - SHOP_ALREADY_CONNECTED
           - SHOP_CLAIMED_BY_ANOTHER_ORG
+          - MAGENTO_CONNECT_FAILED
           - WOOCOMMERCE_CONNECT_FAILED
           - WOOCOMMERCE_AUTH_STATE_INVALID
           - CHECKOUT_TOKEN_INVALID
@@ -15600,6 +15613,7 @@ components:
           - SHOPIFY_PENDING_INSTALL_EXPIRED
           - SHOP_ALREADY_CONNECTED
           - SHOP_CLAIMED_BY_ANOTHER_ORG
+          - MAGENTO_CONNECT_FAILED
           - WOOCOMMERCE_CONNECT_FAILED
           - WOOCOMMERCE_AUTH_STATE_INVALID
           - CHECKOUT_TOKEN_INVALID
@@ -17436,6 +17450,7 @@ components:
           - woocommerce
           - manual
           - custom
+          - magento
           example: shopify
           type: string
       required:
@@ -19803,7 +19818,7 @@ components:
             d(?:\\.\\d+)?)?(?:Z))$"
           type: string
         siteUrl:
-          description: WooCommerce store URL.
+          description: Store URL of a WooCommerce or Magento channel.
           example: https://butik.dk
           format: uri
           type: string
@@ -19838,7 +19853,8 @@ components:
           type: integer
         autoShipOnCreate:
           default: false
-          description: Create a shipment automatically when an order arrives.
+          description: Send the shipment to the carrier automatically when an incoming
+            order matches a shipping rule.
           example: false
           type: boolean
         defaultCarrierId:
@@ -19952,6 +19968,7 @@ components:
           - woocommerce
           - manual
           - custom
+          - magento
           example: shopify
           type: string
         enabled:
@@ -20181,7 +20198,7 @@ components:
           example: true
           type: boolean
         siteUrl:
-          description: WooCommerce store URL.
+          description: Store URL of a WooCommerce or Magento channel.
           example: https://butik.dk
           format: uri
           type: string
@@ -20205,7 +20222,8 @@ components:
           type: integer
         autoShipOnCreate:
           default: false
-          description: Create a shipment automatically when an order arrives.
+          description: Send the shipment to the carrier automatically when an incoming
+            order matches a shipping rule.
           example: false
           type: boolean
         defaultCarrierId:
@@ -20264,8 +20282,8 @@ components:
           minLength: 1
           type: string
         type:
-          description: "Type of the order channel. Platform channels (Shopify, WooCommerce)\
-            \ are created via their connect flows."
+          description: "Type of the order channel. Platform channels (Shopify, WooCommerce,\
+            \ Magento) are created via their connect flows."
           enum:
           - manual
           - custom
@@ -20308,7 +20326,7 @@ components:
           example: true
           type: boolean
         siteUrl:
-          description: WooCommerce store URL.
+          description: Store URL of a WooCommerce or Magento channel.
           example: https://butik.dk
           format: uri
           type: string
@@ -20329,7 +20347,8 @@ components:
           minimum: 5
           type: integer
         autoShipOnCreate:
-          description: Create a shipment automatically when an order arrives.
+          description: Send the shipment to the carrier automatically when an incoming
+            order matches a shipping rule.
           example: false
           type: boolean
         defaultCarrierId:

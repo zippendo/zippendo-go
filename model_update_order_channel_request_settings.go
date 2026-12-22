@@ -23,7 +23,7 @@ var _ MappedNullable = &UpdateOrderChannelRequestSettings{}
 type UpdateOrderChannelRequestSettings struct {
 	// Use webhooks for real-time order sync.
 	UseWebhooks *bool `json:"useWebhooks,omitempty"`
-	// WooCommerce store URL.
+	// Store URL of a WooCommerce or Magento channel.
 	SiteUrl *string `json:"siteUrl,omitempty"`
 	// Push tracking back to the platform when a shipment is dispatched. Enabled by default (opt-out) — set to false to disable write-back; an unset value still syncs.
 	AutoFulfill *bool `json:"autoFulfill,omitempty"`
@@ -31,7 +31,7 @@ type UpdateOrderChannelRequestSettings struct {
 	AutoSync *bool `json:"autoSync,omitempty"`
 	// Polling interval in minutes (5-1440).
 	SyncIntervalMinutes *int32 `json:"syncIntervalMinutes,omitempty"`
-	// Create a shipment automatically when an order arrives.
+	// Send the shipment to the carrier automatically when an incoming order matches a shipping rule.
 	AutoShipOnCreate *bool `json:"autoShipOnCreate,omitempty"`
 	// Default carrier ID for auto-shipping.
 	DefaultCarrierId NullableString `json:"defaultCarrierId,omitempty"`

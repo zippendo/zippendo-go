@@ -5,11 +5,11 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **UseWebhooks** | Pointer to **bool** | Use webhooks for real-time order sync. | [optional] 
-**SiteUrl** | Pointer to **string** | WooCommerce store URL. | [optional] 
+**SiteUrl** | Pointer to **string** | Store URL of a WooCommerce or Magento channel. | [optional] 
 **AutoFulfill** | Pointer to **bool** | Push tracking back to the platform when a shipment is dispatched. Enabled by default (opt-out) — set to false to disable write-back; an unset value still syncs. | [optional] 
 **AutoSync** | Pointer to **bool** | Periodically poll the channel for new orders. | [optional] 
 **SyncIntervalMinutes** | Pointer to **int32** | Polling interval in minutes (5-1440). | [optional] 
-**AutoShipOnCreate** | Pointer to **bool** | Create a shipment automatically when an order arrives. | [optional] 
+**AutoShipOnCreate** | Pointer to **bool** | Send the shipment to the carrier automatically when an incoming order matches a shipping rule. | [optional] 
 **DefaultCarrierId** | Pointer to **NullableString** | Default carrier ID for auto-shipping. | [optional] 
 **DefaultProductId** | Pointer to **NullableString** | Default carrier product ID for auto-shipping. | [optional] 
 **DefaultAddressId** | Pointer to **NullableString** | Default sender address ID for auto-shipping. | [optional] 

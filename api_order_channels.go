@@ -312,7 +312,7 @@ func (r ApiDeleteOrderChannelRequest) Execute() (*RevokeApiToken200Response, *ht
 /*
 DeleteOrderChannel Delete order channel
 
-Deletes an order channel and cascades deletion of its orders.
+Deletes an order channel and its orders, including the channel's return orders with their refund records and return photos. Its shipments stay, without the link to their order.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param orgId Organization ID.
